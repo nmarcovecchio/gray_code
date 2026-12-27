@@ -1,0 +1,18 @@
+partdown 3
+part "Motor 28BYJ-48" {
+  bought
+  designation "28BYJ-48, 5 V"
+  mass 40 g
+  color "#b9bcc2"
+  // rough: volumen simple con las medidas de comun/medidas.json. El origen es el eje, en la cara del marco.
+  sketch cuerpo_plano on xy(-3 mm) { cuerpo = circle(d: 28 mm, center: [-8 mm, 0]) }
+  cuerpo = extrude(cuerpo_plano, 19 mm, down: true)
+  sketch orejas_plano on xy(-3 mm) { orejas = slot(from: [-8 mm, -17.5 mm], to: [-8 mm, 17.5 mm], width: 7 mm) - circle(d: 4.2 mm, center: [-8 mm, 17.5 mm]) - circle(d: 4.2 mm, center: [-8 mm, -17.5 mm]) }
+  orejas = extrude(orejas_plano, 1 mm, down: true)
+  sketch cable_plano on xy(-4 mm) { salida = rect(17 mm, 14.6 mm, center: [-16.5 mm, 0]) }
+  salida = extrude(cable_plano, 16.5 mm, down: true)
+  sketch resalte_plano on xy(-3 mm) { resalte = circle(d: 9 mm) }
+  resalte = extrude(resalte_plano, 1.5 mm)
+  color salida.sides "#2f6fb0"
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

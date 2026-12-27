@@ -1,0 +1,27 @@
+partdown 3
+part "Pie de mesa" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PLA"
+
+  param ancho = 12 mm in 10..20 mm "Ancho de cada pie"
+
+  // Van dos iguales. El dibujo está en los ejes del cuadro: primero y (arriba), después z (hacia quien mira).
+  // why: inclina el cuadro 10 grados hacia atrás y deja 46 mm libres abajo para la ficha USB.
+  let mesa = formula(z, is: -146 mm - tan(10 deg) * (z + 9.4 mm))
+  sketch perfil on yz {
+    silueta = polygon([
+      [mesa(14 mm), 14 mm], [-106 mm, 4.3 mm], [-96.4 mm, 4.3 mm], [-96.4 mm, 0.3 mm], [-100 mm, 0.3 mm],
+      [-100 mm, -26.3 mm], [-46 mm, -26.3 mm], [-46 mm, -31 mm], [-92 mm, -42 mm], [mesa(-105 mm) + 5 mm, -105 mm], [mesa(-105 mm), -105 mm]
+    ])
+    ventana_1 = polygon([[mesa(3 mm) + 6 mm, 3 mm], [-106 mm, -4 mm], [-106 mm, -27 mm], [mesa(-31 mm) + 6 mm, -31 mm]], corner: 3 mm)
+    ventana_2 = polygon([[mesa(-37.5 mm) + 6 mm, -37.5 mm], [-101 mm, -33 mm], [-98.5 mm, -41 mm], [mesa(-86 mm) + 6 mm, -86 mm]], corner: 2 mm)
+    contorno = silueta - ventana_1 - ventana_2
+  }
+  pie = extrude(perfil, ancho)
+  cantos = chamfer(edges(pie.start + pie.end, pie.sides), 0.5 mm)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(pie.start, at: [-103 mm, 0])
+}

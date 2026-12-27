@@ -4,7 +4,7 @@
 
 Más dibujos: [de frente](imagenes/frente.png), [en la mesa](imagenes/mesa.png) y [de atrás](imagenes/atras.png).
 
-**Para verlas en 3D acá mismo**, abrí cualquier STL de [`piezas/`](piezas/): GitHub lo muestra y se puede girar. **Para modificarlas**, en [`step/`](step/) están las mismas piezas en STEP, que abren Fusion, FreeCAD y casi cualquier programa de diseño.
+**Para verlas en 3D acá mismo**, abrí cualquier STL de [`piezas/`](piezas/): GitHub lo muestra y se puede girar. **Para modificarlas**, en [`step/`](step/) están las mismas piezas en STEP, que abren Fusion, FreeCAD y casi cualquier programa de diseño. El modelo original, escrito en texto, está en [`fuente/`](fuente/).
 
 **Para armar el cuadro**, seguí [la guía con dibujos](../../guia/guia-armado.pdf). El orden de todo el trabajo está en [ARMADO.md](../../ARMADO.md).
 
@@ -29,7 +29,7 @@ Son dos archivos, uno por material. Abrilos con Bambu Studio: ya vienen laminado
 | Cama 5: base, brazo y tapa del brazo | Gris | 52 min | 13 g |
 | Cama 6: puente para las pilas, **optativo** | Negro | 1 h 13 min | 27 g |
 
-Son unas 17 horas y media y unos 435 g, según Bambu Studio, sin contar el puente. Está pensado para la A1 con boquilla de 0,4, capas de 0,2 mm y la bandeja PEI texturada. **Nada lleva soportes.**
+Son unas 17 horas y cuarto y unos 435 g, según Bambu Studio, sin contar el puente. Está pensado para la A1 con boquilla de 0,4, capas de 0,2 mm y la bandeja PEI texturada. **Nada lleva soportes.**
 
 - **El perfil de cada material ya está cargado:** «Generic PETG» y «Generic PLA». Sirven para cualquier marca. Si tu rollo tiene su propio perfil en Bambu Studio, podés elegirlo y tocar **Laminar**.
 - **Rollos de PLA:** beige, negro, naranja y blanco. Con esos cuatro salen las camas 1 a 4. Para la 5, cambiá el naranja por el azul.

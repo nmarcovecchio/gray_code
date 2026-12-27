@@ -1,0 +1,313 @@
+partdown 3
+part "Marco" {
+  material "PLA"
+  color "#efe6d6"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+
+  param bisel = 1.2 mm in 0.4..1.2 mm "Bisel del frente"
+  param grabado = 0.6 mm in 0.4..0.8 mm "Profundidad del grabado"
+  // why: con la probeta se elige entre 5,4, 5,6 y 5,8. La tuerca mide 5,5 entre caras.
+  param tuerca_ancho = 5.6 mm in 5.3..5.9 mm "Ancho del lugar de cada tuerca"
+
+  // why: posiciones y alturas de comun/medidas.json. La placa se diseña con esas mismas medidas, así que no se mueven.
+  let eje = [-12 mm, 12 mm]
+  let pivote_x = -12 mm + 90 mm * cos(30 deg)
+  let pivote_y = 12 mm - 90 mm * sin(30 deg)
+  // Tuercas M3 atrapadas: entran de costado por una ranura, apoyan en el fondo del hexágono y no pueden girar. Un agujerito del otro lado sirve para empujarlas hacia afuera con un clip.
+  // why: 11 mm de poste dejan unos 50 mm2 de plástico alrededor de la ranura. Con 8 mm eran 14, y un techo así se despega al meter la tuerca.
+  let poste_d = 11 mm
+  let tuerca_alto = 2.6 mm
+  let expulsor_d = 2 mm
+  let punta = tuerca_ancho / 1.7320508
+  // El dibujo mira hacia +x: ahí va la boca, y el agujerito sale por -x.
+  let lugar_tuerca = formula(largo, is: polygon([[-punta, 0], [-punta / 2, tuerca_ancho / 2], [largo, tuerca_ancho / 2], [largo, -tuerca_ancho / 2], [-punta / 2, -tuerca_ancho / 2]]))
+  // why: el agujero del tornillo arranca en dos escalones de 0,2 mm sobre cada tuerca. Cada capa hace puente sobre la anterior, sale abierto y sin soportes.
+  let franja = formula(is: rect(3.4 mm, tuerca_ancho))
+  let cuadro = formula(is: rect(3.4 mm, 3.4 mm))
+  let placa_1 = [9.5 mm, -2 mm]
+  let placa_2 = [9 mm, -84 mm]
+  let placa_3 = [90.5 mm, -52 mm]
+  let placa_4 = [50.5 mm, -4 mm]
+  let luces_x = row(from: [-87.3 mm, -74 mm], to: [29.37 mm, -74 mm], count: 8)
+
+  // Caja de una sola pieza: frente de 3 mm y paredes de 3 mm. Se imprime con el frente contra la cama.
+  sketch planta on xy { contorno = rect(200 mm, 200 mm, corner: 10 mm) }
+  caja = extrude(planta, 26 mm, down: true)
+  // why: la placa trae esa esquina cortada a 45 grados y la pantalla está corrida a la izquierda, así que las dos pasan por la esquina redonda y la pared queda pareja.
+  sketch cavidad_plano on xy(-3 mm) { hueco = rect(194 mm, 194 mm, corner: 7 mm) }
+  cavidad = cut(cavidad_plano, depth: 30 mm)
+  borde = chamfer(edges(caja.start, caja.sides), bisel)
+
+  // Cuatro postes de la placa principal: gruesos donde va la tuerca y de 8 mm donde apoya la placa.
+  // why: cada uno esquiva lo que tiene al lado. El 1, el bloque de sensores, con 0,5 mm de luz. El 2, el botón A y los tubos del difusor; por eso se alarga hacia la izquierda y termina derecho en x = 13. El 3 va pegado a la pared.
+  let postes_forma = formula(tope, is:
+    circle(d: poste_d, center: placa_1) - rect(44 mm, 12 mm, center: [-12 mm + 52.5 mm * cos(30 deg), 12 mm - 52.5 mm * sin(30 deg)], turn: -30 deg)
+    + (((circle(d: poste_d, center: placa_2) + rect(6.5 mm, poste_d, center: [5.75 mm, -84 mm], corner: 1.5 mm)) & rect(20 mm, 20 mm, center: [3 mm, tope - 10 mm])) - circle(r: 5.6 mm, center: [16 mm, -90 mm]))
+    + circle(d: poste_d, center: placa_3) + rect(7 mm, poste_d, center: [94 mm, -52 mm])
+    + circle(d: poste_d, center: placa_4))
+  sketch postes_plano on xy(-2.9 mm) { postes = postes_forma(-79.6 mm) }
+  postes = extrude(postes_plano, 7.5 mm, down: true)
+  // why: desde z = -10,4 el 2 se aplana hasta y = -80,4, porque la placa de las luces termina en y = -79,62. La parte gruesa llega a z = -11,4: más atrás están el pulsador A y los cables del brazo.
+  sketch postes_medio_plano on xy(-10.3 mm) { postes = postes_forma(-80.4 mm) }
+  postes_medio = extrude(postes_medio_plano, 1.1 mm, down: true)
+  sketch postes_punta_plano on xy(-11.3 mm) {
+    puntas = repeat(circle(d: 8 mm), at: [placa_1, placa_3, placa_4]) + (circle(d: 8 mm, center: placa_2) & rect(10 mm, 8 mm, center: [9 mm, -84.4 mm]))
+  }
+  postes_punta = extrude(postes_punta_plano, 4.1 mm, down: true)
+
+  // Poste trasero del pivote del brazo. Tapa la punta del M3x35, que llega hasta z = -20.
+  sketch pivote_plano on xy(-2.9 mm) { poste = circle(d: 12 mm, center: [pivote_x, pivote_y]) }
+  poste_pivote = extrude(pivote_plano, 17.5 mm, down: true)
+
+  // Apoyos de las dos tuercas de la base del brazo. Sus tornillos entran desde el frente, por las orejas de la base.
+  // why: van a 60 y 240 grados, atravesados al brazo cuando lee, así el destornillador entra con el brazo puesto. El de abajo se aplana para no acercarse a los pines ICSP del Nano.
+  let base_r = 15.6 mm
+  let base_1 = [pivote_x + base_r * cos(60 deg), pivote_y + base_r * sin(60 deg)]
+  let base_2 = [pivote_x - base_r * cos(60 deg), pivote_y - base_r * sin(60 deg)]
+  sketch apoyos_plano on xy(-2.9 mm) {
+    apoyos = repeat(circle(d: poste_d), at: [base_1, base_2]) & rect(40 mm, 60 mm, center: [pivote_x, -21.4 mm])
+  }
+  apoyos = extrude(apoyos_plano, 4.1 mm, down: true)
+
+  // Cuatro apoyos macizos donde se atornilla la tapa.
+  // why: el de abajo a la derecha no puede ir en la esquina, porque ahí está la pantalla.
+  sketch esquinas_plano on xy(-2.9 mm) {
+    esquina = rect(14 mm, 14 mm, center: [92 mm, 92 mm], corner: 3 mm) & rect(196 mm, 196 mm, corner: 8 mm)
+    costado = rect(13 mm, 13 mm, center: [91.5 mm, -36 mm], corner: 3 mm)
+    contorno = esquina + mirror(esquina, across: y) + mirror(mirror(esquina, across: y), across: x) + costado
+  }
+  esquinas = extrude(esquinas_plano, 21.1 mm, down: true)
+
+  // Agujeros de los tornillos M3 que entran desde atrás.
+  sketch m3_placa on xy(-6 mm) { agujeros = repeat(circle(d: 3.4 mm), at: [placa_1, placa_2, placa_3, placa_4]) }
+  roscas_placa = cut(m3_placa, depth: 12 mm)
+  sketch m3_tapa on xy(-14.5 mm) { agujeros = repeat(circle(d: 3.4 mm), at: [[91 mm, 91 mm], [-91 mm, 91 mm], [-91 mm, -91 mm], [91 mm, -36 mm]]) }
+  roscas_tapa = cut(m3_tapa, depth: 12 mm)
+
+  // Tuercas de la placa principal. Quedan 5,2 mm de plástico entre la tuerca y la placa.
+  let tuerca_placa_z = -7.6 mm
+  sketch tuercas_placa_plano on xy(tuerca_placa_z) {
+    t1 = move(turn(lugar_tuerca(9 mm), 90 deg), by: placa_1)
+    t2 = move(turn(lugar_tuerca(9 mm), 180 deg), by: placa_2)
+    // why: esta se abre hacia abajo, porque arriba el apoyo de la tapa no deja pasar la tuerca.
+    t3 = move(turn(lugar_tuerca(9 mm), 270 deg), by: placa_3)
+    t4 = move(turn(lugar_tuerca(9 mm), 90 deg), by: placa_4)
+  }
+  tuercas_placa = cut(tuercas_placa_plano, depth: tuerca_alto)
+  sketch franjas_placa_plano on xy(tuerca_placa_z - tuerca_alto) {
+    f1 = move(turn(franja(), 90 deg), by: placa_1)
+    f2 = move(franja(), by: placa_2)
+    f3 = move(turn(franja(), 90 deg), by: placa_3)
+    f4 = move(turn(franja(), 90 deg), by: placa_4)
+  }
+  franjas_placa = cut(franjas_placa_plano, depth: 0.2 mm)
+  sketch cuadros_placa_plano on xy(tuerca_placa_z - tuerca_alto) { cuadros = repeat(cuadro(), at: [placa_1, placa_2, placa_3, placa_4]) }
+  cuadros_placa = cut(cuadros_placa_plano, depth: 0.4 mm)
+  // Agujeritos para sacarlas.
+  let expulsor_placa_z = tuerca_placa_z - tuerca_alto / 2
+  sketch expulsor_placa_1_plano on xz(7.8 mm) { agujero = circle(d: expulsor_d, center: [9.5 mm, expulsor_placa_z]) }
+  expulsor_placa_1 = cut(expulsor_placa_1_plano, depth: 3.4 mm)
+  sketch expulsor_placa_2_plano on yz(14.8 mm) { agujero = circle(d: expulsor_d, center: [-84 mm, expulsor_placa_z]) }
+  expulsor_placa_2 = cut(expulsor_placa_2_plano, depth: 3.4 mm)
+  sketch expulsor_placa_3_plano on xz(49.6 mm) { agujero = circle(d: expulsor_d, center: [90.5 mm, expulsor_placa_z]) }
+  expulsor_placa_3 = cut(expulsor_placa_3_plano, depth: 3.4 mm)
+  // why: entre ese poste y el apoyo de la tapa hay solo 4 mm. El clip entra derecho desde arriba, a través del apoyo.
+  sketch expulsor_paso_plano on xz(42.8 mm) { agujero = circle(d: 2.6 mm, center: [90.5 mm, expulsor_placa_z]) }
+  expulsor_paso = cut(expulsor_paso_plano, depth: 13.6 mm)
+  sketch expulsor_placa_4_plano on xz(9.8 mm) { agujero = circle(d: expulsor_d, center: [50.5 mm, expulsor_placa_z]) }
+  expulsor_placa_4 = cut(expulsor_placa_4_plano, depth: 3.4 mm)
+
+  // Tuercas de la tapa, con 2,4 mm de plástico entre cada una y la tapa.
+  let tuerca_tapa_z = -19 mm
+  sketch tuercas_tapa_plano on xy(tuerca_tapa_z) {
+    t1 = move(turn(lugar_tuerca(9 mm), 270 deg), by: [91 mm, 91 mm])
+    t2 = move(turn(lugar_tuerca(9 mm), 270 deg), by: [-91 mm, 91 mm])
+    t3 = move(turn(lugar_tuerca(9 mm), 90 deg), by: [-91 mm, -91 mm])
+    t4 = move(turn(lugar_tuerca(9 mm), 90 deg), by: [91 mm, -36 mm])
+  }
+  tuercas_tapa = cut(tuercas_tapa_plano, depth: tuerca_alto)
+  sketch franjas_tapa_plano on xy(tuerca_tapa_z - tuerca_alto) { franjas = repeat(turn(franja(), 90 deg), at: [[91 mm, 91 mm], [-91 mm, 91 mm], [-91 mm, -91 mm], [91 mm, -36 mm]]) }
+  franjas_tapa = cut(franjas_tapa_plano, depth: 0.2 mm)
+  sketch cuadros_tapa_plano on xy(tuerca_tapa_z - tuerca_alto) { cuadros = repeat(cuadro(), at: [[91 mm, 91 mm], [-91 mm, 91 mm], [-91 mm, -91 mm], [91 mm, -36 mm]]) }
+  cuadros_tapa = cut(cuadros_tapa_plano, depth: 0.4 mm)
+  // why: los agujeritos de las esquinas salen por el canto de arriba o el de abajo, para que no se vean de frente ni de los costados. El de la derecha queda todo adentro.
+  let expulsor_tapa_z = tuerca_tapa_z - tuerca_alto / 2
+  sketch expulsor_tapa_arriba_plano on xz(-93.4 mm) { agujeros = repeat(circle(d: expulsor_d), at: [[91 mm, expulsor_tapa_z], [-91 mm, expulsor_tapa_z]]) }
+  expulsor_tapa_arriba = cut(expulsor_tapa_arriba_plano, depth: 7 mm)
+  sketch expulsor_tapa_abajo_plano on xz(100.4 mm) { agujero = circle(d: expulsor_d, center: [-91 mm, expulsor_tapa_z]) }
+  expulsor_tapa_abajo = cut(expulsor_tapa_abajo_plano, depth: 7 mm)
+  sketch expulsor_tapa_derecha_plano on xz(42.8 mm) { agujero = circle(d: expulsor_d, center: [91 mm, expulsor_tapa_z]) }
+  expulsor_tapa_derecha = cut(expulsor_tapa_derecha_plano, depth: 4.4 mm)
+
+  // Pivote del brazo: tornillo M3x35 desde el frente y tuerca autofrenante, que mide 4 mm de alto, también atrapada.
+  sketch pivote_agujero on xy { agujero = circle(d: 3.4 mm, center: [pivote_x, pivote_y]) }
+  eje_pivote = cut(pivote_agujero, depth: 24 mm)
+  let autofrenante_z = -10 mm
+  sketch autofrenante_plano on xy(autofrenante_z) { lugar = move(lugar_tuerca(9 mm), by: [pivote_x, pivote_y]) }
+  autofrenante = cut(autofrenante_plano, depth: 4.2 mm)
+  sketch autofrenante_franja_plano on xy(autofrenante_z - 4.2 mm) { franja_pivote = move(franja(), by: [pivote_x, pivote_y]) }
+  autofrenante_franja = cut(autofrenante_franja_plano, depth: 0.2 mm)
+  sketch autofrenante_cuadro_plano on xy(autofrenante_z - 4.2 mm) { cuadro_pivote = move(cuadro(), by: [pivote_x, pivote_y]) }
+  autofrenante_cuadro = cut(autofrenante_cuadro_plano, depth: 0.4 mm)
+  sketch expulsor_pivote_plano on yz(pivote_x - 2.4 mm) { agujero = circle(d: expulsor_d, center: [pivote_y, autofrenante_z - 2.1 mm]) }
+  expulsor_pivote = cut(expulsor_pivote_plano, depth: 4 mm)
+
+  // Tuercas de la base del brazo. Apoyan contra el frente, que tiene 3 mm, y la punta del tornillo queda adentro.
+  sketch m3_base on xy { agujeros = repeat(circle(d: 3.4 mm), at: [base_1, base_2]) }
+  roscas_base = cut(m3_base, depth: 8 mm)
+  sketch tuercas_base_plano on xy(-3 mm) { lugares = repeat(lugar_tuerca(9 mm), at: [base_1, base_2]) }
+  tuercas_base = cut(tuercas_base_plano, depth: tuerca_alto)
+  sketch franjas_base_plano on xy(-3 mm - tuerca_alto) { franjas = repeat(franja(), at: [base_1, base_2]) }
+  franjas_base = cut(franjas_base_plano, depth: 0.2 mm)
+  sketch cuadros_base_plano on xy(-3 mm - tuerca_alto) { cuadros = repeat(cuadro(), at: [base_1, base_2]) }
+  cuadros_base = cut(cuadros_base_plano, depth: 0.4 mm)
+  sketch expulsor_base_1_plano on yz(base_1[0] - 2.4 mm) { agujero = circle(d: expulsor_d, center: [base_1[1], -3 mm - tuerca_alto / 2]) }
+  expulsor_base_1 = cut(expulsor_base_1_plano, depth: 3.4 mm)
+  sketch expulsor_base_2_plano on yz(base_2[0] - 2.4 mm) { agujero = circle(d: expulsor_d, center: [base_2[1], -3 mm - tuerca_alto / 2]) }
+  expulsor_base_2 = cut(expulsor_base_2_plano, depth: 3.4 mm)
+
+  // Paso en arco para los dos cables del brazo, tapado por la base.
+  sketch arco_plano on xy {
+    arco = stroke([pivote_x + 8 mm * cos(60 deg), pivote_y + 8 mm * sin(60 deg)], arc([pivote_x + 8 mm * cos(160 deg), pivote_y + 8 mm * sin(160 deg)], center: [pivote_x, pivote_y], way: ccw), width: 3 mm)
+    puntas = repeat(circle(d: 3 mm), at: [[pivote_x + 8 mm * cos(60 deg), pivote_y + 8 mm * sin(60 deg)], [pivote_x + 8 mm * cos(160 deg), pivote_y + 8 mm * sin(160 deg)]])
+    contorno = arco + puntas
+  }
+  paso_cables = cut(arco_plano, depth: 5 mm)
+
+  // Motor: apoya contra el fondo del frente, centrado por su resalte.
+  sketch resalte_plano on xy(-1.2 mm) { resalte = circle(d: 9.4 mm, center: eje) }
+  resalte = cut(resalte_plano, depth: 2 mm)
+  sketch motor_plano on xy {
+    eje_motor = circle(d: 6.5 mm, center: eje)
+    orejas = repeat(circle(d: 3.4 mm), at: [[-20 mm, 29.5 mm], [-20 mm, -5.5 mm]])
+  }
+  motor_agujeros = cut(motor_plano, depth: 5 mm)
+
+  // Cabezas hundidas bajo el disco. Los dos escalones de 0,2 mm evitan soportes: cada capa hace puente sobre la anterior.
+  // why: 8,4 de ancho deja lugar a las copas del plato, que quedan apretadas por estos mismos tornillos.
+  sketch cabezas_plano on xy { cabezas = repeat(circle(d: 8.4 mm), at: [[-20 mm, 29.5 mm], [-20 mm, -5.5 mm]]) }
+  cabezas = cut(cabezas_plano, depth: 1.6 mm)
+  sketch puente_1 on xy { franjas = repeat(circle(d: 8.4 mm) & rect(3.4 mm, 10 mm), at: [[-20 mm, 29.5 mm], [-20 mm, -5.5 mm]]) }
+  escalon_1 = cut(puente_1, depth: 1.8 mm)
+  sketch puente_2 on xy { cuadros = repeat(rect(3.4 mm, 3.4 mm), at: [[-20 mm, 29.5 mm], [-20 mm, -5.5 mm]]) }
+  escalon_2 = cut(puente_2, depth: 2 mm)
+
+  // Ventana del bloque de sensores. Es más chica que el bloque, así no se puede caer hacia adelante.
+  sketch sensores_plano on xy { ventana = rect(41.4 mm, 9.4 mm, center: [-12 mm + 52.5 mm * cos(30 deg), 12 mm - 52.5 mm * sin(30 deg)], corner: 1.2 mm, turn: -30 deg) }
+  ventana_sensores = cut(sensores_plano, depth: 5 mm)
+
+  // Ocho ventanas de las luces y canal trasero del difusor.
+  sketch luces_plano on xy { ventanas = repeat(circle(d: 9 mm), at: luces_x) }
+  ventanas_luces = cut(luces_plano, depth: 5 mm)
+  sketch canal_plano on xy(-2.2 mm) { canal = slot(from: [-87.3 mm, -74 mm], to: [29.37 mm, -74 mm], width: 10.4 mm) }
+  canal_difusor = cut(canal_plano, depth: 2 mm)
+
+  // Pantalla: hueco del módulo (entran módulos de hasta 36 x 34), escalón del marquito y abertura.
+  // why: el módulo entra desde atrás con la placa, así que el hueco sigue hasta el borde de atrás. Si no, el más grande se traba en la esquina redonda.
+  sketch modulo_plano on xy(-1.2 mm) { modulo = rect(36.6 mm, 35 mm, center: [74.7 mm, -79.4 mm], corner: 0.3 mm) }
+  modulo = cut(modulo_plano, depth: 27 mm)
+  sketch escalon_plano on xy(-0.6 mm) { escalon = rect(36.4 mm, 22.6 mm, center: [74.7 mm, -77.35 mm], corner: 2.7 mm) }
+  escalon_marquito = cut(escalon_plano, depth: 3 mm)
+  sketch abertura_plano on xy { abertura = rect(34.6 mm, 20.9 mm, center: [74.7 mm, -77.35 mm], corner: 2.2 mm) }
+  abertura = cut(abertura_plano, depth: 5 mm)
+
+  // Botones y alivio para los pines ICSP del Nano.
+  sketch botones_plano on xy { botones = repeat(circle(d: 8.6 mm), at: [[16 mm, -90 mm], [30 mm, -90 mm]]) }
+  botones = cut(botones_plano, depth: 5 mm)
+  sketch icsp_plano on xy(-1.8 mm) { alivio = rect(8.4 mm, 5.8 mm, center: [57 mm, -55.5 mm], corner: 0.6 mm) }
+  alivio_icsp = cut(icsp_plano, depth: 3 mm)
+
+  // Muesca del USB, abierta hacia atrás para que entre la placa.
+  sketch usb_plano on xz(101 mm) { muesca = rect(14 mm, 26 mm, center: [57 mm, -16.65 mm], corner: 2 mm) }
+  muesca_usb = cut(usb_plano, depth: 5 mm)
+
+  // Muesca de la ficha de 5 V, al lado de la del USB y también abierta hacia atrás.
+  // why: las esquinas van casi rectas porque el frente de la ficha es un rectángulo, y con un radio más grande lo tocarían.
+  sketch ficha_plano on xz(101 mm) { muesca = rect(10 mm, 26 mm, center: [39.8 mm, -16.9 mm], corner: 0.8 mm) }
+  muesca_ficha = cut(ficha_plano, depth: 5 mm)
+
+  // Refuerzo, por dentro, de la lengua de pared que queda entre las dos muescas. En la base es tan ancho como ella y después se angosta.
+  // why: la parte ancha termina en z = -10,2 y la angosta en x = 47,4 para no tocar la plaqueta del Nano (x 48,1, z -11,3). La angosta termina en z = -14,9 porque ahí nomás está la placa (z -15,4).
+  sketch refuerzo_plano on xy(-2.9 mm) { angosto = rect(2.6 mm, 2.7 mm, center: [46.1 mm, -95.75 mm]) }
+  refuerzo = extrude(refuerzo_plano, 12 mm, down: true)
+  sketch refuerzo_base_plano on xy(-2.9 mm) { ancho = rect(5.2 mm, 2.7 mm, center: [47.4 mm, -95.75 mm]) }
+  refuerzo_base = extrude(refuerzo_base_plano, 7.3 mm, down: true)
+
+  // Rótulos de las dos entradas. Se leen mirando desde abajo, con el frente hacia uno.
+  // why: trazos y huecos de 0,9 mm o más, para que salgan bien en una pared vertical.
+  let plug = [24 mm, -16.2 mm]
+  sketch rotulos_plano on xz(100 mm) {
+    cinco = text("5 V", height: 5 mm, font: bold, at: [24 mm, -9 mm], align: center)
+    // El dibujo de los transformadores: el aro de afuera es el negativo y el centro, el positivo.
+    aro = stroke([2.9 mm * cos(40 deg), 2.9 mm * sin(40 deg)], arc([2.9 mm * cos(320 deg), 2.9 mm * sin(320 deg)], center: [0, 0], way: ccw), width: 0.9 mm)
+    centro = circle(d: 2.2 mm)
+    lineas = rect(7.7 mm, 0.9 mm, center: [3.85 mm, 0]) + rect(4.8 mm, 0.9 mm, center: [-5.3 mm, 0])
+    signos = repeat(rect(3 mm, 0.9 mm), at: [[6.2 mm, 2.9 mm], [-6.2 mm, 2.9 mm]]) + rect(0.9 mm, 3 mm, center: [6.2 mm, 2.9 mm])
+    dibujo = move(aro + centro + lineas + signos, by: plug)
+    usb_1 = text("U", height: 4.6 mm, font: bold, at: [67.2 mm, -8.9 mm], align: center)
+    usb_2 = text("S", height: 4.6 mm, font: bold, at: [67.2 mm, -14.8 mm], align: center)
+    usb_3 = text("B", height: 4.6 mm, font: bold, at: [67.2 mm, -20.7 mm], align: center)
+    rotulos = cinco + dibujo + usb_1 + usb_2 + usb_3
+  }
+  rotulos = cut(rotulos_plano, depth: 0.5 mm)
+
+  // Dos postes para la placa de las luces, que queda más adelante que la placa principal. Sus tornillos M3x10 también entran desde atrás, y quedan afuera de la principal.
+  // why: terminan en z = -10,8 porque el marco se imprime en capas de 0,2 mm y esa altura cae justo en una capa.
+  // why: el primero se recorta en y = -70,6 para no pisar la cinta del difusor, y arranca en z = -2,1 porque ahí el canal ya sacó plástico del frente.
+  let luces_postes = [[-79 mm, -66 mm], [-4 mm, -51 mm]]
+  sketch postes_luces_plano on xy(-2.1 mm) {
+    p1 = circle(d: poste_d, center: [-79 mm, -66 mm]) & rect(20 mm, 20 mm, center: [-79 mm, -60.6 mm])
+    p2 = circle(d: poste_d, center: [-4 mm, -51 mm])
+  }
+  postes_luces = extrude(postes_luces_plano, 8.7 mm, down: true)
+  // why: el agujero entra 1 mm en el frente, porque la punta del tornillo llega hasta z = -2,4. Quedan 2 mm de frente.
+  sketch m3_luces on xy(-2 mm) { agujeros = repeat(circle(d: 3.4 mm), at: luces_postes) }
+  roscas_luces = cut(m3_luces, depth: 12 mm)
+  // Las dos bocas se abren hacia arriba, donde no hay nada.
+  let tuerca_luces_z = -4.2 mm
+  sketch tuercas_luces_plano on xy(tuerca_luces_z) { lugares = repeat(turn(lugar_tuerca(9 mm), 90 deg), at: luces_postes) }
+  tuercas_luces = cut(tuercas_luces_plano, depth: tuerca_alto)
+  sketch franjas_luces_plano on xy(tuerca_luces_z - tuerca_alto) { franjas = repeat(turn(franja(), 90 deg), at: luces_postes) }
+  franjas_luces = cut(franjas_luces_plano, depth: 0.2 mm)
+  sketch cuadros_luces_plano on xy(tuerca_luces_z - tuerca_alto) { cuadros = repeat(cuadro(), at: luces_postes) }
+  cuadros_luces = cut(cuadros_luces_plano, depth: 0.4 mm)
+  let expulsor_luces_z = tuerca_luces_z - tuerca_alto / 2
+  sketch expulsor_luces_1_plano on xz(70.9 mm) { agujero = circle(d: expulsor_d, center: [-79 mm, expulsor_luces_z]) }
+  expulsor_luces_1 = cut(expulsor_luces_1_plano, depth: 2.5 mm)
+  sketch expulsor_luces_2_plano on xz(56.8 mm) { agujero = circle(d: expulsor_d, center: [-4 mm, expulsor_luces_z]) }
+  expulsor_luces_2 = cut(expulsor_luces_2_plano, depth: 3.4 mm)
+
+  // Ventilación arriba y abajo del motor.
+  let rejilla = formula(is: repeat(slot(from: [0, -9 mm], to: [0, -20 mm], width: 2.4 mm), at: row(from: [-44 mm, 0], to: [4 mm, 0], count: 9)))
+  sketch vent_arriba_plano on xz(-98.5 mm) { ranuras = rejilla() }
+  vent_arriba = cut(vent_arriba_plano, depth: 6 mm, both: true)
+  sketch vent_abajo_plano on xz(98.5 mm) { ranuras = rejilla() }
+  vent_abajo = cut(vent_abajo_plano, depth: 6 mm, both: true)
+
+  // Texto del frente. Para cambiarlo, tocá solo la frase entre comillas.
+  sketch texto_plano on xy { frase = text("Un bit a la vez", height: 6 mm, font: sans, at: [-91.5 mm, -95 mm]) }
+  texto = cut(texto_plano, depth: grabado)
+
+  // Peso de cada bit debajo de su luz.
+  sketch pesos_plano on xy {
+    p7 = text("128", height: 4.2 mm, font: bold, at: [-87.3 mm, -84.3 mm], align: center)
+    p6 = text("64", height: 4.2 mm, font: bold, at: [-70.63 mm, -84.3 mm], align: center)
+    p5 = text("32", height: 4.2 mm, font: bold, at: [-53.97 mm, -84.3 mm], align: center)
+    p4 = text("16", height: 4.2 mm, font: bold, at: [-37.3 mm, -84.3 mm], align: center)
+    p3 = text("8", height: 4.2 mm, font: bold, at: [-20.63 mm, -84.3 mm], align: center)
+    p2 = text("4", height: 4.2 mm, font: bold, at: [-3.97 mm, -84.3 mm], align: center)
+    p1 = text("2", height: 4.2 mm, font: bold, at: [12.7 mm, -84.3 mm], align: center)
+    p0 = text("1", height: 4.2 mm, font: bold, at: [29.37 mm, -84.3 mm], align: center)
+  }
+  pesos = cut(pesos_plano, depth: grabado)
+  // Las letras van en negro: a 0,6 mm de altura se imprimen dos capas negras y después sigue el beige. Quedan a la vista solo en el fondo del grabado.
+  color texto.floor "#2b2b30"
+  color pesos.floor "#2b2b30"
+
+  frame print_bed = place(caja.start, at: [0, 0])
+  frame frente = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivote = place(origin: [pivote_x, pivote_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eje_disco = place(origin: [-12 mm, 12 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lectura = place(origin: [-12 mm, 12 mm, 0], z: [0, 0, 1], x: [cos(30 deg), -sin(30 deg), 0])
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "Bloque de sensores" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PLA"
+
+  // Si alguno queda flojo o justo, se corrige acá.
+  param ranura = 0.8 mm in 0.6..1 mm "Ancho de las ranuras"
+  param domo_d = 3.4 mm in 3..3.6 mm "Agujero de la cabeza del sensor"
+  param base_d = 4.4 mm in 4.2..4.8 mm "Agujero de la base del sensor"
+
+  // x es la distancia al eje del disco. z = 0 es el frente y va contra la cama.
+  let bits = row(from: [35 mm, 0], to: [70 mm, 0], count: 8)
+
+  // Nariz que asoma por la ventana del marco, al ras del frente.
+  sketch nariz_plano on xy { nariz = rect(41 mm, 9 mm, center: [52.5 mm, 0], corner: 1 mm) }
+  nariz = extrude(nariz_plano, 3.2 mm, down: true)
+  borde = chamfer(edges(nariz.start, nariz.sides), 0.3 mm)
+
+  // why: el cuerpo es 1 mm más grande que la ventana, así queda atrapado entre el frente y la placa.
+  sketch cuerpo_plano on xy(-3 mm) { cuerpo = rect(43 mm, 11 mm, center: [52.5 mm, 0], corner: 1 mm) }
+  cuerpo = extrude(cuerpo_plano, 12.3 mm, down: true)
+
+  // Ocho ranuras en una piel de 1 mm.
+  sketch ranuras_plano on xy { ranuras = repeat(rect(3 mm, ranura), at: bits) }
+  ranuras = cut(ranuras_plano, depth: 1.4 mm)
+
+  // Cabeza y base de cada sensor, que entran desde atrás.
+  domos = hole(cuerpo.end, at: bits, d: domo_d, depth: 14.3 mm)
+  bases = hole(cuerpo.end, at: bits, d: base_d, depth: 9.9 mm)
+
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(nariz.start, at: [52.5 mm, 4 mm])
+}

@@ -1,0 +1,65 @@
+partdown 3
+part "Placa de las luces" {
+  bought
+  designation "Placa fresada en la CNC con 16 LED de 3 mm y un MAX7219"
+  mass 14 g
+  color "#c9a26a"
+  // rough: volúmenes simples en las posiciones de comun/medidas.json y de placas/luces. Las piezas miran al frente y el cobre queda atrás.
+  sketch placa_plano on xy(-10.8 mm) {
+    contorno = polygon([[-92.6 mm, -79.62 mm], [33.3 mm, -79.62 mm], [33.3 mm, -70.9 mm], [25.3 mm, -70.9 mm], [25.3 mm, -53.2 mm], [0 mm, -53.2 mm], [0 mm, -47 mm], [-8 mm, -47 mm], [-8 mm, -53.2 mm], [-47.6 mm, -53.2 mm], [-47.6 mm, -67 mm], [-75 mm, -67 mm], [-75 mm, -62 mm], [-83 mm, -62 mm], [-83 mm, -69.6 mm], [-92.6 mm, -69.6 mm]])
+    agujeros = repeat(circle(d: 3.2 mm), at: [[-79 mm, -66 mm], [-4 mm, -51 mm]])
+    placa = contorno - agujeros
+  }
+  placa = extrude(placa_plano, 1.6 mm, down: true)
+
+  // Dos LED por luz: uno blanco cálido y uno rojo, a los dos lados del centro de su ventana.
+  let blancos = [[-89.25 mm, -74 mm], [-68.68 mm, -74 mm], [-55.92 mm, -74 mm], [-35.35 mm, -74 mm], [-22.58 mm, -74 mm], [-2.02 mm, -74 mm], [10.75 mm, -74 mm], [31.32 mm, -74 mm]]
+  let rojos = [[-85.35 mm, -74 mm], [-72.58 mm, -74 mm], [-52.02 mm, -74 mm], [-39.25 mm, -74 mm], [-18.68 mm, -74 mm], [-5.92 mm, -74 mm], [14.65 mm, -74 mm], [27.42 mm, -74 mm]]
+  sketch bases_plano on xy(-10.9 mm) { bases = repeat(circle(d: 3.9 mm), at: blancos) + repeat(circle(d: 3.9 mm), at: rojos) }
+  bases = extrude(bases_plano, 1.1 mm)
+  sketch blancos_plano on xy(-9.9 mm) { cabezas = repeat(circle(d: 3 mm), at: blancos) }
+  led_blancos = extrude(blancos_plano, 4.6 mm)
+  punta_blancos = chamfer(edges(led_blancos.end, led_blancos.sides), 0.9 mm)
+  sketch rojos_plano on xy(-9.9 mm) { cabezas = repeat(circle(d: 3 mm), at: rojos) }
+  led_rojos = extrude(rojos_plano, 4.6 mm)
+  punta_rojos = chamfer(edges(led_rojos.end, led_rojos.sides), 0.9 mm)
+
+  // Chip que maneja los LED, soldado directo. La muesca queda a la derecha.
+  sketch chip_plano on xy(-10.3 mm) { chip = rect(31.8 mm, 6.6 mm, center: [-28.97 mm, -62.59 mm]) - circle(d: 2 mm, center: [-13.07 mm, -62.59 mm]) }
+  chip = extrude(chip_plano, 4.9 mm)
+  sketch chip_patas_plano on xy(-10.9 mm) { patas = repeat(rect(1.2 mm, 1.2 mm), at: row(from: [-42.94 mm, -66.4 mm], to: [-15 mm, -66.4 mm], count: 12)) + repeat(rect(1.2 mm, 1.2 mm), at: row(from: [-42.94 mm, -58.78 mm], to: [-15 mm, -58.78 mm], count: 12)) }
+  chip_patas = extrude(chip_patas_plano, 3 mm)
+
+  // Resistencia acostada, capacitor cerámico y puentes de alambre.
+  frame r = place(origin: [-32.22 mm, -69.82 mm, -9.35 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch resistencia_plano on r { cuerpo = circle(d: 2.6 mm) }
+  resistencia = extrude(resistencia_plano, 6.5 mm)
+  sketch resistencia_patas_plano on xy(-10.9 mm) { patas = rect(8.2 mm, 0.6 mm, center: [-28.97 mm, -69.82 mm]) - rect(6 mm, 2 mm, center: [-28.97 mm, -69.82 mm]) }
+  resistencia_patas = extrude(resistencia_patas_plano, 1.8 mm)
+  sketch capacitor_plano on xy(-10.9 mm) { cuerpo = rect(2.6 mm, 5.6 mm, center: [-5.3 mm, -61.81 mm], corner: 1.2 mm) }
+  capacitor = extrude(capacitor_plano, 7.1 mm)
+  sketch puentes_plano on xy(-10.9 mm) {
+    puente_1 = stroke([-11.6 mm, -61 mm], line([-11.6 mm, -75.27 mm]), width: 0.7 mm)
+    puente_2 = stroke([-64.84 mm, -76.45 mm], line([-59.76 mm, -76.45 mm]), width: 0.7 mm)
+    puente_3 = stroke([-31.51 mm, -76.45 mm], line([-26.43 mm, -76.45 mm]), width: 0.7 mm)
+    puente_4 = stroke([1.83 mm, -76.45 mm], line([6.91 mm, -76.45 mm]), width: 0.7 mm)
+    puentes = puente_1 + puente_2 + puente_3 + puente_4
+  }
+  puentes = extrude(puentes_plano, 0.8 mm)
+
+  // Soldaduras de atrás, y las cinco patitas que unen esta placa con la principal.
+  sketch soldaduras_plano on xy(-12.3 mm) { soldaduras = repeat(circle(d: 1.8 mm), at: [[-72.58 mm, -75.27 mm], [-72.58 mm, -72.73 mm], [-52.02 mm, -75.27 mm], [-52.02 mm, -72.73 mm], [1.83 mm, -76.45 mm], [6.91 mm, -76.45 mm], [-5.3 mm, -64.35 mm], [-5.3 mm, -59.27 mm], [-55.92 mm, -75.27 mm], [-55.92 mm, -72.73 mm], [27.42 mm, -75.27 mm], [27.42 mm, -72.73 mm], [-2.02 mm, -75.27 mm], [-2.02 mm, -72.73 mm], [14.65 mm, -75.27 mm], [14.65 mm, -72.73 mm], [-64.84 mm, -76.45 mm], [-59.76 mm, -76.45 mm], [-25.16 mm, -69.82 mm], [-32.78 mm, -69.82 mm], [10.75 mm, -75.27 mm], [10.75 mm, -72.73 mm], [-39.25 mm, -75.27 mm], [-39.25 mm, -72.73 mm], [31.32 mm, -75.27 mm], [31.32 mm, -72.73 mm], [-5.92 mm, -75.27 mm], [-5.92 mm, -72.73 mm], [-35.35 mm, -75.27 mm], [-35.35 mm, -72.73 mm], [-89.25 mm, -75.27 mm], [-89.25 mm, -72.73 mm], [-68.68 mm, -75.27 mm], [-68.68 mm, -72.73 mm], [-18.68 mm, -75.27 mm], [-18.68 mm, -72.73 mm], [-11.6 mm, -61 mm], [-11.6 mm, -75.27 mm], [-15 mm, -58.78 mm], [-17.54 mm, -58.78 mm], [-20.08 mm, -58.78 mm], [-22.62 mm, -58.78 mm], [-25.16 mm, -58.78 mm], [-27.7 mm, -58.78 mm], [-30.24 mm, -58.78 mm], [-32.78 mm, -58.78 mm], [-35.32 mm, -58.78 mm], [-37.86 mm, -58.78 mm], [-40.4 mm, -58.78 mm], [-42.94 mm, -58.78 mm], [-42.94 mm, -66.4 mm], [-40.4 mm, -66.4 mm], [-37.86 mm, -66.4 mm], [-35.32 mm, -66.4 mm], [-32.78 mm, -66.4 mm], [-30.24 mm, -66.4 mm], [-27.7 mm, -66.4 mm], [-25.16 mm, -66.4 mm], [-22.62 mm, -66.4 mm], [-20.08 mm, -66.4 mm], [-17.54 mm, -66.4 mm], [-15 mm, -66.4 mm], [-85.35 mm, -75.27 mm], [-85.35 mm, -72.73 mm], [-22.58 mm, -75.27 mm], [-22.58 mm, -72.73 mm], [-31.51 mm, -76.45 mm], [-26.43 mm, -76.45 mm], [18.1 mm, -64.35 mm], [12.9 mm, -57.75 mm], [20.7 mm, -59.9 mm], [15.5 mm, -62 mm], [23.3 mm, -55.23 mm]]) }
+  soldaduras = extrude(soldaduras_plano, 1.7 mm, down: true)
+  sketch patitas_plano on xy(-9.8 mm) { patitas = repeat(circle(d: 0.6 mm), at: [[18.1 mm, -64.35 mm], [12.9 mm, -57.75 mm], [20.7 mm, -59.9 mm], [15.5 mm, -62 mm], [23.3 mm, -55.23 mm]]) }
+  patitas = extrude(patitas_plano, 9.2 mm, down: true)
+
+  color chip.sides "#2e2e33"
+  color chip.end "#2e2e33"
+  color led_rojos.sides "#d8372c"
+  color led_rojos.end "#d8372c"
+  color punta_rojos "#d8372c"
+  color led_blancos.sides "#f6efdc"
+  color led_blancos.end "#f6efdc"
+  color punta_blancos "#f6efdc"
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,62 @@
+partdown 3
+part "Base del brazo" {
+  material "PETG"
+  color "#9aa0a6"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PLA"
+
+  // Los ángulos son los del cuadro: el brazo lee a 150 grados y se guarda a 70. La cara z = 0 apoya en el marco y va contra la cama.
+  let leyendo = 150 deg
+  let guardado = 70 deg
+
+  // Dos orejas para los tornillos, que entran desde el frente. Van a 60 y 240 grados, atravesadas al brazo cuando lee.
+  // why: así los dos tornillos quedan a la vista con el brazo leyendo, que es cuando se alinean los LED. Guardado, el brazo tapa los dos.
+  let oreja_r = 15.6 mm
+  let oreja = [oreja_r * cos(60 deg), oreja_r * sin(60 deg)]
+  sketch planta on xy {
+    lado = slot(from: [0, 0], to: oreja, width: 24 mm, end_width: 11.6 mm)
+    contorno = lado + turn(lado, 180 deg)
+  }
+  // why: las orejas miden 6,6 y no 7, para que el brazo, que pasa a 7,2, no las roce.
+  cuerpo = extrude(planta, 6.6 mm)
+  canto = chamfer(edges(cuerpo.start, cuerpo.sides), 0.4 mm)
+  bisel = chamfer(edges(cuerpo.end, cuerpo.sides), 0.8 mm)
+  // why: arranca debajo del bisel, así el círculo del medio sube derecho y no queda un bordecito en el aire.
+  sketch asiento_plano on xy(5.7 mm) { asiento = circle(d: 24 mm) }
+  asiento = extrude(asiento_plano, 1.3 mm)
+
+  // Canal de los topes: el diente del brazo ocupa 35 grados a cada lado de la cola, así que recorre justo 80 grados.
+  let sector = formula(r, a0, a1, ancho, is: stroke([r * cos(a0), r * sin(a0)], arc([r * cos(a1), r * sin(a1)], center: [0, 0], way: ccw), width: ancho))
+  // why: cada muesca está corrida 1,2 grados hacia el tope, para que el clic empuje el brazo contra él y no quede flojo.
+  sketch canal_plano on xy(7 mm) {
+    canal = sector(9.25 mm, guardado + 145 deg, leyendo + 215 deg, 3.5 mm)
+    muesca_leyendo = circle(r: 1.05 mm, center: [8.05 mm * cos(leyendo + 181.2 deg), 8.05 mm * sin(leyendo + 181.2 deg)])
+    muesca_guardado = circle(r: 1.05 mm, center: [8.05 mm * cos(guardado + 178.8 deg), 8.05 mm * sin(guardado + 178.8 deg)])
+    contorno = canal + muesca_leyendo + muesca_guardado
+  }
+  canal = cut(canal_plano, depth: 5.6 mm)
+
+  // Paso en arco de los dos cables, igual al del marco.
+  sketch cables_plano on xy(7 mm) {
+    arco = sector(8 mm, 60 deg, 160 deg, 3 mm)
+    puntas = repeat(circle(d: 3 mm), at: [[8 mm * cos(60 deg), 8 mm * sin(60 deg)], [8 mm * cos(160 deg), 8 mm * sin(160 deg)]])
+    contorno = arco + puntas
+  }
+  cables = cut(cables_plano)
+
+  // Agujero del pivote.
+  pivote = hole(cuerpo.start, at: [0, 0], d: 3.4 mm)
+
+  // Tornillos M3x10 de las orejas, con la cabeza hundida. Los agujeros son un poco alargados: con los tornillos flojos, la base gira unos 2 grados para cada lado.
+  param ojal = 1.2 mm in 0..2 mm "Cuánto se puede girar para alinear los LED"
+  let corrido = [ojal / 2 * cos(150 deg), ojal / 2 * sin(150 deg)]
+  let ranura = formula(ancho, is: slot(from: [oreja[0] - corrido[0], oreja[1] - corrido[1]], to: [oreja[0] + corrido[0], oreja[1] + corrido[1]], width: ancho))
+  sketch cabezas_plano on xy(7 mm) { cabezas = ranura(6.2 mm) + turn(ranura(6.2 mm), 180 deg) }
+  cabezas = cut(cabezas_plano, depth: 3.6 mm)
+  sketch pasantes_plano on xy(7 mm) { pasantes = ranura(3.4 mm) + turn(ranura(3.4 mm), 180 deg) }
+  pasantes = cut(pasantes_plano)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(leyendo), sin(leyendo), 0])
+  frame print_bed = place(cuerpo.start, at: [0, 5 mm])
+}

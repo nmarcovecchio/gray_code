@@ -1,0 +1,19 @@
+partdown 3
+part "Arduino Nano" {
+  bought
+  designation "Arduino Nano, ATmega328P"
+  mass 7 g
+  color "#1f6f8b"
+  // rough: placa de 43,18 x 17,78 con el USB hacia abajo y los pines ICSP puestos, que es el peor caso.
+  sketch placa_plano on xy(-11.2 mm) { placa = rect(17.78 mm, 43.18 mm, center: [57 mm, -73.91 mm]) }
+  placa = extrude(placa_plano, 1.6 mm, down: true)
+  sketch pines_plano on xy(-12.7 mm) { pines = repeat(rect(2.5 mm, 38.1 mm), at: [[49.38 mm, -74.65 mm], [64.62 mm, -74.65 mm]]) }
+  pines = extrude(pines_plano, 2.7 mm, down: true)
+  sketch usb_plano on xy(-11.3 mm) { usb = rect(8 mm, 9.2 mm, center: [57 mm, -92.2 mm]) }
+  usb = extrude(usb_plano, 4.1 mm)
+  sketch icsp_plano on xy(-11.3 mm) { icsp = rect(7.8 mm, 5.2 mm, center: [57 mm, -55.5 mm]) }
+  icsp = extrude(icsp_plano, 8.5 mm)
+  color usb.sides "#c8ccd2"
+  color usb.end "#c8ccd2"
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,80 @@
+partdown 3
+part "Puente para las pilas" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PLA"
+
+  // Optativa: une los dos pies de mesa y lleva un portapilas comprado de 4 AA, acostado.
+  // Está dibujada plana, como se imprime: x como en el cuadro, y hacia atrás, z hacia arriba. El origen es el centro del hueco, en la cara de abajo.
+  param hueco_x = 71.6 mm in 60..73 mm "Ancho del lugar del portapilas"
+  param hueco_y = 66.6 mm in 56..68 mm "Fondo del lugar del portapilas"
+  let piso_alto = 2.4 mm
+  let borde = 7 mm
+  let pared = 2 mm
+
+  // Cada punta monta sobre la viga de abajo del pie, que mide 12 mm de ancho y 5,9 de alto. Se pasa por la ventana de atrás del pie y se baja.
+  // why: con 0,3 mm de juego por lado entra sin forzar, y la pestaña de afuera no deja que los pies se separen. Queda puesta por su propio peso.
+  let adentro = 73.7 mm
+  let afuera = 86.3 mm
+  let grueso = 2.4 mm
+  let monta = 3.4 mm
+  let brazo_y = -3 mm
+  let brazo_fondo = 35.5 mm
+  let caja_x = hueco_x + 2 * pared
+  let caja_y = hueco_y + 2 * pared
+
+  let aro = formula(r, is: circle(r: r + 2.5 mm) - circle(r: r - 2.5 mm))
+  // El contorno de un brazo entero, desde la bandeja hasta la punta de afuera.
+  let brazo = formula(is: rect(afuera + grueso - 34 mm, brazo_fondo, center: [(afuera + grueso + 34 mm) / 2, brazo_y], corner: 2.5 mm))
+  let franja = formula(a, b, is: rect(b - a, 60 mm, center: [(a + b) / 2, brazo_y]))
+
+  sketch planta on xy {
+    bandeja = rect(caja_x, caja_y, corner: 3 mm)
+    derecho = brazo() & franja(30 mm, adentro)
+    // Surcos, como los del disco.
+    vueltas = round(aro(12 mm) + aro(20 mm) + aro(28 mm) - rect(90 mm, 6 mm) - rect(6 mm, 90 mm), 1.6 mm)
+    ecos = round((aro(45 mm) + aro(53 mm) + aro(61 mm)) & rect(30 mm, 23 mm, center: [54 mm, brazo_y]), 1.6 mm)
+    contorno = bandeja + derecho + mirror(derecho, across: y) - vueltas - ecos
+  }
+  piso = extrude(planta, piso_alto)
+
+  // Bordes del hueco, con una abertura atrás para los dedos y la llave, y otra adelante para el cable.
+  sketch bordes_plano on xy {
+    bordes = round(rect(caja_x, caja_y, corner: 3 mm) - rect(hueco_x, hueco_y, corner: 1 mm) - rect(40 mm, 12 mm, center: [0, caja_y / 2]) - rect(22 mm, 12 mm, center: [21 mm, -caja_y / 2]), 0.9 mm)
+  }
+  bordes = extrude(bordes_plano, piso_alto + borde)
+
+  sketch nervios_plano on xy {
+    u = brazo() & franja(36.8 mm, adentro) - rect(80 mm, brazo_fondo - 2 * pared, center: [adentro - grueso - 40 mm, brazo_y], corner: 1 mm)
+    nervios = u + mirror(u, across: y)
+  }
+  nervios = extrude(nervios_plano, monta + grueso)
+  sketch techo_plano on xy(monta) {
+    t = brazo() & franja(adentro - grueso, 100 mm)
+    techos = t + mirror(t, across: y)
+  }
+  techos = extrude(techo_plano, grueso)
+  sketch labio_plano on xy {
+    l = brazo() & franja(afuera, 100 mm)
+    labios = l + mirror(l, across: y)
+  }
+  labios = extrude(labio_plano, monta + grueso)
+
+  // Cantos que no lastimen.
+  canto_abajo = chamfer(edges(piso.start, piso.sides + bordes.sides + nervios.sides) + edges(labios.start, labios.sides + techos.sides), 0.4 mm)
+  canto_bordes = chamfer(edges(bordes.end, bordes.sides), 0.5 mm)
+  canto_brazos = chamfer(edges(nervios.end + techos.end, nervios.sides + techos.sides + labios.sides), 0.5 mm)
+
+  // Se lee desde atrás.
+  sketch texto_plano on piso.end {
+    pilas = turn(text("4 AA", height: 6 mm, font: bold, at: [54.5 mm, 3.4 mm], align: center), 180 deg)
+    tipo = turn(text("recargables", height: 3.2 mm, font: bold, at: [54.5 mm, -2.6 mm], align: center), 180 deg)
+  }
+  texto = cut(texto_plano, depth: 0.6 mm)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Donde apoya el portapilas.
+  frame hueco = place(origin: [0, 0, piso_alto], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.start, at: [0, 0])
+}

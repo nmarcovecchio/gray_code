@@ -1,0 +1,23 @@
+partdown 3
+part "Portapilas de 4 AA" {
+  bought
+  designation "Optativo. De hasta 71 x 66 x 20 mm, con tapa, llave y plug de 5,5 x 2,1 mm, con el + en el centro"
+  // Con las cuatro pilas puestas.
+  mass 140 g
+  color "#34343a"
+  // rough: caja simple de 70 x 64,5 x 19,6 mm, como la FIT0918 de DFRobot. La llave y la salida del cable cambian según el modelo.
+  sketch caja_plano on xy { caja = rect(70 mm, 64.5 mm, corner: 4 mm) }
+  caja = extrude(caja_plano, 19.6 mm)
+  cantos = chamfer(edges(caja.start + caja.end, caja.sides), 0.8 mm)
+  sketch junta_plano on xy(12.6 mm) { junta = rect(80 mm, 80 mm) - rect(68.8 mm, 63.3 mm, corner: 3.4 mm) }
+  junta = cut(junta_plano, depth: 0.6 mm)
+  sketch llave_plano on caja.end { llave = slot(from: [-4 mm, 25 mm], to: [4 mm, 25 mm], width: 6 mm) }
+  llave = extrude(llave_plano, 1.2 mm)
+  // Se lee desde atrás.
+  sketch letras_plano on caja.end { letras = turn(text("4 AA", height: 11 mm, font: bold, at: [0, -2 mm], align: center), 180 deg) }
+  letras = cut(letras_plano, depth: 0.3 mm)
+  color letras.floor "#c8ccd2"
+  color llave.sides "#c8ccd2"
+  color llave.end "#c8ccd2"
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

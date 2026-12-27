@@ -1,0 +1,171 @@
+partdown 3
+assembly "Cuadro Código Gray" {
+  // Lo impreso.
+  use marco = part("marco.part")
+  use bloque = part("bloque_sensores.part")
+  use plato = part("plato.part")
+  use marquito = part("marquito.part")
+  use difusor = part("difusor.part")
+  use boton_a = part("boton_a.part")
+  use boton_b = part("boton_b.part")
+  use disco_gray = part("disco_gray.part")
+  use disco_natural = part("disco_natural.part")
+  use etiqueta_gray = part("etiqueta_gray.part")
+  use etiqueta_natural = part("etiqueta_natural.part")
+  use brazo_base = part("brazo_base.part")
+  use brazo = part("brazo.part")
+  use brazo_tapa = part("brazo_tapa.part")
+  use tapa = part("tapa_trasera.part")
+  use pies = part("pie.part", copies: 2)
+  use abrazadera = part("abrazadera_motor.part")
+  use puente = part("puente_pilas.part")
+
+  // Lo comprado, como volúmenes simples.
+  use motor = part("motor.part")
+  use motor_eje = part("motor_eje.part")
+  use placa = part("placa.part")
+  use componentes = part("componentes.part")
+  use nano = part("nano.part")
+  use pantalla = part("pantalla.part")
+  use placa_luces = part("placa_luces.part")
+  use placa_brazo = part("placa_brazo.part")
+  use portapilas = part("portapilas.part")
+  use tornillos_motor = part("tornillo.part", copies: 2)
+  use tuercas_motor = part("tuerca.part", copies: 2)
+  use tornillos_luces = part("tornillo.part", copies: 2)
+  use tuercas_luces = part("tuerca.part", copies: 2)
+  use tornillos_placa = part("tornillo.part", copies: 4)
+  use tuercas_placa = part("tuerca.part", copies: 4)
+  use tornillos_tapa = part("tornillo.part", copies: 4)
+  use tuercas_tapa = part("tuerca.part", copies: 4)
+  use tornillos_base = part("tornillo.part", copies: 2)
+  use tuercas_base = part("tuerca.part", copies: 2)
+  use tornillo_pivote = part("tornillo.part", largo: 35 mm)
+  use autofrenante = part("autofrenante.part")
+
+  // Frente.
+  joint j_bloque = fixed(marco.lectura, bloque.eje, same_way: true)
+  joint j_plato = fixed(marco.eje_disco, plato.eje, same_way: true)
+  frame f_marquito = place(origin: [74.7 mm, -77.35 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_marquito = fixed(f_marquito, marquito.lugar, same_way: true)
+  joint j_difusor = fixed(marco.frente, difusor.lugar, same_way: true)
+  frame f_a = place(origin: [16 mm, -90 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_a = fixed(f_a, boton_a.lugar, same_way: true)
+  frame f_b = place(origin: [30 mm, -90 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_b = fixed(f_b, boton_b.lugar, same_way: true)
+
+  // El motor hace girar su eje, y el disco va encastrado en él. En reposo se lee la posición 70, la misma que muestra la pantalla.
+  joint j_motor = fixed(marco.eje_disco, motor.eje, same_way: true)
+  // La abrazadera entra por atrás del motor hasta apoyar en sus orejas, y lleva las dos tuercas.
+  frame f_abrazadera = place(origin: [-20 mm, 12 mm, -4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_abrazadera = fixed(f_abrazadera, abrazadera.lugar, same_way: true)
+  fit agarre = pressed(motor, abrazadera, by: 0.3 mm)
+  joint disco = revolute(marco.eje_disco, motor_eje.eje, same_way: true, at: -129.1 deg)
+  // El disco sale hacia adelante, con el brazo guardado.
+  joint saca_disco = prismatic(motor_eje.eje, disco_gray.eje, same_way: true, limit: 0..70 mm, at: 0 mm)
+  joint j_etiqueta_gray = fixed(disco_gray.cara, etiqueta_gray.lugar, same_way: true)
+  fit encastre = pinched(motor_eje, disco_gray, by: 0.1 mm)
+
+  // El brazo lee a 0 grados y se guarda a -80.
+  joint j_base = fixed(marco.pivote, brazo_base.lugar, same_way: true)
+  joint giro_brazo = revolute(brazo_base.eje, brazo.eje, same_way: true, limit: -80..0 deg, at: 0 deg)
+  joint j_brazo_tapa = fixed(brazo.eje, brazo_tapa.eje, same_way: true)
+  joint j_placa_brazo = fixed(brazo.eje, placa_brazo.eje, same_way: true)
+
+  // Atrás.
+  joint j_tapa = fixed(marco.frente, tapa.lugar, same_way: true)
+  // El disco de repuesto va suelto en su bolsillo, con la etiqueta hacia la tapa. Con x, y y z en 0 queda puesto en el eje del motor.
+  joint repuesto = parallel(marco.eje_disco, disco_natural.eje, same_way: true, at: 0 deg, limit_x: 0..12 mm, at_x: 12 mm, limit_y: -12.5..165 mm, at_y: -12.5 mm, limit_z: -32.4..0 mm, at_z: -32.4 mm)
+  joint j_etiqueta_natural = fixed(disco_natural.cara, etiqueta_natural.lugar, same_way: true)
+  joint j_placa = fixed(marco.frente, placa.lugar, same_way: true)
+  joint j_componentes = fixed(marco.frente, componentes.lugar, same_way: true)
+  joint j_nano = fixed(marco.frente, nano.lugar, same_way: true)
+  joint j_pantalla = fixed(marco.frente, pantalla.lugar, same_way: true)
+  joint j_placa_luces = fixed(marco.frente, placa_luces.lugar, same_way: true)
+
+  // Pies de mesa.
+  frame f_pies_1 = place(origin: [-86 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_pies_1 = fixed(f_pies_1, pies[0].lugar, same_way: true)
+  frame f_pies_2 = place(origin: [74 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_pies_2 = fixed(f_pies_2, pies[1].lugar, same_way: true)
+
+  // Optativo, para usarlo sin enchufe: el puente apoya en la viga de abajo de los dos pies, paralelo a la mesa, y el portapilas va acostado en él.
+  let mesa = 10 deg
+  let atras = 52.25 mm
+  let alto = 6 mm * cos(mesa) - 3.4 mm
+  frame f_puente = place(origin: [0, -146 mm + atras * sin(mesa) + alto * cos(mesa), -9.4 mm - atras * cos(mesa) + alto * sin(mesa)], z: [0, cos(mesa), sin(mesa)], x: [1, 0, 0])
+  joint j_puente = fixed(f_puente, puente.lugar, same_way: true)
+  joint j_portapilas = fixed(puente.hueco, portapilas.lugar, same_way: true)
+
+  // Tornillos y tuercas. Los del motor y los del brazo entran desde el frente; todos los demás, desde atrás.
+  frame f_tornillos_motor_1 = place(origin: [-20 mm, 29.5 mm, -0.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint j_tornillos_motor_1 = fixed(f_tornillos_motor_1, tornillos_motor[0].apoyo, same_way: true)
+  frame f_tuercas_motor_1 = place(origin: [-20 mm, 29.5 mm, -8.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_motor_1 = fixed(f_tuercas_motor_1, tuercas_motor[0].apoyo, same_way: true)
+  frame f_tornillos_motor_2 = place(origin: [-20 mm, -5.5 mm, -0.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint j_tornillos_motor_2 = fixed(f_tornillos_motor_2, tornillos_motor[1].apoyo, same_way: true)
+  frame f_tuercas_motor_2 = place(origin: [-20 mm, -5.5 mm, -8.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_motor_2 = fixed(f_tuercas_motor_2, tuercas_motor[1].apoyo, same_way: true)
+  frame f_tornillos_luces_1 = place(origin: [-79 mm, -66 mm, -12.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_luces_1 = fixed(f_tornillos_luces_1, tornillos_luces[0].apoyo, same_way: true)
+  frame f_tuercas_luces_1 = place(origin: [-79 mm, -66 mm, -6.7 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_luces_1 = fixed(f_tuercas_luces_1, tuercas_luces[0].apoyo, same_way: true)
+  frame f_tornillos_luces_2 = place(origin: [-4 mm, -51 mm, -12.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_luces_2 = fixed(f_tornillos_luces_2, tornillos_luces[1].apoyo, same_way: true)
+  frame f_tuercas_luces_2 = place(origin: [-4 mm, -51 mm, -6.7 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_luces_2 = fixed(f_tuercas_luces_2, tuercas_luces[1].apoyo, same_way: true)
+  frame f_tornillos_placa_1 = place(origin: [9.5 mm, -2 mm, -17 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_placa_1 = fixed(f_tornillos_placa_1, tornillos_placa[0].apoyo, same_way: true)
+  frame f_tuercas_placa_1 = place(origin: [9.5 mm, -2 mm, -10.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_placa_1 = fixed(f_tuercas_placa_1, tuercas_placa[0].apoyo, same_way: true)
+  frame f_tornillos_placa_2 = place(origin: [9 mm, -84 mm, -17 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_placa_2 = fixed(f_tornillos_placa_2, tornillos_placa[1].apoyo, same_way: true)
+  frame f_tuercas_placa_2 = place(origin: [9 mm, -84 mm, -10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tuercas_placa_2 = fixed(f_tuercas_placa_2, tuercas_placa[1].apoyo, same_way: true)
+  frame f_tornillos_placa_3 = place(origin: [90.5 mm, -52 mm, -17 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_placa_3 = fixed(f_tornillos_placa_3, tornillos_placa[2].apoyo, same_way: true)
+  frame f_tuercas_placa_3 = place(origin: [90.5 mm, -52 mm, -10.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_placa_3 = fixed(f_tuercas_placa_3, tuercas_placa[2].apoyo, same_way: true)
+  frame f_tornillos_placa_4 = place(origin: [50.5 mm, -4 mm, -17 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_placa_4 = fixed(f_tornillos_placa_4, tornillos_placa[3].apoyo, same_way: true)
+  frame f_tuercas_placa_4 = place(origin: [50.5 mm, -4 mm, -10.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_placa_4 = fixed(f_tuercas_placa_4, tuercas_placa[3].apoyo, same_way: true)
+  frame f_tornillos_tapa_1 = place(origin: [91 mm, 91 mm, -26 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_tapa_1 = fixed(f_tornillos_tapa_1, tornillos_tapa[0].apoyo, same_way: true)
+  frame f_tuercas_tapa_1 = place(origin: [91 mm, 91 mm, -21.5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_tapa_1 = fixed(f_tuercas_tapa_1, tuercas_tapa[0].apoyo, same_way: true)
+  frame f_tornillos_tapa_2 = place(origin: [-91 mm, 91 mm, -26 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_tapa_2 = fixed(f_tornillos_tapa_2, tornillos_tapa[1].apoyo, same_way: true)
+  frame f_tuercas_tapa_2 = place(origin: [-91 mm, 91 mm, -21.5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_tapa_2 = fixed(f_tuercas_tapa_2, tuercas_tapa[1].apoyo, same_way: true)
+  frame f_tornillos_tapa_3 = place(origin: [-91 mm, -91 mm, -26 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_tapa_3 = fixed(f_tornillos_tapa_3, tornillos_tapa[2].apoyo, same_way: true)
+  frame f_tuercas_tapa_3 = place(origin: [-91 mm, -91 mm, -21.5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_tapa_3 = fixed(f_tuercas_tapa_3, tuercas_tapa[2].apoyo, same_way: true)
+  frame f_tornillos_tapa_4 = place(origin: [91 mm, -36 mm, -26 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tornillos_tapa_4 = fixed(f_tornillos_tapa_4, tornillos_tapa[3].apoyo, same_way: true)
+  frame f_tuercas_tapa_4 = place(origin: [91 mm, -36 mm, -21.5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_tuercas_tapa_4 = fixed(f_tuercas_tapa_4, tuercas_tapa[3].apoyo, same_way: true)
+
+  // Pivote y base del brazo.
+  let pivote_x = -12 mm + 90 mm * cos(30 deg)
+  let pivote_y = 12 mm - 90 mm * sin(30 deg)
+  let base_r = 15.6 mm
+  let base_1 = [pivote_x + base_r * cos(60 deg), pivote_y + base_r * sin(60 deg)]
+  let base_2 = [pivote_x - base_r * cos(60 deg), pivote_y - base_r * sin(60 deg)]
+  frame f_tornillos_base_1 = place(origin: [base_1[0], base_1[1], 3.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint j_tornillos_base_1 = fixed(f_tornillos_base_1, tornillos_base[0].apoyo, same_way: true)
+  frame f_tuercas_base_1 = place(origin: [base_1[0], base_1[1], -5.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tuercas_base_1 = fixed(f_tuercas_base_1, tuercas_base[0].apoyo, same_way: true)
+  frame f_tornillos_base_2 = place(origin: [base_2[0], base_2[1], 3.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint j_tornillos_base_2 = fixed(f_tornillos_base_2, tornillos_base[1].apoyo, same_way: true)
+  frame f_tuercas_base_2 = place(origin: [base_2[0], base_2[1], -5.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_tuercas_base_2 = fixed(f_tuercas_base_2, tuercas_base[1].apoyo, same_way: true)
+  frame f_pivote = place(origin: [pivote_x, pivote_y, 15 mm], z: [0, 0, -1], x: [1, 0, 0])
+  joint j_pivote = fixed(f_pivote, tornillo_pivote.apoyo, same_way: true)
+  frame f_autofrenante = place(origin: [pivote_x, pivote_y, -14 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_autofrenante = fixed(f_autofrenante, autofrenante.apoyo, same_way: true)
+
+  // Todos los tornillos roscan en una tuerca: ninguno muerde el plástico.
+  fit rosca_pivote = threaded(tornillo_pivote, autofrenante)
+}

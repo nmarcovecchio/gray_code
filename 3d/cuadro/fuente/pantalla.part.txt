@@ -1,0 +1,29 @@
+partdown 3
+part "Pantalla OLED" {
+  bought
+  designation "OLED 1,3 pulgadas I2C SH1106, 4 pines"
+  mass 6 g
+  color "#15151a"
+  // Módulo común de 35,4 x 33,5. Medidas de comun/medidas.json 1.5, sacadas de la hoja de datos del DM-OLED13-637 y del plano de Pololu 3760.
+  sketch modulo_plano on xy(-3.2 mm) { modulo = rect(35.4 mm, 33.5 mm, center: [74.7 mm, -79.4 mm]) }
+  modulo = extrude(modulo_plano, 1.2 mm, down: true)
+  sketch vidrio_plano on xy(-3.3 mm) { vidrio = rect(34.5 mm, 23 mm, center: [74.7 mm, -79.4 mm]) }
+  vidrio = extrude(vidrio_plano, 1.6 mm)
+  // rough: las piezas de atrás, como un solo bloque de 1,2 mm de alto, que es lo que más sobresalen.
+  sketch atras_plano on xy(-4.3 mm) { piezas = rect(30 mm, 25 mm, center: [74.7 mm, -81.5 mm]) }
+  atras = extrude(atras_plano, 1.3 mm, down: true)
+  // Patas hacia atrás, y sus puntas soldadas del lado del vidrio.
+  sketch pines_plano on xy(-4.3 mm) { pines = repeat(rect(0.64 mm, 0.64 mm), at: [[70.89 mm, -64.65 mm], [73.43 mm, -64.65 mm], [75.97 mm, -64.65 mm], [78.51 mm, -64.65 mm]]) }
+  pines = extrude(pines_plano, 2.6 mm, down: true)
+  sketch puntas_plano on xy(-3.3 mm) { puntas = repeat(circle(d: 1.9 mm), at: [[70.89 mm, -64.65 mm], [73.43 mm, -64.65 mm], [75.97 mm, -64.65 mm], [78.51 mm, -64.65 mm]]) }
+  puntas = extrude(puntas_plano, 1.6 mm)
+  // Lo que muestra la pantalla, solo para el dibujo. La imagen real mide 29,4 x 14,7 y su centro está en y = -77,35.
+  sketch texto_plano on xy(-1.71 mm) {
+    a = text("Gray", height: 3 mm, font: sans, at: [61.45 mm, -73.95 mm])
+    b = text("70", height: 6.4 mm, font: bold, at: [87.45 mm, -76.7 mm], align: right)
+    c = text("01100101", height: 3 mm, font: mono, at: [61.45 mm, -83.35 mm])
+  }
+  texto = extrude(texto_plano, 0.05 mm)
+  color texto.end "#8fe3ff"
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

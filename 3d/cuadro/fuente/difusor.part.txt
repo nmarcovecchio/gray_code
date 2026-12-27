@@ -1,0 +1,39 @@
+partdown 3
+part "Difusor de las luces" {
+  material "PLA"
+  color "#f7f7f2"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  param lente_d = 8.6 mm in 8.2..8.9 mm "Diámetro de cada luz"
+  param asoma = 0.6 mm in 0..1.5 mm "Cuánto asoma del frente"
+  param grosor = 0.8 mm in 0.6..1.2 mm "Grosor que ilumina"
+
+  let puntas = row(from: [-87.3 mm, -74 mm], to: [29.37 mm, -74 mm], count: 8)
+
+  // Ocho tubitos, uno por luz: guían los dos LED y separan cada luz de la vecina. Se imprimen con la punta de atrás contra la cama.
+  // why: van de la plaquita (z = -10,8) al fondo del canal del panel (z = -2,2), así quedan apretados entre los dos y no hace falta pegarlos.
+  sketch tubos_plano on xy(-10.8 mm) { tubos = repeat(circle(d: 10.4 mm), at: puntas) }
+  tubos = extrude(tubos_plano, 7.8 mm)
+  sketch hombros_plano on xy(-3.1 mm) { hombros = repeat(circle(d: 10 mm), at: puntas) }
+  hombros = extrude(hombros_plano, 0.9 mm)
+
+  // Cinta que une los tubitos, metida en el canal del panel. Al imprimir hace un puente de 6 mm entre tubo y tubo.
+  sketch cinta_plano on xy(-3 mm) { cinta = rect(116.67 mm, 6 mm, center: [-28.965 mm, -74 mm]) }
+  cinta = extrude(cinta_plano, 0.8 mm)
+
+  // Ocho lentes que asoman por las ventanas del marco.
+  sketch lentes_plano on xy(-3 mm) { lentes = repeat(circle(d: lente_d), at: puntas) }
+  lentes = extrude(lentes_plano, 3 mm + asoma)
+  canto = chamfer(edges(lentes.end, lentes.sides), 0.5 mm)
+
+  // Por adentro: lugar para las dos cabezas de LED, una telita de 0,4 mm y la cámara de atrás de la lente.
+  // why: cada LED queda corrido del centro y tira la luz derecho. La telita la reparte, y así se ve la lente entera y no una mancha a un costado.
+  sketch lugar_led_plano on xy(-4.2 mm) { lugares = repeat(circle(d: 8.6 mm), at: puntas) }
+  lugar_led = cut(lugar_led_plano, depth: 7 mm)
+  sketch camaras_plano on xy(asoma - grosor) { camaras = repeat(circle(d: lente_d - 1.8 mm), at: puntas) }
+  camaras = cut(camaras_plano, depth: 3.8 mm + asoma - grosor)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(tubos.start, at: [-79 mm, 74 mm])
+}

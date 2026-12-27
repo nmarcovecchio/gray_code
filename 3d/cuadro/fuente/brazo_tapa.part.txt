@@ -1,0 +1,29 @@
+partdown 3
+part "Tapa del brazo" {
+  material "PETG"
+  color "#9aa0a6"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PLA"
+
+  // why: los ocho LED entran juntos, y alguno puede quedar soldado un poquito corrido.
+  param led_d = 3.6 mm in 3.1..3.8 mm "Agujero de los LED"
+
+  // x es la distancia al pivote y z la altura en el cuadro. La cara que mira al disco (z = 7,7) va contra la cama.
+  sketch placa_plano on xy(7.7 mm) { contorno = rect(51 mm, 13.3 mm, center: [38.1 mm, 0], corner: 2.6 mm) }
+  placa = extrude(placa_plano, 1.2 mm)
+  // why: este bisel calza detrás de los cordones del brazo y es lo que sostiene la tapa.
+  bisel = chamfer(edges(placa.start, placa.sides), 0.5 mm)
+
+  // Rieles que aprietan la placa de los LED contra el brazo.
+  // why: son angostos para dejarles lugar a las cuatro resistencias, que van acostadas al lado de los LED y llegan a 5,3 mm del eje.
+  sketch rieles_plano on xy(8.4 mm) {
+    riel = rect(45 mm, 0.8 mm, center: [37.7 mm, 6.25 mm])
+    contorno = riel + mirror(riel, across: x)
+  }
+  rieles = extrude(rieles_plano, 4.4 mm)
+
+  leds = hole(placa.start, at: row(from: [20 mm, 0], to: [55 mm, 0], count: 8), d: led_d)
+
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(placa.start, at: [16 mm, 4 mm])
+}

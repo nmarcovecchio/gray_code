@@ -1,0 +1,32 @@
+partdown 3
+part "Placa del brazo con 8 LED" {
+  bought
+  designation "Placa fresada en la CNC con 8 LED infrarrojos de 3 mm"
+  mass 5 g
+  color "#c9a26a"
+  // rough: x es la distancia al pivote. Cobre hacia quien mira y LED hacia el disco.
+  sketch placa_plano on xy(12.9 mm) { placa = rect(48 mm, 13 mm, center: [37 mm, 0]) }
+  placa = extrude(placa_plano, 1.6 mm)
+  sketch soldaduras_plano on xy(14.4 mm) { soldaduras = repeat(rect(3.6 mm, 2.2 mm), at: row(from: [20 mm, 0], to: [55 mm, 0], count: 8)) + rect(1.8 mm, 8.6 mm, center: [15.2 mm, 0]) }
+  soldaduras = extrude(soldaduras_plano, 2 mm)
+  sketch bases_plano on xy(13 mm) { bases = repeat(circle(d: 3.9 mm), at: row(from: [20 mm, 0], to: [55 mm, 0], count: 8)) }
+  bases = extrude(bases_plano, 1.1 mm, down: true)
+  sketch leds_plano on xy(12 mm) { leds = repeat(circle(d: 3 mm), at: row(from: [20 mm, 0], to: [55 mm, 0], count: 8)) }
+  leds = extrude(leds_plano, 4.3 mm, down: true)
+  // Cuatro resistencias comunes de 1/4 W, acostadas del lado de los LED y un poco inclinadas.
+  frame r1 = place(origin: [57.581 mm, 3.145 mm, 11.7 mm], z: [-0.99064, 0.13651, 0], x: [0, 0, 1])
+  sketch r1_plano on r1 { cuerpo = circle(d: 2.5 mm) }
+  resistencia_1 = extrude(r1_plano, 6.3 mm)
+  frame r2 = place(origin: [47.581 mm, 3.145 mm, 11.7 mm], z: [-0.99064, 0.13651, 0], x: [0, 0, 1])
+  sketch r2_plano on r2 { cuerpo = circle(d: 2.5 mm) }
+  resistencia_2 = extrude(r2_plano, 6.3 mm)
+  frame r3 = place(origin: [37.581 mm, 3.145 mm, 11.7 mm], z: [-0.99064, 0.13651, 0], x: [0, 0, 1])
+  sketch r3_plano on r3 { cuerpo = circle(d: 2.5 mm) }
+  resistencia_3 = extrude(r3_plano, 6.3 mm)
+  frame r4 = place(origin: [27.581 mm, 3.145 mm, 11.7 mm], z: [-0.99064, 0.13651, 0], x: [0, 0, 1])
+  sketch r4_plano on r4 { cuerpo = circle(d: 2.5 mm) }
+  resistencia_4 = extrude(r4_plano, 6.3 mm)
+  sketch patas_plano on xy(14.4 mm) { patas = repeat(circle(d: 1.9 mm), at: [[58.27 mm, 3.05 mm], [50.65 mm, 4.1 mm], [48.27 mm, 3.05 mm], [40.65 mm, 4.1 mm], [38.27 mm, 3.05 mm], [30.65 mm, 4.1 mm], [28.27 mm, 3.05 mm], [20.65 mm, 4.1 mm]]) }
+  patas = extrude(patas_plano, 1.5 mm)
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

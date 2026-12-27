@@ -1,0 +1,88 @@
+partdown 3
+part "Disco Gray" {
+  material "PLA"
+  color "#1f1f22"
+  made by print(walls: 3, infill: 100)
+
+  // why: 0 = natural, 1 = Gray. Los dos discos son iguales salvo esta línea, los nombres y el color: si cambiás uno, cambiá también disco_natural.part.
+  let tipo = 1
+  param entre_planos = 2.95 mm in 2.8..3.2 mm "Encastre: luz entre planos"
+
+  // Se imprime con el frente contra la cama: 1 mm de color (z 5,4 a 4,4) y el resto en negro, que tapa el infrarrojo.
+  sketch frente_plano on xy(5.4 mm) { contorno = circle(d: 150 mm) }
+  frente = extrude(frente_plano, 1 mm, down: true)
+  sketch atras_plano on xy(4.4 mm) { contorno = circle(d: 150 mm) }
+  atras = extrude(atras_plano, 1.4 mm, down: true)
+  sketch cubo_plano on xy(3.1 mm) { contorno = circle(d: 16 mm) }
+  cubo = extrude(cubo_plano, 2.1 mm, down: true)
+  canto = chamfer(edges(frente.start, frente.sides), 0.4 mm)
+
+  // why: regla de comun/medidas.json. La posición n va de n a n+1 pasos, en sentido antihorario; ranura = bit 1.
+  let paso = 1.40625 deg
+  let pista = formula(r, ini, largo, is: stroke([r * cos(ini), r * sin(ini)], arc([r * cos(ini + largo), r * sin(ini + largo)], center: [0, 0], way: ccw), width: 3.4 mm))
+  sketch ranuras_plano on xy(5.4 mm) {
+    b7 = pista(35 mm, 128 * paso, 128 * paso)
+    b6 = spin(pista(40 mm, 64 * paso, [64, 128][tipo] * paso), count: [2, 1][tipo], step: [128, 256][tipo] * paso)
+    b5 = spin(pista(45 mm, 32 * paso, [32, 64][tipo] * paso), count: [4, 2][tipo], step: [64, 128][tipo] * paso)
+    b4 = spin(pista(50 mm, 16 * paso, [16, 32][tipo] * paso), count: [8, 4][tipo], step: [32, 64][tipo] * paso)
+    b3 = spin(pista(55 mm, 8 * paso, [8, 16][tipo] * paso), count: [16, 8][tipo], step: [16, 32][tipo] * paso)
+    b2 = spin(pista(60 mm, 4 * paso, [4, 8][tipo] * paso), count: [32, 16][tipo], step: [8, 16][tipo] * paso)
+    b1 = spin(pista(65 mm, 2 * paso, [2, 4][tipo] * paso), count: [64, 32][tipo], step: [4, 8][tipo] * paso)
+    b0 = spin(pista(70 mm, paso, [1, 2][tipo] * paso), count: [128, 64][tipo], step: [2, 4][tipo] * paso)
+  }
+  ranuras = cut(ranuras_plano)
+
+  // Encastre del eje: un plano firme y una lámina que aprieta el otro plano.
+  sketch eje_plano on xy(5.4 mm) {
+    eje = circle(d: 5.2 mm) & rect(6 mm, entre_planos, center: [0, 1.5 mm - entre_planos / 2])
+    corte = rect(16 mm, 0.5 mm, center: [0, 1.75 mm - entre_planos])
+    alivio = rect(16 mm, 0.6 mm, center: [0, 1.5 mm - entre_planos - 1.4 mm])
+    contorno = eje + corte + alivio
+  }
+  encastre = cut(eje_plano)
+
+  // Lugar de la etiqueta (r 30,5): un aro grabado hasta el negro disimula su borde.
+  // why: el aro chico marca hasta dónde llega el pegamento. Más adentro está la lámina que aprieta el eje y no se tiene que pegar.
+  sketch centro_plano on xy(5.4 mm) {
+    aro_etiqueta = circle(r: 31.6 mm) - circle(r: 30.2 mm)
+    aro_pegamento = circle(r: 12 mm) - circle(r: 11.2 mm)
+    contorno = aro_etiqueta + aro_pegamento
+  }
+  centro = cut(centro_plano, depth: 1 mm)
+  // why: dos escarbadientes pasan por la etiqueta y el disco para pegarla en su lugar. No están enfrentados, así entra en una sola posición.
+  sketch guias_plano on xy(5.4 mm) { guias = repeat(turn(circle(d: 2 mm, center: [28.2 mm, 0]), 4.5 * paso), at: [[0, 0]]) + turn(circle(d: 2 mm, center: [28.2 mm, 0]), 100.5 * paso) }
+  guias = cut(guias_plano)
+
+  // Esfera con las posiciones y el nombre, grabada hasta el negro: así el disco también sirve sin su centro pegado.
+  let numero = formula(p, is: (p + 0.5) * paso - 90 deg)
+  sketch esfera_plano on xy(5.4 mm) {
+    nombre = text("GRAY", height: 5 mm, font: bold, at: [0, 13 mm], align: center)
+    bits = text("8 bits", height: 3.2 mm, font: bold, at: [0, -16.5 mm], align: center)
+    marcas = spin(turn(rect(1.6 mm, 0.8 mm, center: [28.6 mm, 0]), 0.5 * paso), count: 32)
+    marcas_grandes = spin(turn(rect(3 mm, 1.4 mm, center: [27.9 mm, 0]), 0.5 * paso), count: 8)
+    n0 = turn(text("0", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(0))
+    n32 = turn(text("32", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(32))
+    n64 = turn(text("64", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(64))
+    n96 = turn(text("96", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(96))
+    n128 = turn(text("128", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(128))
+    n160 = turn(text("160", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(160))
+    n192 = turn(text("192", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(192))
+    n224 = turn(text("224", height: 3.4 mm, font: bold, at: [0, 22 mm], align: center), numero(224))
+  }
+  esfera = cut(esfera_plano, depth: 1 mm)
+
+  // Puntos del borde, uno cada cuatro posiciones, como en un tocadiscos. El 0 lleva una marca larga.
+  sketch borde_plano on xy(5.4 mm) {
+    puntos = spin(turn(circle(d: 1.4 mm, center: [73.3 mm, 0]), 4.5 * paso), count: 63, step: 4 * paso)
+    cero = turn(rect(2.4 mm, 3 mm, center: [73.4 mm, 0]), 0.5 * paso)
+  }
+  borde = cut(borde_plano, depth: 1 mm)
+
+  // Color del frente. Para cambiarlo, tocá estas dos líneas.
+  color frente.start "#f08a3c"
+  color frente.sides "#f08a3c"
+
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cara = place(origin: [0, 0, 5.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(frente.start, at: [16 mm, 0])
+}

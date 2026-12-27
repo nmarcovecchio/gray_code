@@ -24,7 +24,11 @@ Un cuadro de 20 × 20 cm con aspecto de tocadiscos. Un disco de 15 cm gira, y un
 
 ## Qué muestra
 
-Los dos discos giran igual y los leen los mismos ocho sensores. Con el natural, el cuadro lee números que no van en casi todos los pasos y las luces quedan rojas. Con el Gray, en ninguno.
+Los dos discos giran igual y los leen los mismos ocho sensores. Con el natural, en unos 100 de los 256 pasos el cuadro lee números que no van, y las luces quedan rojas. Con el Gray, en ninguno.
+
+<p align="center">
+  <img src="imagenes/natural-y-gray.webp" alt="Una vuelta con cada disco: el natural suma 247 saltos y el Gray, ninguno" width="100%">
+</p>
 
 **Por qué pasa.** Los ocho sensores tendrían que ver el borde en el mismo instante, y siempre hay alguno corrido unas décimas de milímetro. De 127 a 128, en natural cambian los ocho bits: por un ratito algunos ya son los del número nuevo y otros todavía los del viejo. En Gray, entre dos posiciones vecinas cambia siempre un solo bit, así que no hay mezcla posible.
 
@@ -41,6 +45,10 @@ Los dos discos giran igual y los leen los mismos ocho sensores. Con el natural, 
 
 ## Cómo está hecho
 
+<p align="center">
+  <img src="imagenes/armado.webp" alt="Las piezas del cuadro, sueltas, se van juntando hasta quedar armado" width="100%">
+</p>
+
 ```mermaid
 flowchart LR
   IR["8 LED infrarrojos<br/>en el brazo"] -- luz --> D(["Disco<br/>de 8 pistas"])
@@ -50,7 +58,7 @@ flowchart LR
   M -- lo hace girar --> D
   N -- MAX7219 --> L["8 luces,<br/>una por bit"]
   N -- I2C --> O["Pantalla OLED"]
-  N <-- USB --> A["App en la compu"]
+  N -- USB --> A["App en la compu"]
   B["2 botones"] --> N
 ```
 
@@ -64,10 +72,32 @@ flowchart LR
 
 Son tres, de una sola cara y con piezas comunes de patas. Salen de dos placas vírgenes de 10 × 15 cm, en una CNC Genmitsu 3018-PROVer V2.
 
+<p align="center">
+  <img src="imagenes/placas.webp" alt="Las tres placas dando una vuelta: de un lado las piezas y del otro el cobre" width="100%">
+</p>
+
 | Principal, 90 × 99,5 mm | Luces, 126 × 32,6 mm | Brazo, 48 × 13 mm |
 |---|---|---|
 | El Nano, los ocho sensores, el ULN2003A, la pantalla, los dos botones y la ficha de 5 V | Las ocho luces y el MAX7219 que las maneja | Los ocho LED infrarrojos |
 | [KiCad](placas/principal/) · [circuito](placas/pdf/esquema-principal.pdf) | [KiCad](placas/luces/) · [circuito](placas/pdf/esquema-luces.pdf) | [KiCad](placas/brazo/) · [circuito](placas/pdf/esquema-brazo.pdf) |
+
+<p align="center">
+  <img src="imagenes/placa-principal.webp" alt="La placa principal, del lado de las piezas y del lado del cobre, con el nombre de cada parte" width="100%">
+</p>
+<p align="center">
+  <img src="imagenes/placa-luces.webp" alt="La placa de las luces, de los dos lados" width="100%">
+</p>
+<p align="center">
+  <img src="imagenes/placa-brazo.webp" alt="La placa del brazo, de los dos lados" width="100%">
+</p>
+
+<details>
+<summary><b>Ver los tres circuitos</b></summary>
+<br>
+<a href="placas/pdf/esquema-principal.pdf"><img src="imagenes/circuito-principal.webp" alt="Circuito de la placa principal" width="100%"></a>
+<a href="placas/pdf/esquema-luces.pdf"><img src="imagenes/circuito-luces.webp" alt="Circuito de la placa de las luces" width="100%"></a>
+<a href="placas/pdf/esquema-brazo.pdf"><img src="imagenes/circuito-brazo.webp" alt="Circuito de la placa del brazo" width="100%"></a>
+</details>
 
 **Así se fresan.** La animación sale de los mismos archivos que van a la máquina, que ya están listos para mandar desde Candle.
 
@@ -79,7 +109,7 @@ Son tres, de una sola cara y con piezas comunes de patas. Salen de dos placas v�
 
 ## Las piezas impresas
 
-Son dos archivos de Bambu Studio, uno por material, ya laminados y con los colores puestos para el AMS lite. Pensados para una Bambu Lab A1 con boquilla de 0,4. **Nada lleva soportes y no hay piezas de prueba.**
+Son dos archivos de Bambu Studio, uno por material, ya laminados y con los colores puestos para el AMS lite. Pensados para una Bambu Lab A1 con boquilla de 0,4. **Nada lleva soportes, y no hace falta imprimir pruebas.**
 
 <p align="center">
   <a href="3d/cuadro/README.md"><img src="imagenes/camas.webp" alt="Las once camas, con el tiempo y el filamento de cada una" width="100%"></a>
@@ -111,11 +141,19 @@ Cada pieza está también suelta, en [STL](3d/cuadro/piezas/) y en [STEP](3d/cua
 | <img src="imagenes/partes/max.webp" width="56" alt=""> | MAX7219CNG, en DIP-24 | 1 | <img src="imagenes/partes/sensor.webp" width="56" alt=""> | Fototransistor LPT2021, de 3 mm | 8 |
 | <img src="imagenes/partes/led_ir.webp" width="56" alt=""> | LED infrarrojo de 3 mm, 940 nm | 8 | <img src="imagenes/partes/boton.webp" width="56" alt=""> | Pulsador de 6 × 6 × 5 mm | 2 |
 | <img src="imagenes/partes/led_blanco.webp" width="56" alt=""> | LED blanco cálido de 3 mm | 8 | <img src="imagenes/partes/led_rojo.webp" width="56" alt=""> | LED rojo de 3 mm | 8 |
+| <img src="imagenes/partes/red.webp" width="56" alt=""> | Red A103J, u ocho de 10 kΩ sueltas | 1 | <img src="imagenes/partes/r100.webp" width="56" alt=""> | Resistencia de 100 Ω | 4 |
+| <img src="imagenes/partes/r1k.webp" width="56" alt=""> | Resistencia de 1 kΩ | 2 | <img src="imagenes/partes/r33k.webp" width="56" alt=""> | Resistencia de 33 kΩ | 1 |
+| <img src="imagenes/partes/c104.webp" width="56" alt=""> | Capacitor multicapa de 100 nF | 2 | <img src="imagenes/partes/electrolitico.webp" width="56" alt=""> | Electrolítico de 220 µF, hasta 8 × 12 mm | 1 |
 | <img src="imagenes/partes/ficha5v.webp" width="56" alt=""> | Ficha DC-005, de 5,5 × 2,1 mm | 1 | <img src="imagenes/partes/xh.webp" width="56" alt=""> | Conector JST-XH macho, de 5 pines | 1 |
-| <img src="imagenes/partes/zocalo4.webp" width="56" alt=""> | Zócalo hembra de 4 pines | 1 | <img src="imagenes/partes/red.webp" width="56" alt=""> | Red A103J, u ocho resistencias de 10 kΩ | 1 |
-| <img src="imagenes/partes/r100.webp" width="56" alt=""> | Resistencia de 100 Ω | 4 | <img src="imagenes/partes/r1k.webp" width="56" alt=""> | Resistencia de 1 kΩ | 2 |
-| <img src="imagenes/partes/r33k.webp" width="56" alt=""> | Resistencia de 33 kΩ | 1 | <img src="imagenes/partes/c104.webp" width="56" alt=""> | Capacitor multicapa de 100 nF | 2 |
-| <img src="imagenes/partes/electrolitico.webp" width="56" alt=""> | Electrolítico de 220 µF, hasta 8 × 12 mm | 1 | <img src="imagenes/partes/fuente.webp" width="56" alt=""> | Fuente de 5 V y 1 A o más, con el + en el centro | 1 |
+| <img src="imagenes/partes/zocalo4.webp" width="56" alt=""> | Zócalo hembra de 4 pines | 1 | <img src="imagenes/partes/cables.webp" width="56" alt=""> | Cable fino de 20 cm, uno por color | 2 |
+| <img src="imagenes/partes/virgen.webp" width="56" alt=""> | Placa virgen 10 × 15, de una cara | 2 | <img src="imagenes/partes/patitas.webp" width="56" alt=""> | Patitas que unen dos placas | 5 |
+
+### Alimentación
+
+| | Parte | Cuántas | | Parte | Cuántas |
+|:---:|---|:---:|:---:|---|:---:|
+| <img src="imagenes/partes/fuente.webp" width="56" alt=""> | **Fuente de 5 V**, 1 A o más<br>Plug de 5,5 × 2,1, con el + al centro | 1 | <img src="imagenes/partes/portapilas.webp" width="56" alt=""> | **Portapilas de 4 AA**<br>Optativo, con llave y el mismo plug | 1 |
+| <img src="imagenes/partes/pilas_aa.webp" width="56" alt=""> | **Pilas AA recargables**<br>Solo si va a pilas | 4 | <img src="imagenes/partes/diodo.webp" width="56" alt=""> | **Diodo 1N5819**<br>Solo si va a pilas | 1 |
 
 ### Tornillos y tuercas
 
@@ -123,11 +161,11 @@ Cada pieza está también suelta, en [STL](3d/cuadro/piezas/) y en [STEP](3d/cua
 |:---:|---|:---:|:---:|---|:---:|
 | <img src="imagenes/partes/m3x10.webp" width="56" alt=""> | Tornillo M3×10, Allen | 14 | <img src="imagenes/partes/tuerca.webp" width="56" alt=""> | Tuerca M3 | 14 |
 | <img src="imagenes/partes/m3x35.webp" width="56" alt=""> | Tornillo M3×35, Allen | 1 | <img src="imagenes/partes/auto.webp" width="56" alt=""> | Tuerca M3 autofrenante | 1 |
-| <img src="imagenes/partes/tornillo_pared.webp" width="56" alt=""> | Tornillo de pared, para colgarlo | 2 | <img src="imagenes/partes/portapilas.webp" width="56" alt=""> | Portapilas de 4 AA, optativo | 1 |
+| <img src="imagenes/partes/tornillo_pared.webp" width="56" alt=""> | Tornillo de pared, para colgarlo | 2 | <img src="imagenes/partes/llave.webp" width="56" alt=""> | Llave Allen de 2,5 mm | 1 |
 
 Ningún tornillo muerde el plástico: cada tuerca queda atrapada en su lugar y sale empujándola con un clip.
 
-Con qué modelo comprar de cada cosa, qué no sirve y qué fijarse: [la lista de compras](PLAN.md#lista-de-compras).
+Qué modelo comprar de cada cosa, y cuáles no sirven, está en [la lista de compras](PLAN.md#lista-de-compras).
 
 ## El programa
 
@@ -139,7 +177,7 @@ El [programa del Nano](programa/README.md) mueve el motor, lee los ocho sensores
 
 | Botón | Un toque | Apretado más de un segundo |
 |:---:|---|---|
-| **01** | Pasa las luces de un código al otro | Cambia de modo: cuadro, clase, cámara lenta y pausa |
+| **01** | Pasa las luces y la pantalla de un código al otro | Cambia de modo: cuadro, clase, cámara lenta y pausa |
 | **»** | Cambia la velocidad. En cámara lenta avanza una posición | Pone en cero los saltos |
 | **Los dos** | Nada | Apaga el cuadro. Un toque lo prende |
 
@@ -157,7 +195,7 @@ Muestra en vivo lo que lee el cuadro y marca en rojo cada lectura falsa. Es [un 
   <a href="guia/guia-armado.pdf"><img src="imagenes/guia-armado.webp" alt="Cinco hojas de la guía de armado" width="100%"></a>
 </p>
 
-1. **Imprimir** los dos archivos: [PLA](3d/cuadro/imprimir/cuadro_pla.3mf) y [PETG](3d/cuadro/imprimir/cuadro_petg.3mf). Son unas 17 horas y media, en diez camas, más el puente de las pilas si lo querés.
+1. **Imprimir** los dos archivos: [PLA](3d/cuadro/imprimir/cuadro_pla.3mf) y [PETG](3d/cuadro/imprimir/cuadro_petg.3mf). Son unas 17 horas y cuarto, en diez camas, más el puente de las pilas si lo querés.
 2. **Comprar** lo que falte, con [la lista](PLAN.md#lista-de-compras).
 3. **Probar los LED infrarrojos y los sensores** antes de soldarlos, con [este programa](programa/prueba_sensor/prueba_sensor.ino).
 4. **Fresar** las placas, con [la guía de fresado](placas/pdf/guia-fresado.pdf). Antes, apoyar las piezas de verdad sobre [el dibujo en tamaño real](placas/pdf/piezas-1a1.pdf).
@@ -175,7 +213,7 @@ El orden completo, con lo que tiene que esperar a otra cosa, está en [ARMADO.md
 
 | Carpeta | Qué tiene |
 |---|---|
-| [`3d/cuadro`](3d/cuadro/) | Las piezas del cuadro: camas, STL, 3MF, STEP y la plantilla para colgarlo |
+| [`3d/cuadro`](3d/cuadro/) | Las piezas del cuadro: camas, STL, 3MF, STEP, el modelo original y la plantilla para colgarlo |
 | [`3d/gray_code`](3d/gray_code/) | Las del primer prototipo |
 | [`placas`](placas/) | Los proyectos de KiCad, los archivos para la CNC, los Gerber y los PDF |
 | [`programa`](programa/) | El programa del Nano, los tres de prueba y las pruebas automáticas |

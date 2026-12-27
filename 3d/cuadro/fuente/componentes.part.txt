@@ -1,0 +1,63 @@
+partdown 3
+part "Componentes de la placa" {
+  bought
+  designation "Sensores LPT2021, ULN2003, ficha de 5 V, conectores, pulsadores"
+  mass 20 g
+  color "#2e2e33"
+  // rough: volúmenes simples en las posiciones de comun/medidas.json y de placas/principal.
+  sketch zocalos_plano on xy(-15.4 mm) {
+    uln = rect(10.2 mm, 20.4 mm, center: [75.24 mm, -85 mm])
+  }
+  zocalos = extrude(zocalos_plano, 8 mm)
+  sketch pulsadores_plano on xy(-15.4 mm) { cuerpos = repeat(rect(6.2 mm, 6.2 mm), at: [[16 mm, -90 mm], [30 mm, -90 mm]]) }
+  pulsadores = extrude(pulsadores_plano, 3.5 mm)
+  sketch actuadores_plano on xy(-12 mm) { actuadores = repeat(circle(d: 3.5 mm), at: [[16 mm, -90 mm], [30 mm, -90 mm]]) }
+  actuadores = extrude(actuadores_plano, 1.6 mm)
+  // Cuatro remaches en las esquinas de cada pulsador: llegan a 4,1 mm de la placa.
+  sketch remaches_plano on xy(-12 mm) { remaches = repeat(circle(d: 1.3 mm), at: [[14 mm, -92 mm], [18 mm, -92 mm], [14 mm, -88 mm], [18 mm, -88 mm], [28 mm, -92 mm], [32 mm, -92 mm], [28 mm, -88 mm], [32 mm, -88 mm]]) }
+  remaches = extrude(remaches_plano, 0.7 mm)
+  sketch motor_plano on xy(-15.4 mm) { conector = rect(15 mm, 5.8 mm, center: [75 mm, -54.5 mm]) }
+  conector_motor = extrude(motor_plano, 9.7 mm)
+  sketch oled_plano on xy(-15.4 mm) { zocalo = rect(10.6 mm, 2.6 mm, center: [74.7 mm, -64.65 mm]) }
+  zocalo_oled = extrude(oled_plano, 8.5 mm)
+  // Ficha de 5 V tipo DC-005: el frente es un marco de 9 x 11 y sobresale 3 mm del borde de la placa.
+  sketch ficha_frente_plano on xz(96 mm) { frente = rect(9 mm, 11 mm, center: [39.8 mm, -9.9 mm]) - circle(d: 6.4 mm, center: [39.8 mm, -8.9 mm]) }
+  ficha_frente = extrude(ficha_frente_plano, 3.5 mm)
+  sketch ficha_cuerpo_plano on xz(87.1 mm) { cuerpo = (circle(d: 9 mm, center: [39.8 mm, -8.9 mm]) + rect(9 mm, 6.5 mm, center: [39.8 mm, -12.15 mm])) - circle(d: 6.4 mm, center: [39.8 mm, -8.9 mm]) }
+  ficha_cuerpo = extrude(ficha_cuerpo_plano, 9 mm)
+  sketch ficha_fondo_plano on xz(85 mm) { fondo = circle(d: 9 mm, center: [39.8 mm, -8.9 mm]) + rect(9 mm, 6.5 mm, center: [39.8 mm, -12.15 mm]) }
+  ficha_fondo = extrude(ficha_fondo_plano, 2.2 mm)
+  sketch ficha_perno_plano on xz(87 mm) { perno = circle(d: 2 mm, center: [39.8 mm, -8.9 mm]) }
+  ficha_perno = extrude(ficha_perno_plano, 11 mm)
+  // Ocho resistencias paradas, con sus puntas de arriba unidas por un alambre.
+  sketch fila_plano on xy(-15.4 mm) { cuerpos = repeat(circle(d: 2.4 mm), at: row(from: [25.68 mm, -36 mm], to: [43.46 mm, -36 mm], count: 8)) + rect(0.7 mm, 0.7 mm, center: [46 mm, -36 mm]) }
+  fila = extrude(fila_plano, 9.9 mm)
+  sketch comun_plano on xy(-5.6 mm) { comun = rect(21.02 mm, 0.7 mm, center: [35.84 mm, -36 mm]) }
+  comun = extrude(comun_plano, 0.7 mm)
+  // Dos resistencias acostadas al lado de los pulsadores, capacitor cerámico y puente de alambre.
+  sketch r8_plano on xz(79.86 mm) { cuerpo = circle(d: 2.5 mm, center: [21.6 mm, -14.15 mm]) }
+  r8 = extrude(r8_plano, 6.3 mm)
+  sketch r8_patas_plano on xy(-15.4 mm) { patas = rect(0.6 mm, 8.2 mm, center: [21.6 mm, -83.01 mm]) }
+  r8_patas = extrude(r8_patas_plano, 1.5 mm)
+  frame lugar_r9 = place(origin: [27.14 mm, -84.7 mm, -14.15 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch r9_plano on lugar_r9 { cuerpo = circle(d: 2.5 mm) }
+  r9 = extrude(r9_plano, 6.3 mm)
+  sketch r9_patas_plano on xy(-15.4 mm) { patas = rect(8.2 mm, 0.6 mm, center: [30.29 mm, -84.7 mm]) }
+  r9_patas = extrude(r9_patas_plano, 1.5 mm)
+  sketch c1_plano on xy(-15.4 mm) { cuerpo = rect(2.6 mm, 5.1 mm, center: [67.8 mm, -64.65 mm], corner: 1.2 mm) }
+  c1 = extrude(c1_plano, 7 mm)
+  sketch puente_plano on xy(-15.4 mm) { puente = stroke([39.8 mm, -83.6 mm], line([46 mm, -60.5 mm]), width: 1 mm) }
+  puente = extrude(puente_plano, 1 mm)
+  frame cap = place(origin: [38 mm, -47.2 mm, -11.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch capacitor_perfil on cap { capacitor = circle(d: 8 mm) }
+  capacitor = extrude(capacitor_perfil, 12 mm)
+  // Fototransistores: base de 4 mm hasta z = -5,4 y cabeza de 3 mm hasta z = -1.
+  let s = row(from: [18.31 mm, -5.5 mm], to: [48.62 mm, -23 mm], count: 8)
+  sketch patas_plano on xy(-15.4 mm) { patas = repeat(turn(rect(0.6 mm, 3.2 mm), -30 deg), at: s) }
+  patas = extrude(patas_plano, 9.2 mm)
+  sketch bases_plano on xy(-6.4 mm) { bases = repeat(circle(d: 4 mm), at: s) }
+  bases = extrude(bases_plano, 1 mm)
+  sketch cabezas_plano on xy(-5.5 mm) { cabezas = repeat(circle(d: 3 mm), at: s) }
+  cabezas = extrude(cabezas_plano, 4.4 mm)
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

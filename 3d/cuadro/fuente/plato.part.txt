@@ -1,0 +1,33 @@
+partdown 3
+part "Plato" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 2, infill: 100)
+  or made by print(walls: 2, infill: 100), material "PLA"
+
+  // Lámina apoyada en el marco, detrás del disco: las ranuras se ven negras y tapa el bloque de sensores.
+  // Se imprime con el frente contra la cama. El origen es el eje del disco.
+  sketch plano on xy(0.8 mm) {
+    disco = circle(r: 76.5 mm)
+    centro = circle(d: 24 mm)
+    ventana = turn(rect(39 mm, 3.2 mm, center: [52.5 mm, 0], corner: 1 mm), -30 deg)
+    contorno = disco - centro - ventana
+  }
+  lamina = extrude(plano, 0.8 mm, down: true)
+
+  // why: dos copas entran en los huecos de los tornillos del motor, que así también sujetan el plato.
+  sketch copas_plano on xy(0.8 mm) { copas = repeat(circle(d: 8 mm), at: [[-8 mm, 17.5 mm], [-8 mm, -17.5 mm]]) }
+  copas = extrude(copas_plano, 2.4 mm, down: true)
+  sketch cabezas_plano on xy(0.8 mm) { cabezas = repeat(circle(d: 6.5 mm), at: [[-8 mm, 17.5 mm], [-8 mm, -17.5 mm]]) }
+  cabezas = cut(cabezas_plano, depth: 1.6 mm)
+  // Dos escalones de 0,2 mm para que el fondo de la copa salga sin soportes.
+  sketch puente_1 on xy(0.8 mm) { franjas = repeat(circle(d: 6.5 mm) & rect(3.4 mm, 8 mm), at: [[-8 mm, 17.5 mm], [-8 mm, -17.5 mm]]) }
+  escalon_1 = cut(puente_1, depth: 1.8 mm)
+  sketch puente_2 on xy(0.8 mm) { cuadros = repeat(rect(3.4 mm, 3.4 mm), at: [[-8 mm, 17.5 mm], [-8 mm, -17.5 mm]]) }
+  escalon_2 = cut(puente_2, depth: 2 mm)
+  sketch agujeros_plano on xy(0.8 mm) { agujeros = repeat(circle(d: 3.4 mm), at: [[-8 mm, 17.5 mm], [-8 mm, -17.5 mm]]) }
+  agujeros = cut(agujeros_plano, depth: 3 mm)
+
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lamina.start, at: [40 mm, 0])
+}

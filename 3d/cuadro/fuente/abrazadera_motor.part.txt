@@ -1,0 +1,65 @@
+partdown 3
+part "Abrazadera del motor" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+
+  // Una C que abraza el motor por atrás de sus orejas y lleva las dos tuercas atrapadas. Se abre hacia la salida del cable.
+  // El origen es el centro del cuerpo del motor. z = 0 apoya en las orejas y va contra la cama.
+  // why: es igual de los dos lados, así no se puede poner al revés.
+  param tuerca_ancho = 5.6 mm in 5.3..5.9 mm "Ancho del lugar de cada tuerca"
+  let alto = 7.2 mm
+  let motor_d = 28 mm
+  let oreja_y = 17.5 mm
+  let punta = tuerca_ancho / 1.7320508
+
+  sketch planta on xy {
+    aro = circle(r: 17.6 mm)
+    orejas = repeat(circle(d: 11.2 mm), at: [[0, oreja_y], [0, -oreja_y]])
+    hueco = circle(r: motor_d / 2 + 0.3 mm)
+    abierto = rect(30 mm, 60 mm, center: [-20.6 mm, 0])
+    contorno = aro + orejas - hueco - abierto
+  }
+  cuerpo = extrude(planta, alto, down: true)
+  canto = chamfer(edges(cuerpo.start + cuerpo.end, cuerpo.sides), 0.4 mm)
+
+  // Tres costillas que aprietan apenas el motor, para que la pieza quede puesta mientras se atornilla.
+  // why: la C se abre unas décimas al entrar. Con 0,15 mm de más por lado agarra, y no hace falta que el motor mida justo 28.
+  param aprieta = 0.15 mm in 0..0.3 mm "Cuánto aprieta el motor"
+  let costilla_r = motor_d / 2 - aprieta
+  let costilla = formula(a, is: stroke([(costilla_r + 0.4 mm) * cos(a - 2.6 deg), (costilla_r + 0.4 mm) * sin(a - 2.6 deg)], arc([(costilla_r + 0.4 mm) * cos(a + 2.6 deg), (costilla_r + 0.4 mm) * sin(a + 2.6 deg)], center: [0, 0], way: ccw), width: 0.8 mm))
+  sketch costillas_plano on xy { costillas = costilla(0 deg) + costilla(104 deg) + costilla(-104 deg) }
+  costillas = extrude(costillas_plano, alto, down: true)
+  // Entrada en embudo de los dos lados.
+  sketch embudo_plano on xz {
+    abajo = polygon([[0, 0.1 mm], [motor_d / 2 + 0.9 mm, 0.1 mm], [0, -motor_d / 2 - 0.8 mm]])
+  }
+  embudo = cut(embudo_plano, axis: y)
+  sketch embudo_atras_plano on xz {
+    arriba = polygon([[0, -alto - 0.1 mm], [motor_d / 2 + 0.9 mm, -alto - 0.1 mm], [0, motor_d / 2 + 0.8 mm - alto]])
+  }
+  embudo_atras = cut(embudo_atras_plano, axis: y)
+
+  // Tuercas: entran desde afuera por la ranura. La ventanita que da al motor sirve para empujarlas con un clip.
+  let lugar_tuerca = formula(is: polygon([[-punta, 0], [-punta / 2, tuerca_ancho / 2], [9 mm, tuerca_ancho / 2], [9 mm, -tuerca_ancho / 2], [-punta / 2, -tuerca_ancho / 2]]))
+  sketch m3_plano on xy { agujeros = repeat(circle(d: 3.4 mm), at: [[0, oreja_y], [0, -oreja_y]]) }
+  m3 = cut(m3_plano)
+  sketch tuercas_plano on xy(-2.2 mm) {
+    t1 = move(turn(lugar_tuerca(), 90 deg), by: [0, oreja_y])
+    t2 = move(turn(lugar_tuerca(), 270 deg), by: [0, -oreja_y])
+  }
+  tuercas = cut(tuercas_plano, depth: 2.6 mm)
+  // why: dos escalones de 0,2 mm sobre cada tuerca, para que el agujero del tornillo salga abierto y sin soportes.
+  sketch franjas_plano on xy(-4.8 mm) { franjas = repeat(rect(tuerca_ancho, 3.4 mm), at: [[0, oreja_y], [0, -oreja_y]]) }
+  franjas = cut(franjas_plano, depth: 0.2 mm)
+  sketch cuadros_plano on xy(-4.8 mm) { cuadros = repeat(rect(3.4 mm, 3.4 mm), at: [[0, oreja_y], [0, -oreja_y]]) }
+  cuadros = cut(cuadros_plano, depth: 0.4 mm)
+  // why: es tan alta como el lugar de la tuerca, porque la punta del hexágono llega justo hasta el hueco del motor.
+  sketch expulsores_plano on xz(-13 mm) { ventanita = rect(2 mm, 2.6 mm, center: [0, -3.5 mm]) }
+  expulsor_1 = cut(expulsores_plano, depth: 2.4 mm)
+  expulsor_2 = mirror(expulsor_1, across: xz)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cuerpo.start, at: [0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Marquito de la pantalla" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PLA"
+
+  // Medidas del módulo común de 1,3 pulgadas, de comun/medidas.json. Si el que llega es distinto, se ajusta con estos cuatro valores.
+  param ventana_ancho = 31 mm in 24..32 mm "Ancho visible de la pantalla"
+  param ventana_alto = 16.5 mm in 12..18 mm "Alto visible de la pantalla"
+  param corrida_x = 0 mm in -2..2 mm "Corrimiento hacia la derecha"
+  param corrida_y = 0 mm in -2..2 mm "Corrimiento hacia arriba"
+
+  // Se imprime con el frente contra la cama. z = 0 es el frente del marco.
+  sketch frente_plano on xy { contorno = rect(34.2 mm, 20.5 mm, corner: 2 mm) }
+  cuerpo = extrude(frente_plano, 1.2 mm, down: true)
+
+  // why: la pestaña apoya en el escalón del marco. Va fija con dos gotitas de pegamento, porque hasta el vidrio quedan 0,5 mm.
+  sketch pestana_plano on xy(-0.6 mm) { contorno = rect(36 mm, 22.2 mm, corner: 2.5 mm) }
+  pestana = extrude(pestana_plano, 0.6 mm, down: true)
+
+  sketch ventana_plano on xy { ventana = rect(ventana_ancho, ventana_alto, center: [corrida_x, corrida_y], corner: 0.8 mm) }
+  ventana = cut(ventana_plano)
+  // Bisel que lleva la vista hacia la pantalla.
+  bisel = chamfer(edges(cuerpo.start, ventana.walls), 0.7 mm)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cuerpo.start, at: [16.5 mm, 0])
+}

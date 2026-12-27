@@ -1,0 +1,90 @@
+partdown 3
+part "Tapa trasera" {
+  material "PETG"
+  color "#232327"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PLA"
+
+  // La cara de adentro (z = -24) va contra la cama. El bolsillo y los ojales crecen hacia atrás, hasta z = -34.
+  let disco_y = 0 mm
+  let hueco_r = 75.6 mm
+  let fondo = -26 mm
+
+  sketch tapa_plano on xy(-24 mm) {
+    tapa = rect(193.4 mm, 193.4 mm, corner: 6.7 mm)
+    // Lengüetas que cierran por atrás las muescas del USB y de la ficha de 5 V.
+    lengueta_usb = rect(13.4 mm, 6 mm, center: [57 mm, -96.8 mm], corner: 0.6 mm)
+    lengueta_ficha = rect(9.4 mm, 6 mm, center: [39.8 mm, -96.8 mm], corner: 0.6 mm)
+    contorno = tapa + lengueta_usb + lengueta_ficha
+  }
+  tapa = extrude(tapa_plano, 2 mm, down: true)
+
+  // Bolsillo en U para el disco que no está puesto. Entra desde arriba, con el frente hacia la tapa.
+  sketch bolsillo_plano on xy(fondo + 0.1 mm) {
+    ronda = circle(r: hueco_r + 2 mm, center: [0, disco_y])
+    recto = rect(2 * hueco_r + 4 mm, 96.7 mm - disco_y, center: [0, (96.7 mm + disco_y) / 2])
+    // Ojales: dos bloques al costado del disco.
+    ojal = rect(20.5 mm, 34 mm, center: [86.45 mm, 66 mm], corner: 3 mm)
+    contorno = ronda + recto + ojal + mirror(ojal, across: y)
+  }
+  bolsillo = extrude(bolsillo_plano, 8.1 mm, down: true)
+
+  // why: el labio va a 45 grados para que salga sin soportes; el disco apoya en él y no hace ruido.
+  let u = formula(r, is: circle(r: r, center: [0, disco_y]) + rect(2 * r, 120 mm - disco_y, center: [0, (120 mm + disco_y) / 2]))
+  sketch paso_plano on xy(fondo) { paso = u(hueco_r - 4 mm) }
+  paso = cut(paso_plano, depth: 9 mm)
+  sketch ancho_plano on xy(fondo) { ancho = u(hueco_r) }
+  ancho = cut(ancho_plano, depth: 3.6 mm)
+  labio = chamfer(edges(ancho.floor, paso.walls), 3.9 mm)
+
+  // Ventilación detrás del motor, en arcos como los surcos de un disco.
+  let surco = formula(r, is: spin(move(stroke([r * cos(12 deg), r * sin(12 deg)], arc([r * cos(108 deg), r * sin(108 deg)], center: [0, 0], way: ccw), width: 2.4 mm), by: [0, 0]), count: 3))
+  sketch vent_plano on xy(-24 mm) {
+    s1 = move(surco(9 mm), by: [-20 mm, 12 mm])
+    s2 = move(surco(15 mm), by: [-20 mm, 12 mm])
+    s3 = move(surco(21 mm), by: [-20 mm, 12 mm])
+    s4 = move(surco(27 mm), by: [-20 mm, 12 mm])
+    s5 = move(surco(33 mm), by: [-20 mm, 12 mm])
+  }
+  ventilacion = cut(vent_plano, depth: 3 mm)
+
+  // Tornillos M3x10 de la tapa.
+  // why: 4 mm y no 3,4, porque la tapa es de PETG y el marco de PLA: en los 182 mm que hay entre tornillos pueden achicar distinto. La cabeza, de 5,5, tapa el agujero.
+  sketch tornillos_plano on xy(-24 mm) { agujeros = repeat(circle(d: 4 mm), at: [[91 mm, 91 mm], [-91 mm, 91 mm], [-91 mm, -91 mm], [91 mm, -36 mm]]) }
+  tornillos = cut(tornillos_plano, depth: 10.5 mm)
+
+  // Ojales para colgar: entra la cabeza (hasta 9 mm) y el tornillo sube por la ranura de 4,8 mm. Están a 174 mm uno del otro.
+  let ojos = [[-87 mm, 0], [87 mm, 0]]
+  sketch cabeza_plano on xy(-25 mm) { cabeza = repeat(slot(from: [0, 58 mm], to: [0, 72 mm], width: 10.6 mm), at: ojos) }
+  cabeza = cut(cabeza_plano, depth: 3.6 mm)
+  sketch ranura_plano on xy(-27 mm) { ranura = repeat(slot(from: [0, 58 mm], to: [0, 72 mm], width: 4.8 mm), at: ojos) }
+  ranura = cut(ranura_plano, depth: 8 mm)
+  cono = chamfer(edges(cabeza.floor, ranura.walls), 2.8 mm)
+  sketch entrada_plano on xy(-27 mm) { entrada = repeat(circle(d: 10.6 mm, center: [0, 58 mm]), at: ojos) }
+  entrada = cut(entrada_plano, depth: 8 mm)
+  // Asiento al final de cada ranura, 0,8 mm más hondo: la cabeza cae ahí y el cuadro queda trabado. Para sacarlo hay que apoyarlo contra la pared y levantarlo.
+  // why: el centro va en y = 72,3 y no en 72, porque ahí queda el tornillo cuando su cuello, de 4 a 4,5 mm, apoya en el final de la ranura.
+  // why: el cono es de 45 grados para que salga sin soportes, y detrás le quedan 1,8 mm de pared derecha.
+  frame asiento_1 = place(origin: [87 mm, 72.3 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame asiento_2 = place(origin: [-87 mm, 72.3 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  let perfil = formula(is: polygon([[0, -28 mm], [5.3 mm, -28 mm], [5.3 mm, -29.3 mm], [2.4 mm, -32.2 mm], [0, -32.2 mm]]))
+  sketch asiento_1_plano on asiento_1 { perfil_1 = perfil() }
+  asiento_a = cut(asiento_1_plano, axis: y)
+  sketch asiento_2_plano on asiento_2 { perfil_2 = perfil() }
+  asiento_b = cut(asiento_2_plano, axis: y)
+
+  // Letras grabadas en la cara de atrás.
+  sketch rotulos_plano on tapa.end {
+    titulo = turn(text("CÓDIGO GRAY", height: 7 mm, font: bold, at: [8 mm, -90.5 mm], align: center), 270 deg)
+    // Cada entrada tiene su texto justo arriba, en dos renglones para que no se junten.
+    usb_1 = turn(text("USB", height: 4 mm, font: bold, at: [-57 mm, -84 mm], align: center), 180 deg)
+    usb_2 = turn(text("5 V", height: 4 mm, font: bold, at: [-57 mm, -90 mm], align: center), 180 deg)
+    ficha_1 = turn(text("SOLO", height: 4 mm, font: bold, at: [-39.8 mm, -84 mm], align: center), 180 deg)
+    ficha_2 = turn(text("5 V", height: 4 mm, font: bold, at: [-39.8 mm, -90 mm], align: center), 180 deg)
+  }
+  rotulos = cut(rotulos_plano, depth: 0.5 mm)
+
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame repuesto = place(origin: [0, disco_y - 0.5 mm, -26.2 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame print_bed = place(tapa.start, at: [0, -70 mm])
+}

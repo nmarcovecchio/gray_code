@@ -1,0 +1,14 @@
+partdown 3
+part "Tornillo M3" {
+  bought
+  designation "M3 x {largo:mm}"
+  material "1018 steel"
+  color "#8d9197"
+  param largo = 10 mm in 6..40 mm "Largo"
+  // rough: cabeza cilíndrica de 5,5 x 3, la más grande de las comunes. z apunta hacia la punta; el origen es donde apoya la cabeza.
+  sketch cabeza_plano on xy { cabeza = circle(d: 5.5 mm) - ngon(6, across: 2.5 mm) }
+  cabeza = extrude(cabeza_plano, 3 mm, down: true)
+  sketch cuerpo_plano on xy(-1 mm) { cuerpo = circle(d: 3 mm) }
+  cuerpo = extrude(cuerpo_plano, largo + 1 mm)
+  frame apoyo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

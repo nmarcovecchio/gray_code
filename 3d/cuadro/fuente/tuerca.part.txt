@@ -1,0 +1,11 @@
+partdown 3
+part "Tuerca M3" {
+  bought
+  designation "M3"
+  material "1018 steel"
+  color "#8d9197"
+  param alto = 2.4 mm in 2..4.2 mm "Alto: 2,4 común, 4 autofrenante"
+  sketch plano on xy { tuerca = ngon(6, across: 5.5 mm) - circle(d: 3.05 mm) }
+  tuerca = extrude(plano, alto)
+  frame apoyo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

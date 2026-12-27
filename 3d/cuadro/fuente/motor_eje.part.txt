@@ -1,0 +1,13 @@
+partdown 3
+part "Eje del motor" {
+  bought
+  designation ""
+  mass 2 g
+  color "#d9dbe0"
+  // Va separado del cuerpo del motor para que en el modelo gire junto con el disco. Ø5 con dos planos a 3 mm.
+  sketch vastago_plano on xy(-1.5 mm) { redondo = circle(d: 5 mm) }
+  vastago = extrude(vastago_plano, 2.5 mm)
+  sketch planos_plano on xy(0.9 mm) { planos = circle(d: 5 mm) & rect(6 mm, 3 mm) }
+  punta = extrude(planos_plano, 6.1 mm)
+  frame eje = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

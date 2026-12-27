@@ -1,0 +1,25 @@
+partdown 3
+part "Placa principal" {
+  bought
+  designation "Placa fresada en la CNC, ver placas/"
+  mass 25 g
+  color "#c9a26a"
+  // rough: volumen simple. Los puntos de soldadura se dibujan como un bloque de 2,5 mm de alto, 2 mm adentro del borde.
+  // Agujeros por donde pasan las cinco patitas de la placa de las luces.
+  let patitas_luces = [[18.1 mm, -64.35 mm], [12.9 mm, -57.75 mm], [20.7 mm, -59.9 mm], [15.5 mm, -62 mm], [23.3 mm, -55.23 mm]]
+  sketch plano on xy(-15.4 mm) {
+    contorno = polygon([[5 mm, -96.5 mm], [91 mm, -96.5 mm], [95 mm, -92.5 mm], [95 mm, -47 mm], [56 mm, -47 mm], [56 mm, 3 mm], [5 mm, 3 mm]])
+    agujeros = repeat(circle(d: 3.2 mm), at: [[9.5 mm, -2 mm], [9 mm, -84 mm], [90.5 mm, -52 mm], [50.5 mm, -4 mm]])
+    patitas = repeat(circle(d: 1 mm), at: patitas_luces)
+    placa = contorno - agujeros - patitas
+  }
+  placa = extrude(plano, 1.6 mm, down: true)
+  sketch soldaduras_plano on xy(-16.9 mm) {
+    zona = polygon([[7 mm, -94.5 mm], [90.17 mm, -94.5 mm], [93 mm, -91.67 mm], [93 mm, -49 mm], [54 mm, -49 mm], [54 mm, 1 mm], [7 mm, 1 mm]])
+    libres = repeat(circle(d: 8.4 mm), at: [[9.5 mm, -2 mm], [9 mm, -84 mm], [90.5 mm, -52 mm], [50.5 mm, -4 mm]])
+    patitas = repeat(circle(d: 1 mm), at: patitas_luces)
+    soldaduras = zona - libres - patitas
+  }
+  soldaduras = extrude(soldaduras_plano, 2.6 mm, down: true)
+  frame lugar = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
