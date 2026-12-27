@@ -27,7 +27,7 @@ Un cuadro de 20 × 20 cm con aspecto de tocadiscos. Un disco de 15 cm gira, y un
 Los dos discos giran igual y los leen los mismos ocho sensores. Con el natural, en unos 100 de los 256 pasos el cuadro lee números que no van, y las luces quedan rojas. Con el Gray, en ninguno.
 
 <p align="center">
-  <img src="imagenes/natural-y-gray.webp" alt="Una vuelta con cada disco: el natural suma 247 saltos y el Gray, ninguno" width="100%">
+  <img src="imagenes/natural-y-gray.webp" alt="Una vuelta con cada disco: el natural suma 244 saltos y el Gray, ninguno" width="100%">
 </p>
 
 **Por qué pasa.** Los ocho sensores tendrían que ver el borde en el mismo instante, y siempre hay alguno corrido unas décimas de milímetro. De 127 a 128, en natural cambian los ocho bits: por un ratito algunos ya son los del número nuevo y otros todavía los del viejo. En Gray, entre dos posiciones vecinas cambia siempre un solo bit, así que no hay mezcla posible.
@@ -41,7 +41,7 @@ Los dos discos giran igual y los leen los mismos ocho sensores. Con el natural, 
 | Bits que cambian, en total | 510 | 256 |
 | Pasos en los que cambia más de uno a la vez | 128 | 0 |
 | De 127 a 128, y de 255 a 0 | los 8 | 1 |
-| Saltos en la animación, con sensores corridos hasta 0,2 mm | 247 | 0 |
+| Saltos en la animación, con sensores corridos hasta 0,2 mm | 244 | 0 |
 
 ## Cómo está hecho
 
@@ -49,18 +49,9 @@ Los dos discos giran igual y los leen los mismos ocho sensores. Con el natural, 
   <img src="imagenes/armado.webp" alt="Las piezas del cuadro, sueltas, se van juntando hasta quedar armado" width="100%">
 </p>
 
-```mermaid
-flowchart LR
-  IR["8 LED infrarrojos<br/>en el brazo"] -- luz --> D(["Disco<br/>de 8 pistas"])
-  D -- "pasa o no pasa" --> S["8 sensores"]
-  S -- "8 bits a la vez" --> N["Arduino Nano"]
-  N -- ULN2003A --> M["Motor 28BYJ-48"]
-  M -- lo hace girar --> D
-  N -- MAX7219 --> L["8 luces,<br/>una por bit"]
-  N -- I2C --> O["Pantalla OLED"]
-  N -- USB --> A["App en la compu"]
-  B["2 botones"] --> N
-```
+<p align="center">
+  <img src="imagenes/esquema.webp" alt="Esquema: la luz de los ocho LED infrarrojos pasa o no por las ranuras del disco, la ven los ocho sensores y el Arduino Nano recibe ocho bits. El Nano mueve el motor, prende las ocho luces, escribe en la pantalla OLED y habla por USB con la app. Los dos botones van al Nano" width="100%">
+</p>
 
 - **Los discos se cambian sin herramientas.** El brazo se corre como el de un tocadiscos, el motor frena solo y el cuadro reconoce qué disco le pusiste. El que no se usa se guarda atrás.
 - **Una luz grande por bit**, con un LED blanco cálido y uno rojo: el rojo prende cuando hay una lectura falsa.
