@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "ejes": "Milimetros y grados. Origen en el centro del panel. Mirando el cuadro de frente: x a la derecha, y hacia arriba, z hacia quien mira. z=0 es la cara delantera del panel. Los angulos crecen en sentido antihorario visto de frente.",
+  "panel": {
+    "lado": 200, "radio_esquina": 10, "espesor_frente": 3.0, "pared": 3.0,
+    "cavidad_medio_lado": 97.0, "tapa_z": [-26.0, -24.0],
+    "tornillos_tapa": [[-91.0, 91.0], [91.0, 91.0], [-91.0, -91.0], [91.0, -36.0]]
+  },
+  "disco": {
+    "centro": [-12.0, 12.0], "diametro": 150.0, "z": [3.0, 5.4],
+    "cubo_diametro": 16.0, "cubo_z": [1.0, 5.4],
+    "posiciones": 256, "ranura_radial": 3.4, "tabique": 1.6,
+    "regla": "La posicion n ocupa el angulo [n, n+1)*360/256 en sentido antihorario visto de frente. Ranura = bit 1 = pasa la luz. Bit 7 adentro, bit 0 afuera. El disco gira en sentido horario visto de frente y la lectura crece.",
+    "capas": {
+      "frente": {"z": [4.4, 5.4], "material": "PLA del color del disco"},
+      "atras": {"z": [1.0, 4.4], "material": "PLA negro"},
+      "impresion": "Frente contra la cama, capas de 0.2. Un solo cuerpo, con una pausa antes de la capa 6 (1.0 mm de altura) para cambiar el filamento.",
+      "nota": "El negro tapa el infrarrojo y el color es solo la vista. Las dos capas en PLA, porque PLA y PETG no se pegan entre si."
+    }
+  },
+  "plato": {
+    "centro": [-12.0, 12.0], "radio": 76.5, "z": [0.0, 0.8], "agujero_central": 24.0,
+    "nota": "Pieza fija. Lamina negra apoyada en el panel, detras del disco. Hace que las ranuras se vean negras y disimula el bloque de sensores. Lleva una ventana sobre el bloque."
+  },
+  "etiqueta": {
+    "radio": 30.5, "z": [5.4, 6.2], "base": 0.4, "letras": 0.4, "agujero_eje": 6.0,
+    "textos": {"gray": ["GRAY", "8 bits"], "natural": ["NATURAL", "8 bits"]},
+    "nota": "Centro de cada disco: circulo de PLA negro con letras de PLA blanco en relieve, pegado al frente. Capas de 0.2 y una pausa antes de la capa 3. El eje asoma por el medio."
+  },
+  "repuesto": {
+    "lugar": "bolsillo detras de la tapa trasera", "centro": [0.0, 0.0], "z": [-34.0, -26.0], "luz": 6.0, "pared": 2.0,
+    "nota": "El disco que no esta puesto entra deslizando, como un vinilo en su sobre. Los ojales para colgar quedan al ras del fondo nuevo."
+  },
+  "materiales": {
+    "marco": "PLA beige", "textos_del_frente": "negro", "discos": "PLA de color adelante y PLA negro atras (el Gray, naranja; el natural, azul)", "etiqueta": "PLA negro con letras de PLA blanco", "bloque_sensores": "PETG negro", "plato": "PETG negro",
+    "brazo": "PETG gris", "tapa_trasera": "PETG negro", "pulsadores": "PETG negro", "marquito_pantalla": "PETG negro", "pie": "PETG negro", "abrazadera_motor": "PETG negro",
+    "difusor_luces": "PLA blanco o natural"
+  },
+  "lectura": {
+    "angulo": -30.0,
+    "radios_por_bit": {"7": 35, "6": 40, "5": 45, "4": 50, "3": 55, "2": 60, "1": 65, "0": 70},
+    "sensores_xy": {"7": [18.31, -5.50], "6": [22.64, -8.00], "5": [26.97, -10.50], "4": [31.30, -13.00], "3": [35.63, -15.50], "2": [39.96, -18.00], "1": [44.29, -20.50], "0": [48.62, -23.00]},
+    "patas": "Separadas 2.54 en la direccion n=(-0.5,-0.8660), perpendicular a la linea de lectura: colector en S+1.27*n (abajo a la izquierda), emisor (pata larga) en S-1.27*n.",
+    "pata_corta_largo": 12.0
+  },
+  "bloque_sensores": {
+    "nota": "Pieza negra aparte que entra en una ventana del panel y se apoya en la placa.",
+    "r": [31.0, 74.0], "ancho": 11.0, "z": [-15.4, 0.0],
+    "piel_z": [-1.0, 0.0], "ranura_ancho": 0.8, "ranura_radial": 3.0,
+    "agujero_domo": {"diametro": 3.2, "z": [-5.4, -1.0]},
+    "agujero_base": {"diametro": 4.4, "z": [-15.4, -5.4]}
+  },
+  "brazo": {
+    "pivote": [65.94, -33.00], "distancia_pivote_centro": 90.0, "giro_para_guardar": 80.0,
+    "sentido_guardar": "horario visto de frente: la punta termina arriba a la derecha",
+    "z": [7.2, 18.2], "ancho": 16.0, "largo_desde_pivote": 65.0,
+    "base_diametro": 24.0, "base_z": [0.0, 7.0], "poste_atras_diametro": 12.0, "poste_atras_z": [-20.4, -3.0],
+    "tornillo": "M3x35 con tuerca autofrenante atras",
+    "base_tornillos": [[73.74, -19.49], [58.14, -46.51]],
+    "base_orejas": {"diametro": 11.6, "alto": 6.6, "asiento_cabeza_z": 3.4, "giro_para_alinear": 2.2, "apoyo_atras": {"diametro": 11.0, "z": [-7.0, -3.0], "y_min": -51.4}, "nota": "Los tornillos entran desde el frente. Con ellos flojos la base gira ese poco para cada lado, para alinear los LED."},
+    "paso_cables": "ranura en arco alrededor del pivote, radio 6.5 a 9.5",
+    "contrapeso": {"distancia": 16.0, "diametro": 15.0},
+    "led_distancia_al_pivote_por_bit": {"7": 55, "6": 50, "5": 45, "4": 40, "3": 35, "2": 30, "1": 25, "0": 20},
+    "led_punta_z": 7.7,
+    "placa": {"d": [13.0, 61.0], "ancho": 13.0, "z": [12.9, 14.5], "nota": "Sin tornillos: la sujeta la tapa del brazo. Cobre hacia quien mira, LED hacia el disco."}
+  },
+  "motor": {
+    "tipo": "28BYJ-48", "eje": [-12.0, 12.0], "cuerpo_centro": [-20.0, 12.0], "cara_z": -3.0,
+    "cuerpo_diametro": 28.0, "cuerpo_largo": 19.0, "orejas": [[-20.0, 29.5], [-20.0, -5.5]],
+    "oreja_agujero": 4.2, "oreja_radio": 3.5, "oreja_espesor": 1.0,
+    "resalte": {"diametro": 9.0, "alto": 1.5}, "eje_diametro": 5.0, "eje_entre_planos": 3.0,
+    "eje_punta_z": 7.0, "planos_z": [1.0, 7.0],
+    "salida_cable": {"hacia": "-x", "alcance_desde_cuerpo": 17.0, "ancho": 14.6}, "cable_largo": 230,
+    "abrazadera": {"z": [-11.2, -4.0], "radio": 17.6, "orejas_diametro": 11.2, "nota": "Una C que abraza el motor por atras de sus orejas y lleva sus dos tuercas. Se abre hacia la salida del cable."}
+  },
+  "placa_principal": {
+    "contorno": [[5.0, -96.5], [91.0, -96.5], [95.0, -92.5], [95.0, -47.0], [56.0, -47.0], [56.0, 3.0], [5.0, 3.0]],
+    "z_componentes": -15.4, "z_cobre": -17.0, "altura_soldaduras": 2.5,
+    "agujeros_m3": [[9.5, -2.0], [9.0, -84.0], [90.5, -52.0], [50.5, -4.0]], "agujero_diametro": 3.2, "poste_diametro": 8.0,
+    "poste_grueso": {"diametro": 11.0, "z": [-11.4, -3.0], "luz_al_bloque": 0.5, "luz_al_boton": 0.6},
+    "poste_aplanado": {"poste": [9.0, -84.0], "y_max": -80.4, "y_max_adelante": -79.6, "cambia_en_z": -10.4, "x_max_adelante": 13.0},
+    "nota": "Vista de frente = lado de los componentes. El cobre queda atras. Cada poste mide 8 mm donde apoya la placa y 11 donde va la tuerca. Al de (9, -84) se le aplana la parte de arriba para que pase la placa de luces."
+  },
+  "nano": {
+    "centro_x": 57.0, "borde_usb_y": -95.5, "largo": 43.18, "ancho": 17.78,
+    "fila_izquierda_x": 49.38, "fila_derecha_x": 64.62, "primer_pin_y": -91.69, "paso": 2.54,
+    "nota": "USB hacia abajo. Vista de frente: fila izquierda de abajo hacia arriba D12, D11, D10 ... D2, GND, RST, RX, TX. Fila derecha de abajo hacia arriba D13, 3V3, AREF, A0 ... A7, 5V, RST, GND, VIN.",
+    "usb_centro_z": -9.4, "muesca_usb": {"ancho": 14.0, "alto": 11.5}, "techo_usb_z": -7.2, "techo_icsp_z": -2.8,
+    "icsp": {"centro": [57.0, -55.5], "tamano": [7.8, 5.2], "rebaje_en_panel": 1.2}
+  },
+  "pantalla": {
+    "tipo": "OLED 1.3 pulgadas I2C 128x64 SH1106, 4 pines GND VCC SCL SDA", "a_confirmar": "si el que llega mide mas de 36 x 34, o tiene las patas en otro lado, avisar antes de imprimir el marco y de fresar la placa",
+    "modulo": [35.4, 33.5], "centro": [74.7, -79.4], "z": [-4.4, -1.7], "alto_piezas_atras": 1.2, "patas_al_borde": 2.0,
+    "vidrio": {"centro": [74.7, -79.4], "tamano": [34.5, 23.0]},
+    "area_visible": [29.42, 14.7], "ventana_centro": [74.7, -77.35], "ventana": [31.0, 16.5],
+    "modulo_maximo": [36.0, 34.0], "hueco_en_panel": {"centro": [74.7, -79.4], "tamano": [36.6, 35.0], "z": -1.2, "sigue_hasta_atras": true},
+    "conector_xy": {"GND": [70.89, -64.65], "VCC": [73.43, -64.65], "SCL": [75.97, -64.65], "SDA": [78.51, -64.65]},
+    "nota": "Enchufada en un zocalo hembra de 8.5 mm. Medidas del modulo comun, tomadas de la hoja de datos del DM-OLED13-637 y del plano de Pololu 3760. El hueco deja entrar modulos de hasta 36 x 34. La ventana va en un marquito impreso aparte."
+  },
+  "luces": {
+    "tipo": "dos LED comunes de 3 mm por luz, uno blanco calido y uno rojo", "paso": 16.667, "y": -74.0,
+    "x_por_bit": {"7": -87.30, "6": -70.63, "5": -53.97, "4": -37.30, "3": -20.63, "2": -3.97, "1": 12.70, "0": 29.37},
+    "ventana_diametro": 9.0, "tubo": {"exterior": 10.4, "interior": 8.6},
+    "nota": "Los LED van en su propia placa, placa_luces, con un MAX7219 que los maneja. El difusor lleva un tubo por luz, que llega hasta esa placa."
+  },
+  "placa_luces": {
+    "contorno": [[-92.6, -79.62], [33.3, -79.62], [33.3, -70.9], [25.3, -70.9], [25.3, -53.2], [0.0, -53.2], [0.0, -47.0], [-8.0, -47.0], [-8.0, -53.2], [-47.6, -53.2], [-47.6, -67.0], [-75.0, -67.0], [-75.0, -62.0], [-83.0, -62.0], [-83.0, -69.6], [-92.6, -69.6]],
+    "z_componentes": -10.8, "z_cobre": -12.4, "altura_soldaduras": 2.0,
+    "agujeros_m3": [[-79.0, -66.0], [-4.0, -51.0]], "agujero_diametro": 3.2, "poste_diametro": 11.0,
+    "led": {"blanco_dx": {"7": -1.95, "6": 1.95, "5": -1.95, "4": 1.95, "3": -1.95, "2": 1.95, "1": -1.95, "0": 1.95}, "anodo_y": -72.73, "catodo_y": -75.27, "diametro": 3.9, "alto": 5.5},
+    "chip": {"tipo": "MAX7219 DIP-24 angosto, soldado directo", "centro": [-28.97, -62.59], "tamano": [32.2, 9.6], "alto_max": 5.4},
+    "resistencia": {"centro": [-28.97, -69.82], "tamano": [9.6, 2.6], "cuerpo": [6.5, 2.6], "alto_max": 2.6},
+    "capacitor": {"centro": [-5.3, -61.81], "tamano": [2.8, 7.2], "alto_max": 7.0},
+    "patitas": {"5V": [18.1, -64.35], "GND": [12.9, -57.75], "DIN": [20.7, -59.9], "CLK": [15.5, -62.0], "LOAD": [23.3, -55.23]},
+    "nota": "Vista de frente = lado de los componentes; el cobre queda atras. Va 3 mm adelante de la placa principal, y las cinco patitas unen las dos sin cables. El rojo de cada luz esta al otro lado del blanco, a la misma distancia del centro. Anodo (pata larga) arriba."
+  },
+  "pulsadores": {"tipo": "6x6x5", "A": [16.0, -90.0], "B": [30.0, -90.0], "tapa_diametro": 8.0, "pestana_diametro": 10.0},
+  "alimentacion": {
+    "fuente": "5 V, 1 A o mas, con plug hueco de 5.5 x 2.1 mm y positivo al centro",
+    "ficha": "DC-005: hembra para plaqueta, de tres patas, soldada a la placa principal",
+    "centro_x": 39.8, "frente_y": -99.5, "fondo_y": -85.0, "ancho": 9.0, "z": [-15.4, -4.4], "eje_z": -8.9,
+    "patas_xy": {"centro": [39.8, -85.8], "manga": [39.8, -91.8], "costado": [44.5, -88.8]},
+    "muesca": {"ancho": 10.0, "z": -3.9},
+    "nota": "Sobresale 3 mm del borde de la placa, metida en una muesca de la pared de abajo, abierta hacia atras como la del USB. Medidas del plano PJ-202A de CUI, que es el mismo formato. La pata del costado no se conecta."
+  },
+  "colgado": {
+    "tornillos": [[-87.0, 72.3], [87.0, 72.3]], "baja": 14.0, "rosca_max": 4.5, "cabeza_max": 9.0, "sale": [8.0, 9.0],
+    "nota": "Centro de cada tornillo con el cuadro ya trabado. Sale es cuanto asoma de la pared, contando la cabeza."
+  },
+  "zonas_placa": {
+    "uln2003": {"centro": [75.24, -85.0], "tamano": [10.2, 20.4], "alto_max": 8.0},
+    "conector_motor": {"centro": [75.0, -54.5], "tamano": [15.0, 5.8], "alto_libre": 12.4},
+    "resistencias": {"centro": [35.84, -36.0], "tamano": [23.4, 3.0], "alto_max": 10.5},
+    "resistencia_pulsador_A": {"centro": [21.6, -83.01], "tamano": [2.6, 9.6], "cuerpo": [2.6, 6.5], "alto_max": 2.6},
+    "resistencia_pulsador_B": {"centro": [30.29, -84.7], "tamano": [9.6, 2.6], "cuerpo": [6.5, 2.6], "alto_max": 2.6},
+    "electrolitico": {"centro": [45.0, -47.2], "tamano": [14.4, 8.2], "alto_max": 8.5}
+  },
+  "cables": {
+    "brazo": {"mas": [83.9, -49.2], "menos": [83.9, -52.9]},
+    "nota": "Donde se suelda cada cable en la placa principal. El pad cuadrado es el +."
+  },
+  "pilas": {
+    "portapilas_max": [71, 66, 20],
+    "centro": [0, -122.44, -58.3],
+    "puente": {"tamano": [177.4, 70.6, 9.4], "hueco": [71.6, 66.6], "piso_sobre_la_mesa": 4.9},
+    "diodo": {"recargables": "1N5819", "alcalinas": "1N4007"},
+    "aviso_mv": 3900,
+    "nota": "Optativo. Cuatro AA acostadas entre los dos pies, inclinadas 10 grados como la mesa. centro es el de una caja de 70 x 64.5 x 19.6. El plug va en la ficha de alimentacion."
+  },
+  "tornilleria": {
+    "tornillos": {"M3x10": 14, "M3x35": 1, "tipo": "Allen de cabeza cilindrica (DIN 912), llave de 2.5", "cabeza": {"diametro": 5.5, "alto": 3.0}},
+    "tuercas": {"comunes": 14, "autofrenantes": 1, "entre_caras": 5.5, "alto_comun": 2.4, "alto_autofrenante": 4.0, "tipo": "M3 (DIN 934) y M3 autofrenante"},
+    "alojamiento": {"entre_caras": 5.6, "alto_comun": 2.6, "alto_autofrenante": 4.2, "pasante": 3.4, "expulsor": 2.0, "escalones_del_techo": [0.2, 0.2]},
+    "nota": "Ejes del cuadro armado, visto de frente. El alojamiento ya anduvo impreso con estas tuercas en otro proyecto. Cada tuerca entra de costado por su boca y no gira. centro es el del alojamiento, cabeza es el lado por donde entra el tornillo, y el expulsor es el agujerito para empujarla hacia afuera con un clip. apoyo es donde asienta la cabeza del tornillo.",
+    "lista": [
+      {"id": "motor_1", "pieza": "abrazadera_motor", "donde": "abrazadera del motor, arriba", "centro": [-20, 29.5, -7.5], "tipo": "comun", "cabeza": "+z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [-20, 26.27, -7.5], "afuera": [-20, 25, -7.5]}, "tornillo": {"largo": 10, "apoyo": [-20, 29.5, -0.8], "sobre": "plato"},
+       "nota": "Se empuja desde el hueco del motor, con el motor afuera."},
+      {"id": "motor_2", "pieza": "abrazadera_motor", "donde": "abrazadera del motor, abajo", "centro": [-20, -5.5, -7.5], "tipo": "comun", "cabeza": "+z", "boca": [0, -1, 0],
+       "expulsor": {"adentro": [-20, -2.27, -7.5], "afuera": [-20, -1, -7.5]}, "tornillo": {"largo": 10, "apoyo": [-20, -5.5, -0.8], "sobre": "plato"},
+       "nota": "Se empuja desde el hueco del motor, con el motor afuera."},
+      {"id": "base_1", "pieza": "marco", "donde": "atras de la base del brazo, a la derecha", "centro": [73.74, -19.49, -4.3], "tipo": "comun", "cabeza": "+z", "boca": [1, 0, 0],
+       "expulsor": {"adentro": [70.51, -19.49, -4.3], "afuera": [68.24, -19.49, -4.3]}, "tornillo": {"largo": 10, "apoyo": [73.74, -19.49, 3.4], "sobre": "brazo_base"}},
+      {"id": "base_2", "pieza": "marco", "donde": "atras de la base del brazo, a la izquierda", "centro": [58.14, -46.51, -4.3], "tipo": "comun", "cabeza": "+z", "boca": [1, 0, 0],
+       "expulsor": {"adentro": [54.91, -46.51, -4.3], "afuera": [52.64, -46.51, -4.3]}, "tornillo": {"largo": 10, "apoyo": [58.14, -46.51, 3.4], "sobre": "brazo_base"}},
+      {"id": "pivote", "pieza": "marco", "donde": "poste del eje del brazo", "centro": [65.94, -33, -12.1], "tipo": "autofrenante", "cabeza": "+z", "boca": [1, 0, 0],
+       "expulsor": {"adentro": [62.71, -33, -12.1], "afuera": [59.94, -33, -12.1]}, "tornillo": {"largo": 35, "apoyo": [65.94, -33, 15], "sobre": "brazo"}},
+      {"id": "luces_1", "pieza": "marco", "donde": "placa de las luces, a la izquierda", "centro": [-79, -66, -5.5], "tipo": "comun", "cabeza": "-z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [-79, -69.23, -5.5], "afuera": [-79, -70.6, -5.5]}, "tornillo": {"largo": 10, "apoyo": [-79, -66, -12.4], "sobre": "placa_luces"}},
+      {"id": "luces_2", "pieza": "marco", "donde": "placa de las luces, a la derecha", "centro": [-4, -51, -5.5], "tipo": "comun", "cabeza": "-z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [-4, -54.23, -5.5], "afuera": [-4, -56.5, -5.5]}, "tornillo": {"largo": 10, "apoyo": [-4, -51, -12.4], "sobre": "placa_luces"}},
+      {"id": "placa_1", "pieza": "marco", "donde": "placa principal, arriba a la izquierda", "centro": [9.5, -2, -8.9], "tipo": "comun", "cabeza": "-z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [9.5, -5.23, -8.9], "afuera": [9.5, -7.5, -8.9]}, "tornillo": {"largo": 10, "apoyo": [9.5, -2, -17], "sobre": "placa_principal"}},
+      {"id": "placa_2", "pieza": "marco", "donde": "placa principal, abajo a la izquierda", "centro": [9, -84, -8.9], "tipo": "comun", "cabeza": "-z", "boca": [-1, 0, 0],
+       "expulsor": {"adentro": [12.23, -84, -8.9], "afuera": [13, -84, -8.9]}, "tornillo": {"largo": 10, "apoyo": [9, -84, -17], "sobre": "placa_principal"}},
+      {"id": "placa_3", "pieza": "marco", "donde": "placa principal, a la derecha", "centro": [90.5, -52, -8.9], "tipo": "comun", "cabeza": "-z", "boca": [0, -1, 0],
+       "expulsor": {"adentro": [90.5, -48.77, -8.9], "afuera": [90.5, -46.5, -8.9]}, "tornillo": {"largo": 10, "apoyo": [90.5, -52, -17], "sobre": "placa_principal"},
+       "nota": "El clip entra desde arriba, por el agujero de 2.6 que cruza el apoyo de la tapa (y de -42.5 a -29.5)."},
+      {"id": "placa_4", "pieza": "marco", "donde": "placa principal, arriba a la derecha", "centro": [50.5, -4, -8.9], "tipo": "comun", "cabeza": "-z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [50.5, -7.23, -8.9], "afuera": [50.5, -9.5, -8.9]}, "tornillo": {"largo": 10, "apoyo": [50.5, -4, -17], "sobre": "placa_principal"}},
+      {"id": "tapa_1", "pieza": "marco", "donde": "tapa, arriba a la derecha", "centro": [91, 91, -20.3], "tipo": "comun", "cabeza": "-z", "boca": [0, -1, 0],
+       "expulsor": {"adentro": [91, 94.23, -20.3], "afuera": [91, 100, -20.3]}, "tornillo": {"largo": 10, "apoyo": [91, 91, -26], "sobre": "tapa_trasera"},
+       "nota": "El agujerito sale por el canto de arriba."},
+      {"id": "tapa_2", "pieza": "marco", "donde": "tapa, arriba a la izquierda", "centro": [-91, 91, -20.3], "tipo": "comun", "cabeza": "-z", "boca": [0, -1, 0],
+       "expulsor": {"adentro": [-91, 94.23, -20.3], "afuera": [-91, 100, -20.3]}, "tornillo": {"largo": 10, "apoyo": [-91, 91, -26], "sobre": "tapa_trasera"},
+       "nota": "El agujerito sale por el canto de arriba."},
+      {"id": "tapa_3", "pieza": "marco", "donde": "tapa, abajo a la izquierda", "centro": [-91, -91, -20.3], "tipo": "comun", "cabeza": "-z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [-91, -94.23, -20.3], "afuera": [-91, -100, -20.3]}, "tornillo": {"largo": 10, "apoyo": [-91, -91, -26], "sobre": "tapa_trasera"},
+       "nota": "El agujerito sale por el canto de abajo."},
+      {"id": "tapa_4", "pieza": "marco", "donde": "tapa, a la derecha", "centro": [91, -36, -20.3], "tipo": "comun", "cabeza": "-z", "boca": [0, 1, 0],
+       "expulsor": {"adentro": [91, -39.23, -20.3], "afuera": [91, -42.5, -20.3]}, "tornillo": {"largo": 10, "apoyo": [91, -36, -26], "sobre": "tapa_trasera"}}
+    ]
+  }
+}

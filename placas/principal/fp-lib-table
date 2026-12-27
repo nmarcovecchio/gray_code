@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "cuadro") (type "KiCad") (uri "${KIPRJMOD}/../lib/cuadro.pretty") (options "") (descr "Piezas del cuadro"))
+)

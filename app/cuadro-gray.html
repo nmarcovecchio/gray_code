@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Cuadro Código Gray</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f08a3c'/%3E%3Ccircle cx='16' cy='16' r='11.8' fill='none' stroke='%231f1f22' stroke-width='2.8' stroke-dasharray='6 4'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231f1f22'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23eee'/%3E%3C/svg%3E">
+<style>
+/* Los colores salen de comun/vista.svg. El rojo queda reservado para los saltos. */
+:root{
+  --crema:#efe6d6; --crema3:#d8ccb6; --linea:#b9ab93;
+  --tinta:#2c2720; --tinta2:#5b5144;
+  --negro:#1f1f22; --grafito:#2b2b2e;
+  --natural:#3f95cf; --gray:#f08a3c;            /* frente de cada disco. El del natural todavía no está elegido: se cambia acá */
+  --ambar:#ffb347; --rojo:#cf0f1b;
+  --vidrio:#07121c; --cian:#7fd4ff; --papel:#fffcf5;
+  --brillo:.6;
+  --letra:Bahnschrift,"DIN Alternate","Barlow","Segoe UI","Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+/* Todo se mide en rem y el rem sale del tamaño de la ventana: en cualquier proyector entra la misma composición. */
+html{font-size:clamp(9.5px,min(1.14vw,2.04vh),48px);background:var(--grafito)}
+body{margin:0;font:400 1.15rem/1.3 var(--letra);color:var(--tinta)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:.2rem solid #1668c7;outline-offset:.15rem}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+
+.frente{
+  min-width:82rem;min-height:46rem;height:calc(100vh - .8rem);margin:.4rem;padding:.5rem 1.2rem .8rem;
+  display:grid;gap:.6rem 1.2rem;
+  grid-template:3.3rem minmax(0,1fr) auto/42rem minmax(0,1fr);
+  grid-template-areas:"titulo titulo" "aparato lectura" "consola consola";
+  background:var(--crema);border-radius:1.2rem;box-shadow:inset 0 0 0 .12rem #cbbda3;
+}
+
+/* ---- título y conexión ---- */
+header{grid-area:titulo;display:flex;align-items:center;gap:1.4rem;min-width:0}
+h1{font-size:2.15rem;font-weight:700;white-space:nowrap}
+.estado{display:flex;align-items:center;gap:.55rem;font-size:1.2rem;font-weight:600;white-space:nowrap}
+.estado i{width:.85rem;height:.85rem;border-radius:50%;background:var(--ambar);box-shadow:0 0 0 .12rem #a9761f}
+.estado.bien i{background:#2f9e55;box-shadow:0 0 0 .12rem #1d6b38}
+.estado.mal i{background:var(--rojo);box-shadow:0 0 0 .12rem #7d0910}
+#aviso{flex:1;min-width:0;font-size:1.12rem;line-height:1.2;color:var(--tinta)}
+#aviso button{margin-left:.6rem}
+nav{margin-left:auto;display:flex;gap:.6rem}
+.boton{
+  padding:.42rem 1rem;border:0;border-radius:.5rem;white-space:nowrap;font-weight:600;
+  background:var(--crema3);box-shadow:0 .16rem 0 var(--linea);
+}
+.boton:hover{background:#cfc1a7}
+.boton:active{transform:translateY(.12rem);box-shadow:0 .04rem 0 var(--linea)}
+.boton.fuerte{background:var(--tinta);color:var(--crema);box-shadow:0 .16rem 0 #000}
+.boton.fuerte:hover{background:#453d33}
+
+/* ---- el aparato: plato, brazo, fundas y luces ---- */
+.aparato{grid-area:aparato;display:flex;flex-direction:column;gap:.5rem;min-height:0}
+.arriba{flex:1;min-height:0;display:flex;align-items:center;gap:.9rem;container-type:size}
+.plato{position:relative;flex:none;width:min(100cqw - 10.4rem,119.23cqh);aspect-ratio:186/156}
+.plato svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.disco,.reflejo{position:absolute;left:1.075%;top:1.282%;width:81.72%;height:97.436%}
+.disco{transition:transform .42s cubic-bezier(.5,0,.3,1),opacity .3s}
+.disco.afuera{transform:translateX(-14%) scale(1.03);opacity:0}
+.disco canvas{width:100%;height:100%;display:block;will-change:transform}
+.reflejo{
+  border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 12deg,transparent 0 6deg,rgba(255,255,255,.17) 24deg,transparent 46deg 184deg,rgba(255,255,255,.12) 206deg,transparent 228deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 41.5%,#000 42%,#000 98%,transparent 98.5%);
+  mask:radial-gradient(circle closest-side,transparent 41.5%,#000 42%,#000 98%,transparent 98.5%);
+}
+.plato svg.capa-brazo{pointer-events:none}
+.brazo{transform:translate(77.94px,45px) rotate(30deg);transition:transform .8s cubic-bezier(.45,.05,.25,1);pointer-events:auto}
+.brazo.arriba{transform:translate(77.94px,45px) rotate(110deg)}
+.sim .brazo{cursor:pointer}
+.fundas{flex:1;display:flex;flex-direction:column;gap:.95rem;min-width:0}
+.fundas .boton{padding:.55rem .2rem;font-size:1.08rem}
+.funda{
+  position:relative;aspect-ratio:1;padding:.7rem .3rem .7rem .8rem;border:0;border-radius:.35rem;overflow:hidden;text-align:left;
+  color:var(--negro);display:flex;flex-direction:column;justify-content:flex-end;line-height:1.05;
+  box-shadow:0 .2rem .5rem rgba(60,45,25,.35);cursor:default;
+}
+.funda.nat{background:var(--natural)}
+.funda.gra{background:var(--gray)}
+.funda canvas{ /* el disco que espera adentro de la funda */
+  position:absolute;right:-3.2rem;top:-3.2rem;width:6.8rem;height:6.8rem;border-radius:50%;transition:transform .5s;background:var(--negro);box-shadow:0 0 .5rem rgba(0,0,0,.5);
+}
+.funda.puesto canvas{transform:translate(75%,-75%)}
+.funda b{font-size:1.5rem;font-weight:700}
+.funda strong{font-size:3.6rem;font-weight:700;letter-spacing:-.02em}
+.funda strong.vacio{font-size:1.3rem;line-height:1.12;letter-spacing:0;font-weight:400}
+.funda small{font-size:1.05rem}
+.sim .funda{cursor:pointer}
+.sim .funda:not(.puesto):hover canvas{transform:translate(-18%,18%)}
+.funda.puesto{box-shadow:0 0 0 .26rem var(--crema),0 0 0 .5rem var(--tinta)}
+
+.luces{flex:none;display:grid;grid-template-columns:repeat(8,1fr);justify-items:center;row-gap:.25rem;padding-top:.1rem}
+.luz{display:grid;justify-items:center;gap:.3rem}
+.peso{font-size:1.4rem;font-weight:600;line-height:1}
+.foco{
+  width:4.1rem;height:4.1rem;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;font-weight:700;line-height:1;
+  background:radial-gradient(circle at 50% 38%,#e4d9c4,#d0c3aa);color:var(--tinta2);box-shadow:inset 0 0 0 .13rem var(--linea);
+}
+.luz.si .foco{
+  background:radial-gradient(circle at 50% 40%,#fffaf0 0,#ffe3a1 58%,#f5cb74);color:#2b1a00;
+  box-shadow:inset 0 0 0 .13rem #b98a35,0 0 calc(2.2rem*var(--brillo)) calc(.35rem*var(--brillo)) rgba(255,205,110,.95);
+}
+.luces.mal .luz.si .foco{
+  background:radial-gradient(circle at 50% 40%,#ff7d74 0,#dc1a26 58%,#c10f1a);color:#fff;
+  box-shadow:inset 0 0 0 .13rem #8d0a12,0 0 calc(2.2rem*var(--brillo)) calc(.35rem*var(--brillo)) rgba(225,30,40,.7);
+}
+.luz.cambio .foco{outline:.3rem solid var(--tinta);outline-offset:.18rem}
+.pie{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;padding:.35rem .3rem 0 .5rem}
+.ultimo{font-size:1.3rem;line-height:1.1}
+.pie .zoom{align-items:center}
+.pie .zoom span{font-size:1.05rem;color:var(--tinta2);margin-right:.2rem}
+.pie .zoom button{padding:.2rem .55rem}
+#codigo [data-d="1"][aria-pressed=true]{background:var(--natural);color:var(--negro)}
+#codigo [data-d="2"][aria-pressed=true]{background:var(--gray);color:var(--negro)}
+.ultimo b{font-weight:700}
+
+/* ---- la pantallita ---- */
+.lectura{grid-area:lectura;min-width:0;min-height:0;display:grid;gap:.7rem;grid-template-rows:7.5rem minmax(0,1fr) minmax(15.3rem,1.25fr)}
+.pantalla{background:var(--grafito);border-radius:.8rem;padding:.5rem}
+.vidrio{height:100%;border-radius:.35rem;background:var(--vidrio);color:var(--cian);display:flex;align-items:stretch;padding:0 1.5rem;gap:1rem}
+.campo{display:flex;flex-direction:column;justify-content:center;line-height:.95}
+.campo span{font-size:1.2rem;color:#b9e4fb}
+.campo b{font-size:4.7rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.campo.lee,.campo.real{width:8.6rem}
+.campo.lee{text-align:right;margin-left:auto}
+.signo{align-self:end;width:2.6rem;font-size:3.6rem;font-weight:700;line-height:1.45;text-align:center;color:#3f7fa3}
+.campo.saltos{margin-left:auto;padding-left:1.6rem;border-left:.12rem solid #24465c;min-width:13.5rem}
+.campo.saltos b.largo{font-size:3.3rem;line-height:1.36}
+.mal .campo.lee b,.campo.saltos.hay b{color:#ff6058}
+.mal .signo{color:#ff6058}
+.cartel{align-self:center;font-size:2.7rem;font-weight:700;line-height:1.05}
+
+/* ---- la tira de papel ---- */
+.papel{position:relative;min-height:0;border-radius:.3rem;overflow:hidden;background:var(--papel);box-shadow:0 .15rem .45rem rgba(60,45,25,.35);display:flex;flex-direction:column}
+.papel .cabeza{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem .7rem 0 1.1rem;height:2.7rem}
+.papel h2{font-size:1.85rem;font-weight:400;white-space:nowrap;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.papel h2.largo{font-size:1.5rem}
+.papel h2 b{font-weight:700}
+.papel h2 .falso{color:var(--rojo)}
+.papel canvas{flex:1;min-height:0;width:100%;display:block}
+.zoom{display:flex;gap:.2rem;flex:none}
+.zoom button,.solapas button{border:0;background:none;padding:.25rem .65rem;border-radius:.4rem;white-space:nowrap}
+.zoom button{font-size:1.05rem;color:var(--tinta2)}
+.zoom button:hover{background:#f0e7d5}
+.zoom [aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+
+/* ---- la lupa, la tabla y la comparación ---- */
+.lado{min-height:0;min-width:0;display:flex;flex-direction:column}
+.solapas{display:flex;gap:.3rem;padding-left:.6rem;flex:none}
+.solapas button{border-radius:.6rem .6rem 0 0;padding:.4rem 1rem .45rem;font-weight:600;background:#dccfb8;color:var(--tinta2)}
+.solapas button:hover{color:var(--tinta)}
+.solapas [aria-selected=true]{background:var(--papel);color:var(--tinta)}
+.solapas .aparte{margin-left:auto}
+.hoja{flex:1;min-height:0;background:var(--papel);border-radius:.6rem;padding:.8rem 1rem .8rem 1.1rem}
+#p1{display:flex;gap:1.1rem}
+.explica{flex:none;width:12.2rem;display:flex;flex-direction:column;justify-content:space-between;line-height:1.18}
+.explica h2{font-size:1.55rem;font-weight:700}
+.explica h2 small{display:block;font-size:1.1rem;font-weight:400;color:var(--tinta2)}
+.explica .num{font-size:3.9rem;font-weight:700;line-height:.95}
+.explica .num.falso{color:var(--rojo)}
+.explica .abajo{color:var(--tinta2);font-size:1.08rem}
+.explica .suelta{border:0;background:none;padding:0;text-decoration:underline;text-align:left;font-size:1.08rem;color:var(--tinta)}
+#lupa{flex:1;min-width:0;width:0;height:100%;touch-action:none;cursor:ew-resize}
+.vacio-hoja{margin:auto;font-size:1.6rem;text-align:center;max-width:32rem;line-height:1.25}
+table{width:100%;height:100%;border-collapse:collapse;font-size:1.3rem;line-height:1.15;table-layout:fixed}
+th{font-weight:400;text-align:left;color:var(--tinta2);font-size:1.08rem;padding:0 .4rem .1rem 0;white-space:nowrap}
+td{padding:0 .4rem 0 0;border-top:.08rem solid #e4d9c3;vertical-align:middle}
+td button{border:0;background:none;padding:.05rem .3rem;margin-left:-.3rem;font-weight:700;font-size:1.45rem;white-space:nowrap;border-radius:.3rem}
+td button:hover{background:#f0e7d5}
+.bolitas{display:inline-flex;gap:.24rem;vertical-align:middle;margin-left:.6rem}
+.bolitas i{width:.85rem;height:.85rem;border-radius:50%;background:var(--tinta)}
+.bolitas i.no{background:none;box-shadow:inset 0 0 0 .1rem #cdbfa6}
+.barra{display:flex;align-items:center;gap:.5rem}
+.barra i{height:1.05rem;border-radius:0 .25rem .25rem 0;background:var(--rojo);min-width:.15rem}
+.dosdiscos{height:100%;display:grid;grid-template:minmax(0,1fr)/1fr 1fr;gap:1.6rem}
+.uno{min-width:0;min-height:0;display:flex;flex-direction:column;gap:.35rem}
+.uno .cabeza2{display:flex;align-items:center;gap:.6rem;white-space:nowrap;line-height:1.05}
+.uno h2{font-size:1.3rem;padding:.12rem .7rem;border-radius:.3rem;color:var(--negro);align-self:center}
+.uno strong{font-size:3.1rem;line-height:.95;font-weight:700}
+.uno strong.hay{color:var(--rojo)}
+.uno canvas{width:100%;flex:1;height:0;display:block;min-height:0}
+.uno .datos{font-size:1.08rem;line-height:1.25;color:var(--tinta)}
+.uno .falta{margin:auto;text-align:center;font-size:1.35rem;line-height:1.3}
+.uno .falta .boton{margin-top:.8rem}
+#p4{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem 1.6rem;grid-template-rows:minmax(0,1fr) auto}
+#p4 dl{margin:0;display:grid;grid-template-columns:auto auto;gap:0 1rem;align-content:start;font-size:1rem;line-height:1.18;white-space:nowrap}
+#p4 dt{color:var(--tinta2)}#p4 dd{margin:0;font-weight:600;text-align:right}
+#renglones{margin:0;overflow:hidden;font:400 1.02rem/1.28 Consolas,"Cascadia Mono","Courier New",monospace;display:flex;flex-direction:column;justify-content:flex-end;white-space:pre}
+#p4 form{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;font-size:1.05rem}
+#p4 input{width:9rem;padding:.3rem .5rem;border:.1rem solid var(--linea);border-radius:.35rem;background:#fff}
+
+/* ---- la consola ---- */
+.consola{grid-area:consola;display:flex;gap:1.05rem;background:var(--grafito);color:var(--crema);border-radius:.9rem;padding:.55rem 1rem .75rem}
+.grupo{display:flex;flex-direction:column;gap:.35rem}
+.rotulo{font-size:1.05rem;white-space:nowrap;color:#dcd2c0;display:flex;justify-content:space-between;gap:.8rem}
+.rotulo b{color:#fff;font-weight:600}
+.teclas{display:flex;gap:.22rem;flex:1}
+.tecla{
+  min-width:2.45rem;height:2.75rem;padding:0 .52rem;border:0;border-radius:.3rem;white-space:nowrap;font-weight:600;font-size:1.12rem;
+  background:linear-gradient(#f6eedf,#dfd3bd);color:var(--tinta);box-shadow:0 .2rem 0 #9c8f78,0 .25rem .3rem rgba(0,0,0,.5);
+}
+.tecla:hover{background:linear-gradient(#fffaf0,#e9dec9)}
+.tecla:active,.tecla[aria-pressed=true]{transform:translateY(.16rem);box-shadow:0 .04rem 0 #9c8f78,inset 0 .1rem .3rem rgba(70,50,20,.35)}
+.tecla[aria-pressed=true]{background:var(--ambar)}
+.tecla.flecha{padding:0 .3rem;font-size:1rem;letter-spacing:-.15em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.75rem;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.5rem;border-radius:.25rem;background:#0d0d0f;box-shadow:inset 0 0 0 .08rem #55565b}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:1.35rem;height:2.5rem;margin-top:-1rem;border-radius:.25rem;
+  background:linear-gradient(90deg,transparent 45%,#1f1f22 45% 55%,transparent 55%),linear-gradient(#e7e9eb,#a5abb1);box-shadow:0 .15rem .3rem rgba(0,0,0,.6);
+}
+.gvel{flex:1.2 1 0;min-width:9.2rem}.gbri{flex:.6 1 0;min-width:4.6rem}
+.simulador{flex:1.4 1 0;min-width:12.8rem;margin:-.3rem -.6rem -.45rem 0;padding:.3rem .8rem .45rem;border-radius:.6rem;background:#4a3d28}
+@media (prefers-reduced-motion:reduce){.brazo,.disco,.funda canvas{transition:none}}
+</style>
+</head>
+<body class="sim">
+<div class="frente">
+
+<header>
+  <h1>Código Gray</h1>
+  <p class="estado" id="estado" role="status"><i></i><span id="tEstado">Simulador</span></p>
+  <p id="aviso" role="alert"></p>
+  <nav>
+    <button class="boton fuerte" id="bConectar">Conectar el cuadro</button>
+    <button class="boton" id="bDescargar" title="Guarda todas las lecturas en un archivo CSV que se abre con Excel">Descargar datos</button>
+    <button class="boton" id="bCompleta" title="Tecla F">Pantalla completa</button>
+  </nav>
+</header>
+
+<section class="aparato" aria-label="El cuadro">
+  <div class="arriba">
+    <div class="plato" id="plato">
+      <svg viewBox="-78 -78 186 156" aria-hidden="true">
+        <defs>
+          <radialGradient id="gSombra"><stop offset=".9" stop-color="#5a4a30" stop-opacity=".5"/><stop offset="1" stop-color="#5a4a30" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gBrazo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c8cd"/><stop offset=".45" stop-color="#9aa0a6"/><stop offset="1" stop-color="#7d848b"/></linearGradient>
+        </defs>
+        <ellipse cx="1.4" cy="2.4" rx="79" ry="79" fill="url(#gSombra)"/>
+        <circle r="76.5" fill="#1f1f22"/><circle r="12" fill="#e2d7c1"/><circle r="2.5" fill="#d5d8db"/>
+        <g transform="rotate(30)"><rect x="31" y="-5.5" width="43" height="11" rx="1.2" fill="#2b2b2f" stroke="#101012" stroke-width=".5"/><g id="rendijas"></g></g>
+      </svg>
+      <div class="disco" id="disco"><canvas id="cDisco"></canvas></div>
+      <div class="reflejo"></div>
+      <svg class="capa-brazo" viewBox="-78 -78 186 156" role="img" aria-label="Brazo lector">
+        <circle cx="77.94" cy="45" r="12.6" fill="#474b50"/><circle cx="77.94" cy="45" r="11.4" fill="#5c6166"/>
+        <g class="brazo" id="brazo">
+          <path d="M1 -6.4H-57A8 8 0 0 0 -57 9.6H1Z" fill="#2c2114" opacity=".26" transform="translate(1.2 1.6)"/>
+          <circle cx="16" r="7.5" fill="#5c6166"/><circle cx="16" r="5.4" fill="#6d7379"/>
+          <path d="M0 -8H-57A8 8 0 0 0 -57 8H0A8 8 0 0 0 0 -8Z" fill="url(#gBrazo)"/>
+          <path d="M0 -7.4H-57A7.4 7.4 0 0 0 -63.2 -4" fill="none" stroke="#e9ecee" stroke-width=".7" opacity=".8"/>
+          <g id="leds"></g>
+          <circle r="5" fill="#d5d8db"/><circle r="3.1" fill="#b4babf"/><path d="M-2.4 0H2.4" stroke="#5c6166" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="fundas">
+      <button class="funda nat" id="fNat" title="Disco natural"><canvas id="aNat"></canvas><b>Natural</b><strong id="cNat">…</strong><small id="sNat">saltos por vuelta</small></button>
+      <button class="funda gra" id="fGra" title="Disco Gray"><canvas id="aGra"></canvas><b>Gray</b><strong id="cGra">…</strong><small id="sGra">saltos por vuelta</small></button>
+      <button class="boton" id="bBrazo">Levantar el brazo</button>
+    </div>
+  </div>
+  <div class="luces" id="luces" role="img" aria-label="Los ocho bits que lee el brazo"></div>
+</section>
+
+<section class="lectura">
+  <div class="pantalla" id="pantalla">
+    <div class="vidrio">
+      <p class="cartel" id="cartel" hidden></p>
+      <div class="campo lee"><span>Lee</span><b id="nLee">–</b></div>
+      <div class="signo" id="signo" aria-hidden="true"></div>
+      <div class="campo real"><span>Real</span><b id="nReal">–</b></div>
+      <div class="campo saltos" id="kSaltos"><span id="tVueltas">Saltos</span><b id="nSaltos">0</b></div>
+    </div>
+  </div>
+
+  <div class="papel">
+    <div class="cabeza">
+      <h2 id="titular"></h2>
+      <div class="zoom" id="zoom" role="group" aria-label="Cuánto papel se ve">
+        <button data-v="0.25" aria-pressed="false">¼ vuelta</button><button data-v="1" aria-pressed="true">1 vuelta</button><button data-v="4" aria-pressed="false">4 vueltas</button>
+      </div>
+    </div>
+    <canvas id="tira" role="img" aria-label="Posición leída mientras gira el disco. Los saltos van en rojo."></canvas>
+  </div>
+
+  <div class="lado">
+    <div class="solapas" id="solapas" role="tablist">
+      <button role="tab" id="s1" aria-controls="p1" aria-selected="true">El último salto</button>
+      <button role="tab" id="s2" aria-controls="p2" aria-selected="false">Pasos que más fallan</button>
+      <button role="tab" id="s3" aria-controls="p3" aria-selected="false">Natural y Gray</button>
+      <button role="tab" id="s4" aria-controls="p4" aria-selected="false" class="aparte">Mensajes</button>
+    </div>
+    <div class="hoja" id="p1" role="tabpanel" aria-labelledby="s1">
+      <p class="vacio-hoja" id="lVacio">Todavía no hubo ningún salto.</p>
+      <div class="explica" id="lExplica" hidden>
+        <h2><span id="lTitulo"></span><small id="lSub"></small></h2>
+        <div><p class="num" id="lNum"></p><p id="lTexto"></p></div>
+        <p class="abajo" id="lGray"></p>
+        <button class="suelta" id="lSoltar" hidden>Volver al último salto</button>
+      </div>
+      <canvas id="lupa" role="img" aria-label="Cómo cambió cada bit durante el último salto" hidden></canvas>
+    </div>
+    <div class="hoja" id="p2" role="tabpanel" aria-labelledby="s2" hidden>
+      <p class="vacio-hoja" id="tVacio" hidden></p>
+      <table id="tabla"><thead><tr><th style="width:21%">Paso</th><th style="width:34%">Bits que cambian juntos</th><th>Saltos por pasada</th><th style="width:18%">Llegó a leer</th></tr></thead><tbody id="filas"></tbody></table>
+    </div>
+    <div class="hoja" id="p3" role="tabpanel" aria-labelledby="s3" hidden><div class="dosdiscos" id="dos"></div></div>
+    <div class="hoja" id="p4" role="tabpanel" aria-labelledby="s4" hidden>
+      <dl id="cuentas"></dl>
+      <pre id="renglones"></pre>
+      <form id="fOrden"><label for="iOrden">Mandar una orden</label><input id="iOrden" autocomplete="off" spellcheck="false" placeholder="M2, R30, N16…"><button class="boton">Mandar</button>
+        <button type="button" class="boton" id="bLed" aria-pressed="true">Apagar los LED del brazo</button></form>
+    </div>
+  </div>
+</section>
+
+<footer class="consola">
+  <div class="grupo" role="group" aria-labelledby="g1"><span class="rotulo" id="g1">Modo</span>
+    <div class="teclas" id="modos">
+      <button class="tecla" data-m="0" title="Barra espaciadora">Pausa</button><button class="tecla" data-m="1">Cuadro</button><button class="tecla" data-m="2">Clase</button><button class="tecla" data-m="3">Cámara lenta</button>
+    </div></div>
+  <div class="grupo gvel"><label class="rotulo" for="rVel">Velocidad <b id="tVel">1,0 rpm</b></label><input type="range" id="rVel" min="0" max="80" value="10"></div>
+  <div class="grupo" role="group" aria-labelledby="g2"><span class="rotulo" id="g2">Avance fino</span>
+    <div class="teclas" id="avance">
+      <button class="tecla flecha" data-n="-16" title="Una posición para atrás (Mayúscula y flecha izquierda)" aria-label="Una posición para atrás">◀◀</button><button class="tecla flecha" data-n="-1" title="Medio paso del motor para atrás (flecha izquierda)" aria-label="Medio paso para atrás">◀</button><button class="tecla flecha" data-n="1" title="Medio paso del motor para adelante (flecha derecha)" aria-label="Medio paso para adelante">▶</button><button class="tecla flecha" data-n="16" title="Una posición para adelante (Mayúscula y flecha derecha)" aria-label="Una posición para adelante">▶▶</button>
+    </div></div>
+  <div class="grupo" role="group" aria-labelledby="g3"><span class="rotulo" id="g3">Tipo de disco</span>
+    <div class="teclas" id="tipos">
+      <button class="tecla" data-d="0" aria-pressed="true" title="El cuadro lo reconoce solo">Auto</button><button class="tecla" data-d="1" aria-pressed="false">Natural</button><button class="tecla" data-d="2" aria-pressed="false">Gray</button>
+    </div></div>
+  <div class="grupo gbri"><label class="rotulo" for="rBri">Brillo</label><input type="range" id="rBri" min="0" max="255" step="15" value="120"></div>
+  <div class="grupo"><span class="rotulo">Saltos</span><div class="teclas"><button class="tecla" id="bCero" title="Empieza a contar de nuevo los saltos y las vueltas del disco puesto (tecla 0)">A cero</button></div></div>
+  <div class="simulador" id="cajaSim">
+    <div class="grupo" title="Hasta cuánto está corrido cada sensor de su lugar. Con 0 mm, ni el natural falla."><label class="rotulo" for="rCor">Desalineación <b id="tCor">0,2 mm</b></label><input type="range" id="rCor" min="0" max="40" step="5" value="20"></div>
+  </div>
+</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ======================================================================
+   1. Los discos y las cuentas básicas (acuerdo técnico, puntos 2 y 6)
+   ====================================================================== */
+const NATURAL = 1, GRAY = 2;
+const NOMBRE = ['', 'Natural', 'Gray'];
+const RADIO = [70, 65, 60, 55, 50, 45, 40, 35];            // mm, por bit
+const DEL_PIVOTE = [20, 25, 30, 35, 40, 45, 50, 55];       // mm del pivote a cada LED, por bit
+
+const CODIGO = [null, new Uint8Array(256), new Uint8Array(256)];
+const INVERSO = [null, new Uint8Array(256), new Uint8Array(256)];
+for (let n = 0; n < 256; n++) {
+  CODIGO[NATURAL][n] = n;
+  CODIGO[GRAY][n] = n ^ (n >> 1);
+  for (const d of [NATURAL, GRAY]) INVERSO[d][CODIGO[d][n]] = n;
+}
+const posicion = (disco, raw) => disco ? INVERSO[disco][raw] : -1;
+const mod = (a, n) => ((a % n) + n) % n;
+const corto = d => mod(d + 128, 256) - 128;                // diferencia por el camino más corto, de −128 a 127
+const cuantosBits = x => { let n = 0; for (; x; x &= x - 1) n++; return n; };
+
+/* ======================================================================
+   2. De bytes a mensajes (acuerdo técnico, punto 6)
+   ====================================================================== */
+const ENTERO = /^-?\d{1,10}$/;
+
+// Devuelve el mensaje, o null si la línea no se entiende.
+function interpretar(linea) {
+  const c = linea.split(',');
+  const en = (i, min, max) => ENTERO.test(c[i]) && +c[i] >= min && +c[i] <= max;
+  switch (c[0]) {
+    case 'E':
+      return c.length === 4 && en(1, 0, 4294967295) && en(2, -2147483648, 2147483647) && en(3, 0, 255)
+        ? { tipo: 'E', t: +c[1], mp: +c[2], raw: +c[3] } : null;
+    case 'S':
+      return c.length === 11 && en(1, 0, 3) && en(2, 0, 999) && en(3, 0, 2) && en(4, 0, 1) && en(5, 0, 255) &&
+        en(6, -1, 255) && en(7, -1, 255) && en(8, -128, 127) && en(9, 0, 4294967295) && en(10, -2147483648, 4294967295)
+        ? { tipo: 'S', modo: +c[1], rpm10: +c[2], disco: +c[3], brazo: +c[4], raw: +c[5], pos: +c[6], real: +c[7], err: +c[8], saltos: +c[9], vueltas: +c[10] } : null;
+    case 'Z': return c.length === 3 && en(1, -2147483648, 2147483647) && en(2, 1, 999999) ? { tipo: 'Z', mp: +c[1], mpv: +c[2] } : null;
+    case 'H': return c.length === 5 && en(1, 1, 99) && c[2].length > 0 && c[2].length < 17 && en(3, 1, 999999) && c[4] === '8'
+        ? { tipo: 'H', protocolo: +c[1], version: c[2], mpv: +c[3] } : null;
+    case 'P': return c.length === 2 && en(1, 0, 4294967295) ? { tipo: 'P', total: +c[1] } : null;
+    case 'V': return c.length === 2 && en(1, 0, 1) ? { tipo: 'V', vista: +c[1] } : null;
+    case 'K': case 'X': return c.length >= 2 && linea.length < 24 ? { tipo: c[0], orden: linea.slice(2) } : null;
+  }
+  return null;
+}
+
+// Junta los pedazos que llegan por el cable y los corta en líneas.
+class Lector {
+  constructor(alMensaje, alFallar) { this.alMensaje = alMensaje; this.alFallar = alFallar; this.linea = ''; this.larga = false; this.bien = 0; this.mal = 0; }
+  recibir(bytes, llegada) {
+    for (const b of bytes) {
+      if (b === 10) this.cerrar(llegada);
+      else if (b === 13) continue;
+      else if (this.linea.length < 96) this.linea += String.fromCharCode(b);
+      else this.larga = true;                               // basura sin fin de línea: no se acumula
+    }
+  }
+  cerrar(llegada) {
+    const linea = this.linea, m = this.larga ? null : interpretar(linea);
+    this.linea = ''; this.larga = false;
+    if (m) { this.bien++; this.alMensaje(m, llegada, linea); }
+    else if (linea) { this.mal++; this.alFallar(linea, llegada); }
+  }
+}
+
+/* ======================================================================
+   3. Lo guardado: un anillo de tamaño fijo, así una hora no llena la memoria
+   ====================================================================== */
+const SALTO = 4, FALSA = 8, BRAZO = 16, APROX = 32;                     // los dos primeros bits de la marca son el disco
+
+class Registro {
+  constructor(lugar = 1 << 19) {                            // 524.288 lecturas: dos horas a la velocidad máxima
+    this.lugar = lugar; this.n = 0;
+    this.T = new Float64Array(lugar); this.s = new Float64Array(lugar); this.t = new Uint32Array(lugar); this.mp = new Int32Array(lugar);
+    this.raw = new Uint8Array(lugar); this.real = new Int16Array(lugar); this.marca = new Uint8Array(lugar);
+  }
+  get desde() { return Math.max(0, this.n - this.lugar); }
+  agregar(e) {
+    const k = this.n % this.lugar;
+    this.T[k] = e.T; this.s[k] = e.s; this.t[k] = e.t; this.mp[k] = e.mp; this.raw[k] = e.raw; this.real[k] = e.real;
+    this.marca[k] = e.disco | (e.salto ? SALTO : 0) | (e.falsa ? FALSA : 0) | (e.brazo ? BRAZO : 0) | (e.aprox ? APROX : 0);
+    return this.n++;
+  }
+}
+
+// Lo medido con un disco.
+class Medida {
+  constructor() {
+    this.saltosPaso = new Uint32Array(256); this.pasadas = new Uint32Array(256); this.peorPaso = new Uint8Array(256); this.peorLectura = new Int16Array(256);
+    this.tmin = new Int16Array(256); this.tmax = new Int16Array(256);      // última pasada por cada posición: hasta dónde llegó lo leído
+    this.borrar('');
+  }
+  borrar(nota = this.nota) {
+    this.nota = nota;
+    this.saltos = this.falsas = this.pasos = this.sucios = this.limpios = 0;
+    this.recorrido = this.recorridoMal = 0;                 // en posiciones
+    this.peor = 0;                                          // mayor distancia entre lo leído y lo real
+    this.saltosPaso.fill(0); this.pasadas.fill(0); this.peorPaso.fill(0); this.peorLectura.fill(-1); this.tmin.fill(-1); this.tmax.fill(-1); this.columna = -1;
+  }
+  copiar(otra) { for (const k of Object.keys(otra)) if (typeof otra[k] === 'object') this[k].set(otra[k]); else this[k] = otra[k]; }
+  get malo() { return this.recorrido ? 100 * this.recorridoMal / this.recorrido : 0; }      // qué parte de la vuelta lee mal, en %
+  get porVuelta() { return this.recorrido >= 16 ? this.saltos * 256 / this.recorrido : null; }
+  pasar(p) { if (this.columna !== p) { this.columna = p; this.tmin[p] = this.tmax[p] = p; } }
+  trazarFalsa(p, leida) { this.pasar(p); this.tmin[p] = Math.min(this.tmin[p], leida); this.tmax[p] = Math.max(this.tmax[p], leida); }
+}
+
+/* ======================================================================
+   4. El cuadro, reconstruido solo a partir de sus mensajes
+   ====================================================================== */
+class Cuadro {
+  constructor() {
+    this.reg = new Registro();
+    this.medidas = [null, new Medida(), new Medida()];
+    this.sucios = [null, new Map(), new Map()];             // último paso con lecturas falsas, por disco y posición
+    this.marcas = [];                                       // cambios de disco y brazo levantado, para el papel
+    this.recorrido = 0; this.T = 0; this.llegada = null; this.desfase = null;
+    this.mpv = 4076; this.version = ''; this.perdidos = 0; this.raras = 0;
+    this.discoAnterior = 0; this.mp0dibujo = null;
+    this.ultimoSucio = null; this.estreno = false;
+    this.fotos = [0, 1].map(() => ({ med: null, m: new Medida(), n: 0, s: 0, sucio: null, cambios: [] }));
+    this.alFalsa = this.alPaso = () => {};
+    this.olvidar();
+  }
+  // Al conectar o cuando el Nano arranca de nuevo. Lo medido se conserva.
+  olvidar() {
+    this.ult = null; this.sospecha = null; this.rota = true;
+    this.traducido = false;                                 // ¿las luces muestran la misma posición en el otro código?
+    this.mp0 = this.mp0aprox = null; this.est = null; this.brazo = false; this.disco = 0; this.sinE = 0; this.espera = null; this.dudoso = this.pedido = false;
+    this.soltar();
+  }
+  // Deja de contar hasta volver a ver tres pasos seguidos que cierran.
+  soltar() { this.firme = null; this.paso = null; this.contar = false; this.candidatas = []; this.duda = []; this.cierres = 0; this.dir = 1; this.errorAntes = null; }
+
+  get porPaso() { return 256 / this.mpv; }                  // posiciones por medio paso
+  get quieto() { return !!this.est && (this.est.modo === 0 || this.est.modo === 3); }        // en pausa y en cámara lenta avanza de a poco
+  get medida() { return this.medidas[this.disco]; }
+  // La posición según el motor. Hasta que pasa el cero, la app la estima con las lecturas firmes; en el CSV esa parte va vacía.
+  realDe(mp) {
+    const cero = this.mp0 ?? this.mp0aprox;
+    return cero === null ? -1 : Math.min(255, Math.floor(mod(mp - cero, this.mpv) * 256 / this.mpv));
+  }
+
+  mensaje(m, llegada) {
+    if (this.espera && (m.tipo === 'E' || m.tipo === 'Z')) {
+      this.espera.push([m, llegada]);
+      if (this.espera.length > 600) this.decidir(true);
+      return;
+    }
+    switch (m.tipo) {
+      case 'E': this.lectura(m, llegada); break;
+      case 'S': this.estado(m, llegada); break;
+      case 'Z': this.cero(m); break;
+      case 'H':
+        if (!this.pedido) { this.olvidar(); this.perdidos = 0; }          // nadie se lo pidió: el Nano arrancó de nuevo
+        this.pedido = false; this.version = m.version; if (m.mpv > 38000 && m.mpv < 43000) this.mpv = m.mpv / 10; break;
+      case 'P':
+        if (m.total > this.perdidos) {
+          this.rota = true;                                 // la próxima lectura no es seguida de la anterior
+          this.deshacer(d => Math.abs(d.delta) > 1 && Math.abs(Math.abs(d.delta) - d.avance) < 0.6);
+        }
+        this.perdidos = m.total; break;
+      case 'V': this.traducido = m.vista === 1; break;
+      case 'K':
+        if (m.orden === '?') this.pedido = true;
+        if (m.orden === 'C') { this.ponerEnCero(); if (this.est) this.est.saltos = this.est.vueltas = 0; }
+        break;
+    }
+  }
+  lineaRota() { this.rota = true; }
+
+  // Con Gray un salto no debería existir. Antes de creerlo se espera el próximo resumen del cuadro, que lleva su
+  // propia cuenta: si él no lo vio, se dañó una línea en el cable; si avisa que levantaron el brazo, era eso.
+  decidir(cierto) {
+    const e = this.espera; this.espera = null;
+    for (const [m, llegada] of e) if (m.tipo === 'E') this.lectura(m, llegada, cierto ? 'cuenta' : 'descarta'); else this.cero(m);
+  }
+
+  // El contador de 32 bits da la vuelta a los 71 minutos; el reloj de la compu dice cuántas vueltas pasaron.
+  diferencia(desde, t, llegada) {
+    const d = (t - desde.t) >>> 0, espera = (llegada - desde.llegada) * 1000;
+    return d + Math.max(-1, Math.round((espera - d) / 2 ** 32)) * 2 ** 32;
+  }
+  // ¿Esta lectura puede venir después de aquella? Si no, la línea llegó dañada o el Nano se reinició.
+  creible(desde, m, llegada, adelanto) {
+    const dt = this.diferencia(desde, m.t, llegada);
+    return dt >= 0 && Math.abs(m.mp - desde.mp) <= 24 + dt * 0.0009 && dt <= adelanto + 2e6;
+  }
+
+  lectura(m, llegada, fallo) {
+    const ant = this.ult;
+    let dt = 0, corte = false;
+    if (ant) {
+      if (this.creible(ant, m, llegada, this.desfase === null ? Infinity : llegada * 1000 - this.desfase - ant.T)) dt = this.diferencia(ant, m.t, llegada);
+      else {
+        const q = this.sospecha;
+        this.sospecha = { t: m.t, mp: m.mp, llegada };
+        if (!q || !this.creible(q, m, llegada, (llegada - q.llegada) * 1000)) { this.rota = true; this.raras++; return; }
+        corte = true;                                       // dos seguidas que coinciden entre sí: arrancó de nuevo
+        this.mp0 = this.mp0aprox = null; dt = Math.max(0, llegada - ant.llegada) * 1000;
+      }
+    }
+    this.sospecha = null;
+    if (ant && !corte && m.raw === ant.raw) return;
+    const pos = this.brazo ? -1 : posicion(this.disco, m.raw), sigue = !!ant && ant.pos >= 0 && pos >= 0 && !corte && !this.rota;
+    if (sigue && this.disco === GRAY && this.contar && this.est && fallo !== 'cuenta' && Math.abs(corto(pos - ant.pos)) !== 1) {
+      if (fallo) this.rota = this.dudoso = true;            // al cuadro no le pasó: la línea llegó dañada o falta la anterior
+      else { this.espera = [[m, llegada]]; this.saltosAntes = this.est.saltos; }
+      return;
+    }
+
+    if (ant) this.T = ant.T + dt;
+    else if (this.llegada !== null) this.T += Math.max(0, llegada - this.llegada) * 1000;
+    this.llegada = llegada;
+    const atraso = llegada * 1000 - this.T;                 // la menor diferencia vista entre los dos relojes
+    if (this.desfase === null || corte || !ant || atraso < this.desfase) this.desfase = atraso;
+    else this.desfase += (atraso - this.desfase) * Math.min(1, dt / 20e6);
+
+    const avance = ant && !corte ? Math.abs(m.mp - ant.mp) * this.porPaso : 1;
+    this.recorrido += avance;
+    const ev = {
+      T: this.T, t: m.t, llegada, mp: m.mp, raw: m.raw, disco: this.disco, brazo: this.brazo,
+      pos, real: this.realDe(m.mp), s: this.recorrido, salto: false, falsa: false, aprox: this.mp0 === null,
+    };
+    if (ev.pos >= 0) {
+      if (sigue) this.analizar(ev, ant, avance);
+      else { this.soltar(); this.candidatas.push(ev); }
+    }
+    this.rota = false;
+    this.reg.agregar(ev);
+    this.ult = ev;
+    if (ev.falsa && (this.paso || ev.real >= 0)) this.medida.trazarFalsa(this.paso ? this.paso.idx : ev.real, ev.pos);
+    if (ev.falsa && this.paso) this.alFalsa(ev, this.paso);
+  }
+
+  analizar(ev, ant, avance) {
+    const med = this.medida;
+    if (this.contar) { med.recorrido += avance; if (ant.falsa) med.recorridoMal += avance; }
+    const dir = Math.sign(ev.mp - ant.mp) || this.dir;
+    this.dir = dir;
+
+    // Definición del acuerdo: dos lecturas seguidas cuya posición cambia en algo que no es +1 ni −1.
+    const delta = corto(ev.pos - ant.pos), salta = delta !== 1 && delta !== -1;
+
+    if (!this.firme) {                                      // sin una posición segura de referencia: se busca de nuevo el hilo
+      if (this.contar && salta) this.anotar(ev, ant.pos, delta, avance);
+      ev.falsa = this.contar && (ev.real >= 0 ? Math.abs(corto(ev.pos - ev.real)) > 1 : salta);
+      if (ev.falsa) this.sumarFalsa(ev);
+      this.candidatas.push(ev);
+      if (this.candidatas.length > 24) this.candidatas.shift();
+      const b = this.previa(ev, dir), a = b && this.previa(b, dir);
+      if (a) { this.firme = ev; if (!this.contar) { this.contar = true; this.empezar(); } this.candidatas = []; ev.falsa = false; }
+      return;
+    }
+
+    // Un paso va de una posición firme a la vecina. Todo lo que se lee en el medio es falso.
+    const sentido = this.paso ? this.paso.dir : dir;
+    const meta = (this.firme.pos + sentido) & 255;
+    const idx = sentido > 0 ? this.firme.pos : meta;        // el paso n es el de n a n + 1
+    if (salta) this.anotar(ev, idx, delta, avance);
+    if (ev.pos === meta || ev.pos === this.firme.pos) this.cerrar(ev, idx, ev.pos === meta);
+    else if (Math.abs(ev.mp - this.firme.mp) * this.porPaso > 2.2) {      // nunca llegó a la vecina
+      ev.falsa = true; this.sumarFalsa(ev);
+      if (this.paso) this.guardar(this.paso, ev);
+      this.alPaso({ de: this.firme, a: ev }, this.paso);
+      this.firme = null; this.paso = null; this.candidatas = [ev];
+    } else {
+      ev.falsa = true;
+      if (!this.paso) this.paso = { disco: ev.disco, idx, dir: sentido, desde: this.firme.pos, rawDesde: this.firme.raw, lecturas: [], fin: null, peor: 0, peorPos: -1, nota: med.nota };
+      const p = this.paso, e = Math.abs(corto(ev.pos - (ev.real >= 0 ? ev.real : p.desde)));
+      p.lecturas.push(ev);
+      if (e > p.peor) { p.peor = e; p.peorPos = ev.pos; }
+    }
+  }
+  sumarFalsa(ev) {
+    this.medida.falsas++;
+    if (ev.real >= 0) this.medida.peor = Math.max(this.medida.peor, Math.abs(corto(ev.pos - ev.real)));
+  }
+  // Un paso con lecturas falsas que terminó en «fin».
+  guardar(p, fin) {
+    const med = this.medida, lista = this.sucios[p.disco];
+    p.fin = fin; med.sucios++; med.limpios = 0; med.falsas += p.lecturas.length;
+    if (p.peor > med.peor) med.peor = p.peor;
+    if (p.peor > med.peorPaso[p.idx]) { med.peorPaso[p.idx] = p.peor; med.peorLectura[p.idx] = p.peorPos; }
+    for (const f of this.fotos) f.cambios.push([lista, p.idx, lista.get(p.idx), p]);
+    lista.set(p.idx, p); this.ultimoSucio = p;
+  }
+  previa(ev, dir) {
+    for (let i = this.candidatas.length - 1; i >= 0; i--) {
+      const c = this.candidatas[i], d = (ev.mp - c.mp) * dir * this.porPaso;
+      if (c !== ev && d > 0.05 && d < 1.97 && c.pos === ((ev.pos - dir) & 255)) return c;
+    }
+    return null;
+  }
+  cerrar(ev, idx, llego) {
+    const med = this.medida, p = this.paso, error = ev.real >= 0 ? corto(ev.pos - ev.real) : 0;
+    const parejo = this.errorAntes === null || Math.abs(error - this.errorAntes) <= 1;      // avanzó lo mismo que el motor
+    this.errorAntes = error;
+    if (llego) { med.pasos++; med.pasadas[idx]++; }
+    if (p) this.guardar(p, ev); else if (llego) med.limpios++;
+    if (Math.abs(error) <= 1 && Math.abs(error) > med.peor) med.peor = Math.abs(error);
+    if (llego && parejo) { this.cierres++; this.duda = this.duda.filter(d => d.cierre > this.cierres - 2); }
+    if (llego && ev.mp > this.firme.mp) {                   // dónde cae el cero, para dibujar el disco
+      const cero = ev.mp - ev.pos * this.mpv / 256;
+      const dif = this.mp0dibujo === null ? Infinity : mod(cero - this.mp0dibujo + this.mpv / 2, this.mpv) - this.mpv / 2;
+      this.mp0dibujo = this.mp0aprox === null || Math.abs(dif) > 40 ? cero : this.mp0dibujo + dif * 0.15;
+      this.mp0aprox = this.mp0dibujo;
+    }
+    const de = this.firme;
+    med.pasar(ev.pos); this.firme = ev; this.paso = null;
+    if (llego && parejo) this.sacarFoto(ev);
+    this.alPaso({ de, a: ev }, p);
+  }
+
+  // Al levantar el brazo las pistas se apagan de a una y eso parece una seguidilla de saltos. Recién un momento después
+  // se sabe que era el brazo. Por eso se guarda siempre una copia de lo medido hasta el paso anterior, para volver ahí.
+  sacarFoto(ev) {
+    const f = this.fotos.shift(); this.fotos.push(f);
+    f.med = this.medida; f.m.copiar(f.med); f.n = this.reg.n; f.s = ev ? ev.s : this.recorrido; f.sucio = this.ultimoSucio; f.cambios = [];
+  }
+  empezar() {
+    if (this.dudoso) this.volverAtras();
+    this.dudoso = false; this.sacarFoto(); this.sacarFoto();
+  }
+  volverAtras() {
+    const f = this.fotos[0]; let desde = this.reg.n, s = this.recorrido;
+    if (this.paso) this.paso.nulo = true;
+    if ((this.contar || this.dudoso) && f.med && f.med === this.medida) {
+      f.med.copiar(f.m); this.ultimoSucio = f.sucio; desde = f.n + 1; s = f.s;
+      for (const [lista, idx, previo, p] of f.cambios.reverse()) { p.nulo = true; if (previo) lista.set(idx, previo); else lista.delete(idx); }
+    }
+    return { desde, s };
+  }
+
+  // Los saltos se cuentan enseguida, pero los últimos quedan en duda: si el cuadro avisa que se
+  // le perdió una lectura en el medio, se descuentan.
+  anotar(ev, idx, delta, avance) {
+    const med = this.medida;
+    ev.salto = true; med.saltos++; med.saltosPaso[idx]++; med.limpios = 0;
+    this.duda.push({ med, idx, i: this.reg.n, cierre: this.cierres, delta, avance });
+    if (this.duda.length > 64) this.duda.shift();
+  }
+  deshacer(cuales) {
+    this.duda = this.duda.filter(d => {
+      if (!cuales(d)) return true;
+      if (d.med.saltos > 0) d.med.saltos--;
+      if (d.med.saltosPaso[d.idx] > 0) d.med.saltosPaso[d.idx]--;
+      if (d.i >= this.reg.desde) this.reg.marca[d.i % this.reg.lugar] &= ~(SALTO | FALSA);
+      return false;
+    });
+  }
+
+  cero(m) {
+    if (m.mpv < 38000 || m.mpv > 43000) return;
+    // El cuadro a veces espera unas posiciones para estar seguro, y entonces avisa de un cero que ya pasó.
+    const hace = this.ult ? this.ult.mp - m.mp : 0;
+    if (hace < -40 || hace > 1000) return;
+    if (this.firme && Math.abs(corto(this.firme.pos - Math.floor((this.firme.mp - m.mp) * 2560 / m.mpv))) > 4) return;     // no coincide con lo leído
+    this.mp0 = m.mp; this.mpv = m.mpv / 10;
+  }
+
+  estado(m, llegada) {
+    if (this.espera && !m.brazo && (m.raw || llegada - this.espera[0][1] > 12000)) this.decidir(m.saltos > this.saltosAntes);     // si está todo oscuro, puede ser el brazo
+    const antes = this.est;
+    this.est = m; this.llegadaS = llegada;
+    if (m.brazo && !this.brazo) {                           // lo leído mientras subía el brazo no es del disco
+      const { desde, s } = this.volverAtras(), r = this.reg;
+      for (let i = Math.max(desde, r.desde); i < r.n; i++) r.marca[i % r.lugar] = r.marca[i % r.lugar] & 3 | BRAZO;
+      this.brazo = true; this.dudoso = false; this.soltar(); if (this.ult) this.ult.pos = -1;
+      this.marcar({ tipo: 'brazo', s, fin: null });
+      if (this.espera) this.decidir(false);
+    } else if (!m.brazo && this.brazo) {
+      this.brazo = false; this.rota = true; this.mp0aprox = null;
+      const u = this.marcas[this.marcas.length - 1];
+      if (u && u.tipo === 'brazo') u.fin = this.recorrido;
+    }
+    if (m.disco !== this.disco) {
+      this.disco = m.disco; this.rota = true; this.mp0aprox = null; this.dudoso = false; this.soltar();
+      this.estreno = !!this.medida && !this.medida.recorrido;
+      if (m.disco && m.disco !== this.discoAnterior) {
+        if (this.discoAnterior) this.marcar({ tipo: 'disco', s: this.recorrido, disco: m.disco });
+        this.discoAnterior = m.disco; this.mp0dibujo = null;
+      }
+    } else if (antes && m.disco && !m.brazo && !antes.brazo && (m.saltos < antes.saltos || m.vueltas < antes.vueltas)) {
+      this.ponerEnCero();                                   // lo pusieron en cero con el pulsador B
+    }
+    if (m.real < 0) this.mp0 = null;
+    // Si la lectura no coincide y no viene ninguna E en camino, se perdió un cambio.
+    const callado = !this.ult || llegada - this.ult.llegada > 350;
+    this.sinE = this.ult && callado && !this.espera && m.raw !== this.ult.raw && antes && antes.raw === m.raw ? this.sinE + 1 : 0;
+    if (this.sinE > 1) { this.ult = { ...this.ult, raw: m.raw, pos: m.pos, falsa: false }; this.rota = true; this.soltar(); this.sinE = 0; }
+  }
+  marcar(x) { this.marcas.push(x); if (this.marcas.length > 60) this.marcas.shift(); }
+  ponerEnCero(nota) {
+    if (!this.medida) return;
+    const lista = this.sucios[this.disco];
+    for (const p of lista.values()) p.nulo = true;
+    lista.clear(); if (this.ultimoSucio && this.ultimoSucio.nulo) this.ultimoSucio = null;
+    this.medida.borrar(nota); this.duda = []; this.dudoso = false; this.empezar();
+  }
+
+  // Lo que se está leyendo en este momento.
+  get actual() {
+    const u = this.ult, e = this.est;
+    if (u) return { raw: u.raw, pos: this.brazo ? -1 : posicion(this.disco, u.raw), falsa: u.falsa };
+    return e ? { raw: e.raw, pos: e.pos, falsa: false } : { raw: 0, pos: -1, falsa: false };
+  }
+}
+
+// Archivo para Excel en español: punto y coma, coma decimal y marca de UTF-8.
+function armarCSV(c) {
+  const r = c.reg, partes = ['\ufefftiempo_s;t_us;medios_pasos;lectura;bits;disco;posicion;real;error;salto;lectura_falsa;brazo_levantado\r\n'];
+  let trozo = '';
+  for (let i = r.desde; i < r.n; i++) {
+    const k = i % r.lugar, m = r.marca[k], d = m & 3, brazo = m & BRAZO, p = brazo ? -1 : posicion(d, r.raw[k]), real = m & APROX ? -1 : r.real[k];
+    trozo += (r.T[k] / 1e6).toFixed(6).replace('.', ',') + ';' + r.t[k] + ';' + r.mp[k] + ';' + r.raw[k] + ';' + r.raw[k].toString(2).padStart(8, '0') + ';' +
+      NOMBRE[d].toLowerCase() + ';' + (p < 0 ? '' : p) + ';' + (real < 0 ? '' : real) + ';' + (p < 0 || real < 0 ? '' : corto(p - real)) + ';' +
+      (m & SALTO ? 1 : 0) + ';' + (m & FALSA ? 1 : 0) + ';' + (brazo ? 1 : 0) + '\r\n';
+    if (trozo.length > 1 << 20) { partes.push(trozo); trozo = ''; }
+  }
+  partes.push(trozo);
+  return new Blob(partes, { type: 'text/csv;charset=utf-8' });
+}
+
+/* ======================================================================
+   5. El simulador: hace de Nano, motor, disco y sensores
+   Manda las mismas líneas y recibe las mismas órdenes que el cuadro.
+   ====================================================================== */
+const MPV_MOTOR = 4075.7728;                                // 28BYJ-48: 64 medios pasos × 63,68395
+const CORRIDO = [0.15, -0.35, 0.55, -0.8, 0.3, -0.6, -0.15, 0.9];         // hacia dónde y cuánto se corre cada sensor, por bit
+
+// Lo que el Nano deduce de las lecturas. Son las cuentas de programa/cuadro_gray/logica.cpp: si cambian allá, van acá también.
+class LogicaNano {
+  constructor() {
+    this.mpv = 40760;                                       // medios pasos por vuelta, por 10
+    this.lectura = this.mpLectura = this.msLectura = 0; this.hayAnterior = false;
+    this.disco = this.elegido = this.ultimoDisco = 0;
+    this.brazo = this.apagoQuieto = false; this.msLuz = this.mpVisto = this.msMovimiento = 0;
+    this.hayCero = this.huboCero = false; this.mpCero = this.vueltasMedidas = 0;
+    this.corrimiento = this.empiezaTarde = this.terminaTemprano = 0;
+    this.contadoresEnCero(); this.empezarReconocimiento();
+  }
+  contadoresEnCero() { this.saltos = this.saltosFirmes = this.vueltas = 0; }
+  empezarReconocimiento() { this.haySubida = this.ceroAVerificar = false; this.mpBajada = this.mpLectura - 12; this.candidato = this.votos = this.seguidas = 0; this.sentido = 1; }
+
+  // Cambió la lectura. Da true si con ella quedó confirmado un cero.
+  cambio(mp, ahora, ms) {
+    this.notarMovimiento(mp, ms);
+    const antes = this.lectura; let cero = false;
+    if (this.hayAnterior && !this.brazo) {
+      if (this.disco) {
+        if (this.eraConfiable(mp, ms)) this.saltosFirmes = this.saltos;
+        const d = corto(posicion(this.disco, ahora) - posicion(this.disco, antes));
+        this.seguidas = d === 1 ? this.seguidas + 1 : 0;
+        if (d !== 1 && d !== -1) this.saltos++;
+        if (this.hayCero) this.mirarMargen(mp);
+        if (mp !== this.mpLectura) this.sentido = Math.sign(mp - this.mpLectura);
+      }
+      this.reconocer(antes, ahora, mp);
+      cero = this.buscarCero(antes, ahora, mp);
+    }
+    if (ahora && !antes) this.msLuz = ms;
+    if (!ahora) this.apagoQuieto = this.hayAnterior && ms - this.msMovimiento >= 300;
+    this.lectura = ahora; this.mpLectura = mp; this.msLectura = ms; this.hayAnterior = true;
+    return cero;
+  }
+  // Los saltos quedan firmes cuando termina una lectura segura. Al levantar el brazo se descuentan los que no llegaron a estarlo.
+  eraConfiable(mp, ms) {
+    if (ms - this.msLectura >= 1000) return true;
+    if (this.seguidas < (this.disco === GRAY ? 8 : 1) || mp - this.mpLectura < 4) return false;
+    return !this.hayCero || Math.abs(corto(posicion(this.disco, this.lectura) - this.real(mp))) <= 1;
+  }
+
+  // Mide con el motor la distancia entre dos ranuras de la pista de afuera: 2 posiciones en el natural, 4 en el Gray.
+  reconocer(antes, ahora, mp) {
+    if (!((antes ^ ahora) & 1)) return;
+    if (!(ahora & 1)) { this.mpBajada = mp; return; }
+    if (Math.abs(mp - this.mpBajada) < 6) return;
+    const tramo = Math.abs(mp - this.mpSubida), hayTramo = this.haySubida;
+    this.mpSubida = mp; this.haySubida = true;
+    if (!hayTramo) return;
+    const voto = tramo >= 24 && tramo <= 44 ? NATURAL : tramo >= 52 && tramo <= 80 ? GRAY : 0;
+    if (voto !== this.candidato) { this.candidato = voto; this.votos = 0; }
+    this.votos++;
+    if (this.elegido || !voto || voto === this.disco) return;
+    if (this.votos >= (this.disco ? 6 : 3)) { if (this.disco) this.hayCero = false; this.fijar(voto); }
+  }
+  fijar(d) { if (this.ultimoDisco && d !== this.ultimoDisco) this.contadoresEnCero(); this.disco = this.ultimoDisco = d; }
+  elegir(d) {
+    if (d) this.fijar(d); else if (this.elegido) { this.disco = 0; this.empezarReconocimiento(); }
+    this.elegido = d;
+  }
+
+  // El cero es cuando el bit 7 se tapa girando para adelante. Como también se tapa al levantar el brazo,
+  // si no cae justo una vuelta después del anterior se confirma unas posiciones más allá.
+  buscarCero(antes, ahora, mp) {
+    const vuelta = Math.trunc(this.mpv / 10);
+    if (this.ceroAVerificar) {
+      const lejos = mp - this.mpAVerificar, [donde, minimo] = this.hayCero ? [37, 32] : [5, 4];
+      if (lejos >= -16 && lejos <= donde * 16 + 8) return false;
+      this.ceroAVerificar = false;
+      if (lejos > 0 && antes >= minimo && antes < 2 * minimo) { this.anotarCero(this.mpAVerificar, vuelta); return true; }
+    }
+    if (!(antes & 128) || ahora & 128) return false;
+    if (this.hayCero) {
+      const recorrido = mp - this.mpCero;
+      if (Math.abs(recorrido) < Math.trunc(vuelta / 2)) return false;
+      if (Math.abs(recorrido - vuelta) <= 16) { this.anotarCero(mp, vuelta); return true; }
+    }
+    this.ceroAVerificar = true; this.mpAVerificar = mp;
+    return false;
+  }
+  anotarCero(mp, vuelta) {
+    const recorrido = mp - this.mpCero;
+    if (this.hayCero && Math.abs(recorrido - vuelta) <= Math.trunc(vuelta / 30)) {
+      if (this.vueltasMedidas < 8) this.vueltasMedidas++;
+      this.mpv += Math.trunc((recorrido * 10 - this.mpv) / this.vueltasMedidas);
+      this.corrimiento = Math.trunc((this.empiezaTarde + this.terminaTemprano) / 2);
+    }
+    this.empiezaTarde = -8; this.terminaTemprano = 8;
+    this.mpCero = mp; this.hayCero = this.huboCero = true; this.vueltas++;
+  }
+
+  // Dónde conviene parar. Cada sensor está un poquito corrido: unas lecturas empiezan tarde y otras terminan temprano.
+  // En cada vuelta busca la que empezó más tarde y la que terminó más temprano, para parar en el medio de las dos.
+  mirarMargen(mp) {
+    const giro = mp - this.mpLectura;
+    if (giro < 4 || this.sentido < 0) return;               // un rebote, o entró marcha atrás
+    const mitad = mp - (giro >> 1), lejos = corto(posicion(this.disco, this.lectura) - this.real(mitad));
+    if (Math.abs(lejos) > 1) return;                        // era una lectura falsa
+    const centro = mitad + this.hastaLaMitad(mitad, 0) + lejos * 16;
+    if (Math.abs(mitad - centro) > 12) return;
+    this.empiezaTarde = Math.max(this.empiezaTarde, this.mpLectura - centro);
+    this.terminaTemprano = Math.min(this.terminaTemprano, mp - centro);
+    if (!this.vueltasMedidas) this.corrimiento = Math.trunc((this.empiezaTarde + this.terminaTemprano) / 2);
+  }
+
+  // ¿Levantaron el brazo? Queda todo oscuro mucho más de lo que dura la posición 0.
+  notarMovimiento(mp, ms) { if (mp !== this.mpVisto) { this.mpVisto = mp; this.msMovimiento = ms; } }
+  revisar(mp, ms) {
+    this.notarMovimiento(mp, ms);
+    if (this.brazo) {
+      if (this.lectura && ms - this.msLuz >= 800) { this.brazo = false; this.empezarReconocimiento(); }
+      return;
+    }
+    if (this.lectura) return;
+    // El Gray llega a su cero sin saltos: si los hubo, la oscuridad no es de la posición 0.
+    const lejos = this.hayCero ? Math.abs(corto(this.real(this.mpLectura))) > 3 : this.disco === GRAY && this.saltos !== this.saltosFirmes;
+    const limite = lejos ? 40 : 80;
+    const parado = ms - this.msMovimiento >= 300 && ms - this.msLectura >= 600;
+    if (Math.abs(mp - this.mpLectura) < limite && !(parado && (this.apagoQuieto || !this.puedeEstarOscuro(mp)))) return;
+    this.brazo = true; this.saltos = this.saltosFirmes;
+    if (!this.elegido) this.disco = 0;
+    this.hayCero = this.ceroAVerificar = false;
+  }
+  // Con el brazo puesto todo queda oscuro solo en la posición 0 y, en el natural, en bordes como el de 127 a 128.
+  puedeEstarOscuro(mp) { const cod = CODIGO[this.disco], m = mp - this.corrimiento; return !this.hayCero || !this.disco || !(cod[this.real(m - 6)] & cod[this.real(m + 6)]); }
+  suponerBrazoPuesto(mp) { if (this.brazo) { this.brazo = this.apagoQuieto = false; this.mpLectura = mp; this.empezarReconocimiento(); } }
+
+  real(mp) { return Math.floor(mod((mp - this.mpCero) * 10, this.mpv) * 256 / this.mpv); }
+  // Medios pasos hasta la mitad de la posición en que está, o de otra más adelante.
+  hastaLaMitad(mp, mas) {
+    const avance = mod((mp - this.mpCero) * 10, this.mpv), d = Math.trunc((2 * (Math.floor(avance * 256 / this.mpv) + mas) + 1) * this.mpv / 512) - avance;
+    return Math.trunc((d + (d < 0 ? -5 : 5)) / 10);
+  }
+  // Lo que falta para parar bien, siempre para adelante. En el borde de una posición la lectura titila.
+  hastaElCentro(mp) {
+    if (!this.hayCero) return 0;
+    const falta = this.hastaLaMitad(mp - this.corrimiento, 0);
+    return falta < 0 ? this.hastaLaMitad(mp - this.corrimiento, 1) : falta;
+  }
+  // En la posición 0 todo es oscuro, igual que con el brazo levantado. La 128 cuenta por si vuelven a poner el disco al revés.
+  convieneCorrerse(mp) { const p = this.real(mp) & 127; return this.huboCero && (p <= 2 || p >= 126); }
+}
+
+class Simulador {
+  constructor(alMandar) { this.alMandar = alMandar; this.puesto = NATURAL; this.corrido = 0.2; this.arriba = false; this.fase = 201.3; this.encender(); }
+
+  encender(us = 0) {
+    this.us = us; this.muestra = Math.floor(us / 250); this.nano = new LogicaNano(); this.msS = 200 + this.ms;
+    this.modo = this.modoAntes = 1; this.rpm10 = [0, 10, 30, 2]; this.led = true; this.vista = 0; this.luz = this.arriba ? 0 : 255; this.manos = [];
+    this.pedidos = this.mpBusqueda = 0; this.acomodar = this.buscando = this.revisarCero = this.seCorrio = false;
+    this.mp = this.lugar = this.fraccion = this.ritmo = this.ritmoPedido = this.faltan = 0; this.contando = false;
+    this.salida = this.entrada = '';
+    this.saludar(); this.anotar(this.ver());
+  }
+  get ms() { return Math.floor(this.muestra / 4); }
+  saludar() { this.linea(`H,1,1,${this.nano.mpv},8`); }
+  linea(l) { this.salida += l + '\n'; }
+  vaciar() { if (this.salida) { const s = this.salida; this.salida = ''; this.alMandar(s); } }
+
+  /* ---- el disco y los sensores ---- */
+  P(mp) { return this.fase + mp * 256 / MPV_MOTOR; }        // posición del disco, sin redondear
+  corrida(b) { return this.corrido * CORRIDO[b] / RADIO[b] * 256 / (2 * Math.PI); }      // de mm a posiciones
+  ver() {
+    const P = this.P(this.lugar); let r = 0;
+    for (let b = 0; b < 8; b++) if (this.led && this.luz >> b & 1) r |= CODIGO[this.puesto][Math.floor(P + this.corrida(b)) & 255] & 1 << b;
+    return r;
+  }
+
+  /* ---- el Nano: 4000 veces por segundo lee los sensores y mueve el motor ---- */
+  avanzar(hasta) {
+    while ((this.muestra + 1) * 250 <= hasta) { this.muestra++; this.tomarMuestra(); }
+    this.us = hasta;
+    this.vaciar();
+  }
+  tomarMuestra() {
+    const enPunto = this.muestra % 4 === 0;                 // una vez por milisegundo
+    while (this.manos.length && this.manos[0].us <= this.muestra * 250) this.luz = this.manos.shift().luz;
+    if (this.lugar !== this.mp || enPunto) {                // cada medio paso le lleva al disco unos milisegundos
+      const falta = this.mp - this.lugar, v = Math.max(.1, this.ritmo / 52429);
+      this.lugar = Math.abs(falta) <= v ? this.mp : this.lugar + Math.sign(falta) * v;
+      const raw = this.ver();
+      if (raw !== this.raw) this.anotar(raw);
+    }
+    this.ritmo += Math.max(-2, Math.min(2, this.ritmoPedido - this.ritmo));          // 65536 es un medio paso entero
+    this.fraccion += this.ritmo;
+    if (this.fraccion >= 65536) {
+      this.fraccion -= 65536;
+      let hacia = 1;
+      if (this.contando) { hacia = Math.sign(this.faltan); this.faltan -= hacia; if (!this.faltan) this.ritmo = this.ritmoPedido = 0; }
+      this.mp += hacia;
+    }
+    if (!enPunto) return;
+    this.nano.revisar(this.mp, this.ms); this.manejarMotor();
+    if (this.ms >= this.msS) { this.msS += 200; this.mandarS(); }
+  }
+  anotar(raw) {
+    this.raw = raw;
+    this.linea(`E,${this.muestra * 250 % 4294967296},${this.mp},${raw}`);
+    if (this.nano.cambio(this.mp, raw, this.ms)) this.linea(`Z,${this.nano.mpCero},${this.nano.mpv}`);
+  }
+  mandarS() {
+    const n = this.nano, pos = posicion(n.disco, n.lectura), real = n.hayCero ? n.real(this.mp) : -1;
+    this.linea('S,' + [this.modo, this.rpm10[this.modo], n.disco, +n.brazo, n.lectura, pos, real, pos < 0 || real < 0 ? 0 : corto(pos - real), n.saltos, n.vueltas]);
+  }
+
+  /* ---- los modos, como en cuadro_gray.ino ---- */
+  manejarMotor() {
+    const gira = this.modo === 1 || this.modo === 2;
+    if (this.nano.brazo) { this.esperarElBrazo(); if (!gira && this.seCorrio && this.frenar()) this.avanzarLoPedido(); return; }
+    this.seCorrio = false;
+    if (gira) this.girar(this.rpm10[this.modo]);
+    else if (this.modo === 3 && this.buscarElCero()) this.girar(50);
+    else if (this.frenar()) this.avanzarLoPedido();
+  }
+  // Con el brazo levantado frena. Si quedó en la posición 0 se corre, porque ahí no notaría que el brazo vuelve.
+  // Si nunca vio el cero no sabe dónde quedó: entonces se corre cada diez segundos.
+  esperarElBrazo() {
+    this.buscando = false; this.revisarCero = true;
+    if (!this.frenar()) return;
+    let correrse = false;
+    if (!this.seCorrio) { this.seCorrio = true; this.msCorrido = this.ms; correrse = this.nano.convieneCorrerse(this.mp); }
+    else if (!this.nano.huboCero && this.ms - this.msCorrido >= 10000) { this.msCorrido = this.ms; correrse = true; }
+    if (correrse && this.modo) this.contar(80, 10);
+  }
+  avanzarLoPedido() {
+    if (this.acomodar) { this.acomodar = false; this.contar(this.nano.hastaElCentro(this.mp + (this.contando ? this.faltan : 0)), 10); }
+    else if (this.pedidos) { this.contar(this.pedidos, this.rpm10[3]); this.pedidos = 0; }
+  }
+  // En cámara lenta hace falta saber qué disco es y dónde está el cero. Si no se sabe, da una vuelta.
+  buscarElCero() {
+    const n = this.nano, falta = !n.disco || !n.hayCero;
+    if (this.revisarCero) { this.revisarCero = false; this.buscando = falta; this.mpBusqueda = this.mp; }
+    else if (this.buscando && (!falta || this.mp - this.mpBusqueda > 5095)) { this.buscando = false; this.acomodar = true; }
+    return this.buscando;
+  }
+  ritmoPara(rpm10) { return Math.floor(rpm10 * this.nano.mpv * 128 / 46875); }
+  girar(rpm10) { this.contando = false; this.ritmoPedido = this.ritmoPara(rpm10); }
+  frenar() { if (this.contando) return true; this.ritmoPedido = 0; return this.ritmo === 0; }
+  contar(pasos, rpm10) {
+    if (!pasos) return;
+    this.faltan = (this.contando ? this.faltan : 0) + pasos; this.contando = true;
+    this.ritmoPedido = this.faltan ? this.ritmoPara(Math.max(1, Math.min(40, rpm10))) : 0;
+  }
+  cambiarModo(m) {
+    if (m === this.modo) return;
+    if (this.modo) this.modoAntes = this.modo;
+    this.modo = m; this.pedidos = 0; this.buscando = this.seCorrio = false; this.acomodar = this.revisarCero = true;
+    if (this.contando) { this.contando = false; this.ritmoPedido = 0; }
+    if (m === 1 || m === 2) this.nano.suponerBrazoPuesto(this.mp);
+  }
+
+  /* ---- las órdenes, tal como llegan por el cable ---- */
+  recibir(texto) {
+    this.entrada += texto;
+    let i;
+    while ((i = this.entrada.indexOf('\n')) >= 0) { const o = this.entrada.slice(0, i).trim(); this.entrada = this.entrada.slice(i + 1); if (o) this.orden(o); }
+  }
+  orden(o) {
+    const n = /^[A-Z]-?\d{1,5}$/.test(o) ? +o.slice(1) : NaN, entre = (a, b) => n >= a && n <= b;
+    let bien = false;
+    if (o === '?') bien = true;
+    else if (o === 'C') { bien = true; this.nano.contadoresEnCero(); }
+    else switch (o[0]) {
+      case 'M': if (bien = entre(0, 3)) this.cambiarModo(n); break;
+      case 'R': if (bien = entre(0, 80)) this.rpm10[this.modo || this.modoAntes] = n; break;
+      case 'N': if (bien = entre(-32767, 32767) && (this.modo === 0 || this.modo === 3)) { this.buscando = false; this.pedidos = Math.max(-32767, Math.min(32767, this.pedidos + n)); } break;
+      case 'D': if (bien = entre(0, 2)) this.nano.elegir(n); break;
+      case 'B': bien = entre(0, 255); break;
+      case 'L': if (bien = entre(0, 1)) this.led = n === 1; break;
+      case 'V': if ((bien = entre(0, 1)) && this.vista !== n) { this.vista = n; this.linea('V,' + n); } break;
+    }
+    this.linea((bien ? 'K,' : 'X,') + o);
+    if (o === '?') { this.saludar(); this.linea('V,' + this.vista); this.mandarS(); }
+  }
+
+  /* ---- lo que se hace con la mano ---- */
+  moverBrazo(arriba) {
+    if (arriba === this.arriba) return;
+    this.arriba = arriba;
+    this.manos = [];
+    for (let k = 1, luz = this.luz; k <= 8; k++) {          // la punta es la primera en irse y la última en volver
+      luz = arriba ? luz & (255 >> k) : (1 << k) - 1;
+      this.manos.push({ us: this.us + k * 5000 + (arriba ? 60000 : 640000), luz });
+    }
+  }
+}
+
+/* ======================================================================
+   6. El cable: Web Serial
+   ====================================================================== */
+class Cable {
+  constructor(alRecibir, alCambiar) {
+    this.alRecibir = alRecibir; this.alCambiar = alCambiar; this.puerto = null; this.querido = false; this.escritor = null;
+    if (!Cable.hay) return;
+    navigator.serial.addEventListener('connect', e => { if (this.querido && !this.puerto) this.volver(e.target); });
+    navigator.serial.addEventListener('disconnect', e => { if (this.puerto && e.target === this.puerto) this.cortado(); });
+  }
+  static get hay() { return 'serial' in navigator; }
+
+  async conectar(elegir) {
+    let puerto = null;
+    const dados = await navigator.serial.getPorts();
+    if (!elegir && dados.length === 1 && localStorage.getItem('cuadro-ok')) puerto = dados[0];     // el mismo de la última vez
+    else puerto = await navigator.serial.requestPort();
+    this.querido = true;
+    await this.abrir(puerto);
+  }
+  async abrir(puerto) {
+    await puerto.open({ baudRate: 115200, bufferSize: 65536 });
+    this.puerto = puerto; this.escritor = puerto.writable.getWriter();
+    this.alCambiar('esperando');
+    this.leyendo = this.leer(puerto);
+  }
+  async leer(puerto) {
+    while (puerto.readable && this.puerto === puerto) {     // después de un error de línea hay que pedir un lector nuevo
+      const lector = puerto.readable.getReader(); this.lector = lector;
+      try { for (;;) { const { value, done } = await lector.read(); if (done) break; this.alRecibir(value); } }
+      catch (e) { /* error de línea o cable desenchufado: decide el while */ }
+      finally { lector.releaseLock(); }
+    }
+    if (this.puerto === puerto) this.cortado();
+  }
+  async escribir(texto) { if (this.escritor) try { await this.escritor.write(new TextEncoder().encode(texto)); } catch (e) { /* lo avisa la lectura */ } }
+  cortado() {
+    if (!this.puerto) return;
+    this.soltar(); this.alCambiar('cortado');
+  }
+  // Deja el puerto libre. Hay que terminar de leer y de escribir antes de cerrarlo, si no el navegador se niega.
+  soltar() {
+    const { puerto, lector, escritor, leyendo } = this;
+    this.puerto = this.lector = this.escritor = null;
+    this.suelto = (async () => {
+      try { await lector.cancel(); } catch (e) {}
+      try { escritor.releaseLock(); } catch (e) {}
+      await leyendo;
+      try { await puerto.close(); } catch (e) {}
+    })();
+    return this.suelto;
+  }
+  async volver(puerto) {                                    // al enchufar de nuevo, el puerto tarda un poco en estar listo
+    await this.suelto;
+    for (const pausa of [300, 700, 1500, 3000]) {
+      await espera(pausa);
+      if (!this.querido || this.puerto) return;
+      try { await this.abrir(puerto); return; } catch (e) {}
+    }
+  }
+  async cerrar() { this.querido = false; if (this.puerto) await this.soltar(); }
+}
+
+/* ======================================================================
+   7. La app: de dónde vienen los datos y qué se manda
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+const poner = (el, texto) => { if (el._t !== texto) { el._t = texto; el.textContent = texto; } };
+const clase = (el, nombre, si) => { si = !!si; if (el['_' + nombre] !== si) { el['_' + nombre] = si; el.classList.toggle(nombre, si); } };
+const FORMATO = [0, 1, 2].map(d => new Intl.NumberFormat('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d }));
+const num = (x, d = 0) => FORMATO[d].format(x);
+const durar = us => us < 1e6 ? num(us / 1000, 1) + ' ms' : num(us / 1e6, 1) + ' s';
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const reloj = () => performance.now();
+
+const estilo = getComputedStyle(document.documentElement), LETRA = estilo.getPropertyValue('--letra');
+const COLOR = ['#a59b88', estilo.getPropertyValue('--natural').trim(), estilo.getPropertyValue('--gray').trim()];       // el primero, mientras no se sabe qué disco es
+
+const app = { fuente: 'sim', conexion: '', cuadros: {}, renglones: [], hablo: 0, rpm10: 10, avance: 0 };
+let cuadro, giro;
+
+function nuevoCuadro() {
+  const c = new Cuadro();
+  c.alFalsa = alFalsa; c.alPaso = alPaso;
+  return c;
+}
+function anotarRenglon(texto) { app.renglones.push(texto); if (app.renglones.length > 60) app.renglones.shift(); }
+
+const lector = new Lector((m, llegada, linea) => {
+  anotarRenglon('  ' + linea);
+  if (app.fuente === 'serie' && (m.tipo === 'H' || m.tipo === 'S') && app.conexion !== 'bien') hablarBien();
+  if (m.tipo === 'H' && m.protocolo !== 1) avisar(`Este cuadro habla la versión ${m.protocolo} de los mensajes y la app conoce la 1.`);
+  if (m.tipo === 'X') avisar(m.orden[0] === 'V' ? 'Este cuadro tiene un programa anterior y no sabe cambiar el código de las luces.' : `El cuadro no aceptó la orden ${m.orden}.`);
+  cuadro.mensaje(m, llegada);
+  if (m.tipo !== 'S') return;
+  sincronizar(m);
+  if (m.modo === 1 || m.modo === 2) app.rpm10 = m.rpm10;
+  if (m.modo !== app.modo) { app.modo = m.modo; frena(app.rpm10); titular.guia = m.modo === 3 ? 2 : 0; titular.deAUno = m.modo === 3; }
+  // El cuadro empieza a contar unos pasos antes que la app. En una medida nueva se ponen los dos en cero, así muestran lo mismo.
+  if (cuadro.estreno && cuadro.contar) { cuadro.estreno = false; if (m.saltos !== cuadro.medida.saltos) mandar('C'); }
+}, linea => { anotarRenglon('? ' + linea.replace(/[^\x20-\x7e]/g, '·')); cuadro.lineaRota(); });
+
+// Un único camino de entrada, venga del cable o del simulador.
+function entrada(bytes, llegada = reloj()) { lector.recibir(bytes, llegada); }
+
+const cod = new TextEncoder();
+let llegadaSim = null;
+const simulador = new Simulador(texto => {                  // en pedazos de cualquier largo, como llegan por USB
+  const bytes = cod.encode(texto);
+  for (let i = 0; i < bytes.length;) { const n = 1 + Math.floor(Math.random() * 64); entrada(bytes.subarray(i, i + n), llegadaSim ?? reloj()); i += n; }
+});
+
+const cable = new Cable(bytes => entrada(bytes), estado => {
+  if (estado === 'esperando') { usarFuente('serie'); cuadro.olvidar(); app.conexion = 'esperando'; esperarCuadro(); }
+  if (estado === 'cortado') { app.conexion = 'cortado'; avisar(''); }
+  mostrarConexion();
+});
+
+function mandar(orden) {
+  anotarRenglon('→ ' + orden);
+  if (app.fuente === 'sim') simulador.recibir(orden + '\n'); else cable.escribir(orden + '\n');
+}
+
+function usarFuente(f) {
+  app.fuente = f;
+  cuadro = app.cuadros[f] = app.cuadros[f] || nuevoCuadro();
+  giro = new Giro();
+  vista.falsa = null; marca.de = null; marca.hasta = 0; titular.p = null; lupa.auto = cuadro.ultimoSucio; lupa.fijo = null; lupa.mejor = null;
+  document.body.classList.toggle('sim', f === 'sim'); $('fNat').disabled = $('fGra').disabled = f !== 'sim';
+  $('cajaSim').hidden = $('bBrazo').hidden = f !== 'sim';
+}
+
+async function conectar(elegir) {
+  if (!Cable.hay) return avisar('Este navegador no puede conectarse al cuadro. Abrí la app con Chrome o Edge.');
+  avisar('');
+  try { await cable.cerrar(); await cable.conectar(elegir); }
+  catch (e) {
+    cable.querido = false;
+    if (e.name === 'NotFoundError') return;                 // cerró la lista sin elegir
+    avisar(e.name === 'NetworkError' || e.name === 'InvalidStateError'
+      ? 'No se pudo abrir el puerto. Si está abierto el Arduino IDE, cerralo y probá de nuevo.' : 'No se pudo conectar: ' + e.message);
+  }
+}
+async function desconectar() { await cable.cerrar(); app.conexion = ''; avisar(''); usarFuente('sim'); mostrarConexion(); }
+
+// Al abrir el puerto el Nano se reinicia y saluda solo. Si no saluda, se le pregunta.
+async function esperarCuadro() {
+  const turno = ++app.hablo;
+  for (const pausa of [2500, 1500, 1500, 2000]) {
+    await espera(pausa);
+    if (turno !== app.hablo || app.conexion !== 'esperando') return;
+    mandar('?');
+  }
+  await espera(1500);
+  if (turno !== app.hablo || app.conexion !== 'esperando') return;
+  app.conexion = 'mudo'; localStorage.removeItem('cuadro-ok'); mostrarConexion();
+  avisar('El puerto está abierto, pero no contesta como el cuadro.', 'Elegir otro', () => conectar(true));
+}
+function hablarBien() { app.conexion = 'bien'; app.hablo++; try { localStorage.setItem('cuadro-ok', '1'); } catch (e) {} avisar(''); mostrarConexion();
+  setTimeout(() => { if (app.conexion === 'bien' && !cuadro.version) mandar('?'); }, 1500);           // el saludo pudo llegar mezclado con basura
+}
+
+function mostrarConexion() {
+  const t = app.fuente === 'sim' ? 'Simulador' : { esperando: 'Esperando al cuadro…', bien: 'Cuadro conectado', cortado: 'Cable desconectado', mudo: 'No contesta' }[app.conexion];
+  poner($('tEstado'), t);
+  $('estado').className = 'estado' + (app.fuente === 'sim' || app.conexion === 'esperando' ? '' : app.conexion === 'bien' ? ' bien' : ' mal');
+  poner($('bConectar'), app.fuente === 'sim' ? 'Conectar el cuadro' : 'Volver al simulador');
+}
+let relojAviso;
+function avisar(texto, boton, accion) {
+  const a = $('aviso'); a.textContent = texto; clearTimeout(relojAviso);
+  if (boton) { const b = document.createElement('button'); b.className = 'boton'; b.textContent = boton; b.onclick = accion; a.append(b); }
+  else if (texto) relojAviso = setTimeout(() => { a.textContent = ''; }, 9000);
+}
+
+/* ======================================================================
+   8. Dónde está el disco entre un mensaje y otro
+   ====================================================================== */
+class Giro {
+  constructor() { this.mp = null; this.v = 0; this.h = []; this.visto = null; }
+  seguir(c, ahora, dt) {
+    const u = c.ult; if (!u) return;
+    if (u !== this.visto) {
+      this.visto = u;
+      const h = this.h; h.push([u.T, u.mp]);
+      while (h.length > 9 || (h.length > 2 && u.T - h[0][0] > 4e6)) h.shift();
+      this.v = u.T > h[0][0] ? (u.mp - h[0][1]) / (u.T - h[0][0]) : 0;
+    }
+    const tope = 1.2 / c.porPaso, quieto = c.quieto || c.brazo || app.conexion === 'cortado';
+    let meta = u.mp + Math.max(-tope, Math.min(tope, this.v * (ahora * 1000 - c.desfase - u.T)));
+    if (quieto) meta = this.mp !== null && Math.abs(this.mp - u.mp) < tope ? this.mp : u.mp;
+    if (this.mp === null || Math.abs(meta - this.mp) > 640) this.mp = meta;
+    else { const p = this.mp + (quieto ? 0 : this.v * dt * 1000); this.mp = p + (meta - p) * (1 - Math.exp(-dt / 90)); }
+  }
+  recorrido(c) { const u = c.ult; return u ? u.s + Math.max(-3, Math.min(1.2, (this.mp - u.mp) * c.dir * c.porPaso)) : 0; }
+  // Posición del disco para dibujarlo, con decimales.
+  posicion(c) { const cero = c.mp0dibujo ?? c.mp0; return this.mp === null ? 0 : cero === null ? (c.actual.pos < 0 ? 0 : c.actual.pos + 0.5) : (this.mp - cero) * c.porPaso; }
+}
+
+/* ======================================================================
+   9. Lo que se muestra. Una lectura falsa dura milésimas: se retiene un
+      momento para que el ojo llegue a verla.
+   ====================================================================== */
+const RETENER = 420;                                        // ms
+const vista = { falsa: null, hasta: 0 };
+const marca = { de: null, a: null, n: 0, hasta: 0 };        // el último paso: de qué lectura a cuál
+const titular = { p: null, hasta: 0, guia: 0, deAUno: false };              // guía: 2 a la vista, 1 ya la siguió y se va con el próximo paso
+// Al frenar, el cuadro termina acomodándose en el centro de una posición. Tarda más cuanto más rápido venía.
+const frenada = { hasta: 0, T: 0 };                         // en el reloj de la compu (ms) y en el del cuadro (µs)
+function frena(rpm10) { const ms = 400 + 14 * rpm10; frenada.hasta = reloj() + ms; frenada.T = (cuadro.ult ? cuadro.ult.T : 0) + (ms + 250) * 1000; }
+let rem = 16;
+
+function alFalsa(ev, p) {
+  const ahora = reloj(), v = vista.falsa, peso = Math.abs(corto(ev.pos - p.desde));
+  if (v && ahora < vista.hasta && peso <= v.peso) return;   // ya se está mostrando una peor
+  vista.falsa = { raw: ev.raw, pos: ev.pos, disco: ev.disco, real: ev.real, peso }; vista.hasta = ahora + RETENER;
+}
+// Igual que en el cuadro, las luces muestran lo leído o la misma posición en el otro código.
+const enLuces = x => cuadro.traducido && x.pos >= 0 ? CODIGO[3 - x.disco][x.pos] : x.raw;
+function alPaso(paso, p) {
+  const ahora = reloj(), n = cuantosBits(enLuces(paso.de) ^ enLuces(paso.a));
+  if (ahora > marca.hasta || n > marca.n) Object.assign(marca, paso, { n, hasta: ahora + 320 });
+  if (titular.guia === 1 || paso.a.T > frenada.T) titular.guia = 0;
+  if (!p) { if (cuadro.quieto && titular.deAUno) titular.p = null; return; }
+  if (!titular.p || titular.p.nulo || ahora > titular.hasta || p.peor > titular.p.peor * 1.5) { titular.p = p; titular.hasta = ahora + 2600; titular.visto = ahora; }
+  if (!lupa.mejor || p.lecturas.length > lupa.mejor.lecturas.length || (p.lecturas.length === lupa.mejor.lecturas.length && p.peor >= lupa.mejor.peor)) lupa.mejor = p;
+}
+
+const luces = [], leds = [];
+for (let b = 7; b >= 0; b--) {
+  const el = document.createElement('div'); el.className = 'luz';
+  el.innerHTML = `<span class="peso">${1 << b}</span><span class="foco">0</span>`;
+  $('luces').append(el); luces[b] = { el, foco: el.lastChild };
+}
+$('luces').insertAdjacentHTML('beforeend', '<div class="pie"><p class="ultimo" id="ultimo"></p><div class="zoom" id="codigo" role="group" aria-label="Código de las luces" title="Lo mismo que el pulsador Código del cuadro (tecla C)"><span>Luces en</span><button data-d="1">Natural</button><button data-d="2">Gray</button></div></div>');
+for (let b = 0; b < 8; b++) {
+  const svg = (donde, attrs) => { const c = document.createElementNS('http://www.w3.org/2000/svg', attrs.r ? 'circle' : 'rect'); for (const a in attrs) c.setAttribute(a, attrs[a]); $(donde).append(c); return c; };
+  svg('leds', { cx: -DEL_PIVOTE[b], cy: 0, r: 2.1, fill: '#474b50' });
+  leds[b] = svg('leds', { cx: -DEL_PIVOTE[b], cy: 0, r: 1.65, fill: '#33363a' });
+  svg('rendijas', { x: RADIO[b] - 1.5, y: -0.4, width: 3, height: 0.8, fill: '#0b0b0c' });
+}
+
+// La lectura falsa que hay que mostrar: la retenida, o la de este momento si el disco quedó parado en una.
+function falsaVisible(ahora) {
+  if (ahora < vista.hasta && vista.falsa) return vista.falsa;
+  const u = cuadro.ult; return cuadro.actual.falsa && !cuadro.brazo ? u : null;
+}
+// En cámara lenta, si no se sabe dónde está el cero, el cuadro da una vuelta para encontrarlo.
+const buscaElCero = c => !!c.est && c.est.modo === 3 && !c.brazo && (!c.disco || c.mp0 === null) && !!c.ult && reloj() - c.ult.llegada < 700;
+// En pausa o en cámara lenta, el paso que está ocurriendo ahora mismo.
+const enVivo = c => c.quieto && !c.brazo ? c.paso : null;
+function mostrarNumeros(ahora) {
+  const c = cuadro, a = c.actual, f = falsaVisible(ahora), vivo = enVivo(c), actual = { raw: a.raw, pos: a.pos, disco: c.disco };
+  if (vivo) { marca.de = { raw: vivo.rawDesde, pos: vivo.desde, disco: vivo.disco }; marca.a = actual; }
+  if (c.brazo || !c.disco || (marca.de && marca.de.disco !== c.disco)) { marca.de = null; marca.hasta = 0; }
+  const raw = f ? f.raw : a.raw, prendidas = enLuces(f || actual), cambiaron = marca.de ? enLuces(marca.de) ^ enLuces(marca.a) : 0;
+  marca.n = cuantosBits(cambiaron);
+  for (let b = 0; b < 8; b++) {
+    const si = prendidas >> b & 1;
+    clase(luces[b].el, 'si', si); poner(luces[b].foco, si ? '1' : '0');
+    clase(luces[b].el, 'cambio', cambiaron >> b & 1);
+    const color = raw >> b & 1 ? (f ? '#ff3b46' : '#ffb347') : '#26282b';
+    if (leds[b]._c !== color) { leds[b]._c = color; leds[b].setAttribute('fill', color); }
+  }
+  clase($('luces'), 'mal', f); clase($('pantalla'), 'mal', f);
+  const disco = c.disco || c.discoAnterior;
+  for (const b of $('codigo').querySelectorAll('button')) { const v = String(!!disco && +b.dataset.d === (c.traducido ? 3 - disco : disco)); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); }
+
+  let cartel = '';
+  if (app.conexion === 'cortado') cartel = 'Se desconectó el cable';
+  else if (app.conexion === 'mudo') cartel = 'No contesta';
+  else if (c.brazo) cartel = 'Brazo levantado';
+  else if (!c.est) cartel = app.fuente === 'serie' ? 'Esperando al cuadro' : '';
+  else if (!c.disco) cartel = 'Reconociendo el disco';
+  $('cartel').hidden = !cartel; poner($('cartel'), cartel);
+  for (const x of document.querySelectorAll('.campo.lee,.campo.real,.signo')) x.hidden = !!cartel;
+
+  let real = c.realDe(giro.mp ?? 0);
+  if (c.est && c.est.real >= 0 && (real < 0 || (c.quieto && c.ult && c.llegadaS > c.ult.llegada + 150))) real = c.est.real;
+  if (f) real = f.real;
+  const pos = f ? f.pos : a.pos;
+  poner($('nLee'), pos < 0 ? '–' : String(pos)); poner($('nReal'), real < 0 ? '–' : String(real));
+  poner($('signo'), pos < 0 || real < 0 ? '' : !f && pos === real ? '=' : !f && Math.abs(corto(pos - real)) === 1 ? '≈' : '≠');
+
+  const m = c.medida, s = $('nSaltos');
+  poner(s, m ? num(m.saltos) : '–'); clase(s, 'largo', m && m.saltos > 9999); clase($('kSaltos'), 'hay', m && m.saltos > 0);
+  const v = m ? m.recorrido / 256 : 0;
+  poner($('tVueltas'), !m ? 'Saltos' : `Saltos en ${num(v, v < 10 ? 1 : 0)} ${num(v, v < 10 ? 1 : 0) === '1,0' ? 'vuelta' : 'vueltas'}`);
+
+  const faltan = vivo ? cuantosBits(a.raw ^ CODIGO[c.disco][(vivo.desde + vivo.dir) & 255]) : 0;
+  const u = $('ultimo'), clave = !marca.n || (vivo && c.traducido) ? '' : marca.n + (vivo ? '/' + faltan : '');
+  if (u._k !== clave) {
+    u._k = clave; u.textContent = clave ? (marca.n > 1 ? 'En el último paso cambiaron ' : 'En el último paso cambió ') : '\u00a0';
+    if (vivo && clave) u.textContent = `Ya ${marca.n > 1 ? 'cambiaron ' + marca.n + ' bits' : 'cambió 1 bit'} y ${faltan === 1 ? 'falta 1' : 'faltan ' + faltan}`;
+    else if (clave) { const b = document.createElement('b'); b.textContent = marca.n > 1 ? marca.n + ' bits a la vez' : '1 solo bit'; u.append(b); }
+  }
+  mostrarTitular(ahora);
+}
+
+function mostrarTitular(ahora) {
+  const c = cuadro, m = c.medida, h = $('titular');
+  const p = titular.p && !titular.p.nulo && titular.p.disco === c.disco && (c.quieto || ahora - titular.visto < 5200) ? titular.p : null;
+  let clave, armar;
+  if (app.conexion === 'cortado') { clave = 'cable'; armar = () => ['Enchufá el cable y sigue solo.']; }
+  else if (c.brazo) { clave = 'brazo'; armar = () => ['El disco espera al brazo.']; }
+  else if (enVivo(c)) { const q = c.paso, lee = c.actual.pos, a = q.idx, b = (q.idx + 1) & 255; clave = 'v' + a + '/' + lee; armar = () => ['Entre ', [a], ' y ', [b], ' lee ', [lee, 'falso']]; }
+  else if (buscaElCero(c)) { titular.guia = 2; frena(50); clave = 'busca'; armar = () => ['Buscando el cero…']; }
+  else if (!m) { clave = 'nada' + (c.est ? c.est.modo : ''); armar = () => [!c.est ? 'Sin lecturas todavía.' : c.quieto ? 'Quieto no puede reconocerlo.' : 'Mirando qué disco está puesto…']; }
+  else if (titular.guia) { clave = 'guia'; armar = () => ['Avanzá de a un paso con ', ['▶▶']]; }
+  else if (p) { clave = 'p' + p.idx + '/' + p.peorPos; armar = () => ['Entre ', [p.idx], ' y ', [(p.idx + 1) & 255], ' leyó ', [p.peorPos, 'falso']]; }
+  else { clave = 'l' + c.disco + '/' + m.limpios; armar = () => [[num(m.limpios)], m.limpios === 1 ? ' paso sin saltar' : ' pasos sin saltar']; }
+  if (h._k === clave) return;
+  h._k = clave; h.textContent = '';
+  const partes = armar(); clase(h, 'largo', partes.map(x => typeof x === 'string' ? x : x[0]).join('').length > 25);
+  for (const x of partes) { if (typeof x === 'string') h.append(x); else { const b = document.createElement('b'); b.textContent = x[0]; if (x[1]) b.className = x[1]; h.append(b); } }
+}
+
+/* ---- disco ---- */
+const puesto = {};
+function pintarDisco(cv, tipo, px) {
+  const g = cv.getContext('2d'), redondo = (r, color) => { g.fillStyle = color; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); };
+  cv.width = cv.height = px; g.translate(px / 2, px / 2); g.scale(px / 152, px / 152);          // 1 unidad = 1 mm
+  redondo(75, 'rgba(0,0,0,.35)'); redondo(74.6, COLOR[tipo]);
+  if (tipo) {                                               // las ranuras son agujeros de verdad: se ve el plato negro
+    g.globalCompositeOperation = 'destination-out';
+    const da = Math.PI / 128;
+    for (let b = 0; b < 8; b++) for (let n = 0; n < 256;) {
+      if (!(CODIGO[tipo][n] >> b & 1)) { n++; continue; }
+      let m = n; while (m < 256 && CODIGO[tipo][m] >> b & 1) m++;
+      g.beginPath(); g.arc(0, 0, RADIO[b] + 1.7, -n * da, -m * da, true); g.arc(0, 0, RADIO[b] - 1.7, -m * da, -n * da, false); g.closePath(); g.fill();
+      n = m;
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+  redondo(30.5, '#1f1f22');
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `700 ${tipo === NATURAL ? 9.4 : 12}px ${LETRA}`; g.fillText(tipo ? NOMBRE[tipo].toUpperCase() : '?', 0, -14);
+  g.font = `400 6.4px ${LETRA}`; g.fillText('8 bits', 0, 14.5);
+  redondo(2.5, '#d5d8db');
+}
+function dibujarDisco() {
+  const c = cuadro, tipo = app.fuente === 'sim' ? simulador.puesto : c.disco || c.discoAnterior;
+  const px = Math.round(Math.min(1700, $('disco').clientWidth * Math.min(2, devicePixelRatio || 1)));
+  if (px && (puesto.tipo !== tipo || puesto.px !== px)) { Object.assign(puesto, { tipo, px }); pintarDisco($('cDisco'), tipo, px); pintarDisco($('aNat'), NATURAL, Math.round(px / 3)); pintarDisco($('aGra'), GRAY, Math.round(px / 3)); }
+  $('cDisco').style.transform = `rotate(${(30 + mod(giro.posicion(c), 256) * 1.40625).toFixed(3)}deg)`;
+  clase($('brazo'), 'arriba', app.fuente === 'sim' ? simulador.arriba : c.brazo);
+  clase($('fNat'), 'puesto', tipo === NATURAL); clase($('fGra'), 'puesto', tipo === GRAY);
+}
+
+/* ---- papel ---- */
+const lienzos = {};
+function preparar(id) {                                     // un lienzo con la resolución de la pantalla y medidas de CSS
+  const cv = $(id), l = lienzos[id] = { cv, g: cv.getContext('2d'), W: 0, H: 0 };
+  new ResizeObserver(() => {
+    const k = Math.min(2, devicePixelRatio || 1); l.W = cv.clientWidth; l.H = cv.clientHeight; l.sucio = true;
+    cv.width = Math.max(1, Math.round(l.W * k)); cv.height = Math.max(1, Math.round(l.H * k)); l.g.setTransform(k, 0, 0, k, 0, 0);
+  }).observe(cv);
+  return l;
+}
+const tira = preparar('tira'), lupaL = preparar('lupa');
+let vueltasVistas = 1;
+
+function dibujarPapel(ahora) {
+  const { g, W, H } = tira, c = cuadro, r = c.reg; if (!W) return;
+  const izq = 3.4 * rem, der = W - 3.4 * rem, arr = 1.5 * rem, aba = H - 1.6 * rem;
+  const esc = (der - izq) / (vueltasVistas * 256), sA = giro.recorrido(c);
+  const X = s => der - (sA - s) * esc, Y = p => aba - p / 255 * (aba - arr);
+  g.clearRect(0, 0, W, H);
+
+  // agujeros del papel y cuadrícula: se mueven con el disco
+  g.fillStyle = '#efe6d6';
+  const cada = 1.9 * rem, corrido = mod(sA * esc, cada);
+  for (let x = der - corrido; x > 0; x -= cada) for (const y of [.55 * rem, H - .55 * rem]) { g.beginPath(); g.arc(x, y, .27 * rem, 0, 7); g.fill(); }
+  g.strokeStyle = '#ece1cd'; g.lineWidth = 1; g.beginPath();
+  const linea = vueltasVistas < 1 ? 8 : vueltasVistas > 1 ? 128 : 32;
+  for (let x = der - mod(sA, linea) * esc; x > izq; x -= linea * esc) { g.moveTo(x, arr); g.lineTo(x, aba); }
+  g.stroke();
+  g.font = `400 ${1.08 * rem}px ${LETRA}`; g.textBaseline = 'middle'; g.textAlign = 'right'; g.fillStyle = '#5b5144';
+  g.strokeStyle = '#dccfb6'; g.beginPath();
+  for (const p of [0, 64, 128, 192, 255]) { g.moveTo(izq, Y(p)); g.lineTo(der, Y(p)); g.fillText(p, izq - .6 * rem, Y(p)); }
+  g.stroke();
+
+  let i0 = r.n; while (i0 > r.desde && X(r.s[(i0 - 1) % r.lugar]) > izq) i0--;
+  if (i0 > r.desde) i0--;
+  g.save(); g.beginPath(); g.rect(izq, 0, der - izq, H); g.clip();
+
+  for (const m of c.marcas) if (m.tipo === 'brazo') {
+    const a = Math.max(izq, X(m.s)), b = X(m.fin ?? sA + 9); if (b < izq || b - a < 1) continue;
+    g.fillStyle = '#e9dec9'; g.fillRect(a, arr, b - a, aba - arr);
+  }
+
+  // lo real: un camino ancho y claro
+  g.beginPath(); let prev = null;
+  for (let i = i0; i < r.n; i++) {
+    const k = i % r.lugar, p = r.real[k], x = X(r.s[k]);
+    if (p < 0 || r.marca[k] & BRAZO) { prev = null; continue; }
+    if (prev === null) g.moveTo(x, Y(p));
+    else if (Math.abs(p - prev) > 100) { g.lineTo(x, Y(prev > p ? 256 : -1)); g.moveTo(x, Y(prev > p ? -1 : 256)); }
+    g.lineTo(x, Y(p)); prev = p;
+  }
+  if (prev !== null && !c.brazo) { const p = c.realDe(giro.mp); if (Math.abs(p - prev) < 9) g.lineTo(der, Y(p)); }
+  g.strokeStyle = '#dccba9'; g.lineWidth = .62 * rem; g.lineJoin = 'round'; g.lineCap = 'butt'; g.stroke();
+
+  // lo leído: la tinta sigue el camino y cada lectura falsa es una barra roja
+  const tinta = new Path2D(), rojas = []; let bueno = null, grupo = null;
+  for (let i = i0; i < r.n; i++) {
+    const k = i % r.lugar, m = r.marca[k];
+    if (m & BRAZO || !(m & 3)) { bueno = null; grupo = null; continue; }
+    const p = INVERSO[m & 3][r.raw[k]], x0 = X(r.s[k]), x1 = i + 1 < r.n ? X(r.s[(i + 1) % r.lugar]) : der;
+    if (m & FALSA) {
+      if (bueno === null) continue;
+      const dif = Math.abs(corto(p - bueno));
+      g.fillStyle = '#cf0f1b'; const ancho = Math.max(.14 * rem, x1 - x0), ya = Y(bueno), yb = Y(p);
+      g.fillRect(x0, Math.min(ya, yb), ancho, Math.max(1.5, Math.abs(ya - yb)));
+      if (!grupo) rojas.push(grupo = { dif: 0 });
+      if (dif > grupo.dif) Object.assign(grupo, { dif, x: x0 + ancho / 2, p, sube: p > bueno });
+      continue;
+    }
+    grupo = null;
+    if (bueno !== null && Math.abs(p - bueno) < 4) tinta.lineTo(x0, Y(p)); else tinta.moveTo(x0, Y(p));
+    tinta.lineTo(x1, Y(p)); bueno = p;
+  }
+  g.strokeStyle = '#1f1f22'; g.lineWidth = .19 * rem; g.stroke(tinta);
+
+  // el número leído, solo en los saltos grandes
+  g.font = `700 ${1.35 * rem}px ${LETRA}`; g.textBaseline = 'middle';
+  let libre = Infinity;
+  for (let i = rojas.length - 1; i >= 0; i--) {
+    const q = rojas[i]; if (q.dif < 48 || q.x > libre || q.x < izq + 1.4 * rem) continue;
+    g.fillStyle = '#cf0f1b'; g.beginPath(); g.arc(q.x, Y(q.p), .3 * rem, 0, 7); g.fill();
+    const derecha = q.x + 3 * rem < der;
+    g.textAlign = derecha ? 'left' : 'right';
+    g.strokeStyle = '#fffcf5'; g.lineWidth = .3 * rem; const tx = q.x + (derecha ? .55 : -.55) * rem, ty = Math.max(arr + .3 * rem, Math.min(aba - .3 * rem, Y(q.p)));
+    g.strokeText(q.p, tx, ty); g.fillText(q.p, tx, ty);
+    libre = q.x - 3.4 * rem;
+  }
+  for (const m of c.marcas) {
+    const x = X(m.s); if (x < izq - 9 * rem) continue;
+    if (m.tipo === 'disco') { g.fillStyle = COLOR[m.disco]; g.fillRect(x - .1 * rem, 0, .2 * rem, H); etiqueta(g, x + .5 * rem, arr + 1.1 * rem, NOMBRE[m.disco], COLOR[m.disco]); }
+    else if (X(m.fin ?? sA) - x > 2 * rem) { g.save(); g.translate((x + X(m.fin ?? sA)) / 2, (arr + aba) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#5b5144'; g.font = `400 ${1.15 * rem}px ${LETRA}`; g.fillText('brazo levantado', 0, 0); g.restore(); }
+  }
+  g.restore();
+
+  // el rodillo y la pluma
+  const metal = g.createLinearGradient(der, 0, W, 0);
+  metal.addColorStop(0, '#5c6166'); metal.addColorStop(.3, '#d5d8db'); metal.addColorStop(.55, '#9aa0a6'); metal.addColorStop(1, '#5c6166');
+  g.fillStyle = metal; g.fillRect(der, 0, W - der, H);
+  const f = falsaVisible(ahora), p = f ? f.pos : c.actual.pos;
+  if (p >= 0 && !c.brazo) {
+    const y = Y(p); g.fillStyle = f ? '#cf0f1b' : '#1f1f22';
+    g.beginPath(); g.moveTo(der - .35 * rem, y); g.lineTo(der + 1.1 * rem, y - .8 * rem); g.lineTo(W, y - .8 * rem); g.lineTo(W, y + .8 * rem); g.lineTo(der + 1.1 * rem, y + .8 * rem); g.closePath(); g.fill();
+  }
+}
+function etiqueta(g, x, y, texto, color) {
+  g.font = `700 ${1.15 * rem}px ${LETRA}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+  const w = g.measureText(texto).width + rem;
+  g.fillStyle = color; g.beginPath(); g.roundRect(x, y - .85 * rem, w, 1.7 * rem, .3 * rem); g.fill(); g.fillStyle = '#1f1f22'; g.fillText(texto, x + .5 * rem, y + .05 * rem);
+}
+
+/* ---- lupa sobre el último salto ---- */
+const lupa = { auto: null, fijo: null, mejor: null, p: null, segs: null, inicio: 0, mano: null, W: 0 };
+
+function elegirSalto(ahora) {
+  const c = cuadro;
+  if (lupa.auto && lupa.auto.nulo) lupa.auto = c.ultimoSucio;
+  if (lupa.mejor && lupa.mejor.nulo) lupa.mejor = null;
+  if (lupa.fijo) { const p = c.sucios[lupa.fijo.disco].get(lupa.fijo.idx); if (p) return p; lupa.fijo = null; }
+  // Con el disco quieto o en cámara lenta se sigue el salto mientras ocurre.
+  if (enVivo(c)) { lupa.auto = c.paso; lupa.mejor = null; return c.paso; }
+  if (c.quieto && c.ultimoSucio && lupa.auto !== c.ultimoSucio) { lupa.auto = c.ultimoSucio; lupa.mejor = null; return lupa.auto; }
+  // Andando, los saltos pasan muy rápido: termina la repetición y elige el peor de los que llegaron.
+  if ((!lupa.auto || (lupa.fin && ahora > lupa.fin && lupa.mano === null)) && lupa.mejor) { lupa.auto = lupa.mejor; lupa.mejor = null; }
+  return lupa.auto;
+}
+function armarLupa(p, W) {
+  const lect = p.lecturas, segs = [{ raw: p.rawDesde, pos: p.desde }];
+  lect.forEach((e, i) => { const s = lect[i + 1] || p.fin; segs.push({ raw: e.raw, pos: e.pos, falsa: true, us: s ? s.T - e.T : null, giro: s ? Math.abs(s.mp - e.mp) : 1 }); });
+  if (p.fin) segs.push({ raw: p.fin.raw, pos: p.fin.pos });
+  const izq = 3.7 * rem, punta = Math.min(5.4 * rem, W * .125), n = lect.length, libre = W - izq - punta * 2, minimo = Math.min(libre / n, 2.7 * rem);
+  // El ancho de cada lectura falsa es lo que giró el disco, con un mínimo para que entre el número.
+  let anchos = segs.slice(1, n + 1).map(s => Math.max(.4, s.giro)), total = anchos.reduce((a, b) => a + b, 0), sobra = libre - minimo * n;
+  anchos = anchos.map(a => minimo + sobra * a / total);
+  let x = izq, t = 0;
+  segs.forEach((s, i) => { const falsa = s.falsa; s.x = x; s.w = falsa ? anchos[i - 1] : punta; x += s.w; s.t = t; s.dura = falsa ? Math.max(700, Math.min(1500, 4200 / n)) : 1000; t += s.dura; });
+  return { segs, izq, total: t };
+}
+
+function dibujarLupa(ahora) {
+  const p = elegirSalto(ahora), hay = !!p && (p.lecturas.length > 0);
+  $('lVacio').hidden = hay; $('lExplica').hidden = $('lupa').hidden = !hay;
+  if (!hay) { poner($('lVacio'), cuadro.disco === GRAY ? 'Con Gray no hay saltos para mirar: en cada paso cambia un solo bit.' : 'Todavía no hubo ningún salto.'); return; }
+  const { g, W, H } = lupaL; if (!W) return;
+  const version = p.lecturas.length + (p.fin ? 100 : 0);
+  if (lupa.p !== p || lupa.version !== version || lupa.W !== W || lupaL.sucio) {
+    const nuevo = lupa.p !== p; Object.assign(lupa, armarLupa(p, W), { p, version, W }); lupaL.sucio = false;
+    if (nuevo) { lupa.inicio = ahora; lupa.mano = null; } lupa.fin = lupa.inicio + lupa.total;
+  }
+  const { segs, izq } = lupa, vivo = !p.fin;
+  let x;
+  if (lupa.mano !== null) x = lupa.mano;
+  else if (vivo) { const s = segs[segs.length - 1]; x = s.x + s.w / 2; }
+  else {
+    let t = (ahora - lupa.inicio) % (lupa.total + 500); if (ahora - lupa.inicio > lupa.total + 500) { lupa.inicio = ahora; lupa.fin = ahora + lupa.total; t = 0; }
+    const s = segs.find(s => t < s.t + s.dura) || segs[segs.length - 1]; x = s.x + s.w * Math.min(1, (t - s.t) / s.dura);
+  }
+  const act = segs.find(s => x < s.x + s.w) || segs[segs.length - 1], cambiaron = segs[0].raw ^ act.raw, faltan = act.raw ^ (p.fin ? p.fin.raw : CODIGO[p.disco][(p.desde + p.dir) & 255]);
+
+  g.clearRect(0, 0, W, H);
+  const cab = 3.35 * rem, alto = H - cab, fila = (alto - .5 * rem) / 8, finX = segs[segs.length - 1].x + segs[segs.length - 1].w;
+  // las lecturas, arriba
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  let sinUnidad = false;
+  for (const s of segs) {
+    const m = s.x + s.w / 2, es = s === act;
+    if (s.falsa) { g.fillStyle = es ? '#cf0f1b' : '#f4c9c4'; g.beginPath(); g.roundRect(s.x + .1 * rem, 0, s.w - .2 * rem, 1.85 * rem, .3 * rem); g.fill(); g.fillStyle = es ? '#fff' : '#7d0910'; }
+    else g.fillStyle = es ? '#1f1f22' : '#5b5144';
+    g.font = `700 ${Math.min(1.42 * rem, s.w * .52)}px ${LETRA}`; g.fillText(s.pos, m, .98 * rem);
+    if (s.falsa && s.us !== null) {
+      g.fillStyle = es ? '#2c2720' : '#5b5144'; g.font = `400 ${1.02 * rem}px ${LETRA}`;
+      const entra = s.w > 4.2 * rem; sinUnidad = sinUnidad || !entra; g.fillText(entra ? durar(s.us) : num(s.us / 1000, s.us < 1e5 ? 1 : 0), m, 2.62 * rem);
+    }
+  }
+  if (sinUnidad) { g.fillStyle = '#5b5144'; g.font = `400 ${1.02 * rem}px ${LETRA}`; g.textAlign = 'right'; g.fillText('ms', segs[1].x - .35 * rem, 2.62 * rem); g.textAlign = 'center'; }
+  // un pedazo del disco, ampliado: donde hay ranura pasa la luz y el bit vale 1
+  g.save(); g.beginPath(); g.roundRect(0, cab, W, alto, .55 * rem); g.clip();
+  g.fillStyle = COLOR[p.disco]; g.fillRect(0, cab, W, alto);
+  const f0 = segs[1].x, f1 = segs[segs.length - 1].falsa ? finX : segs[segs.length - 1].x;
+  g.fillStyle = '#ea6d66'; g.fillRect(f0, cab, f1 - f0, alto);
+  g.fillStyle = '#1f1f22'; g.fillRect(0, cab, izq - .1 * rem, alto);
+  for (let b = 7; b >= 0; b--) {
+    const y = cab + .25 * rem + (7 - b) * fila + fila * .16, h = fila * .68;
+    g.fillStyle = '#1f1f22';
+    for (let i = 0; i < segs.length;) {
+      if (!(segs[i].raw >> b & 1)) { i++; continue; }
+      let j = i; while (j < segs.length && segs[j].raw >> b & 1) j++;
+      const a = segs[i].x - (i ? 0 : .1 * rem), z = j < segs.length ? segs[j].x : W + rem;
+      g.beginPath(); g.roundRect(i ? a : izq - .1 * rem, y, z - (i ? a : izq - .1 * rem), h, .16 * rem); g.fill(); i = j;
+    }
+    const ya = cambiaron >> b & 1;
+    if (ya) { g.fillStyle = '#ffb347'; g.beginPath(); g.roundRect(.35 * rem, y - fila * .1, izq - .8 * rem, h + fila * .2, .25 * rem); g.fill(); }
+    g.fillStyle = ya ? '#2b1a00' : '#efe6d6'; g.font = `${ya ? 700 : 400} ${Math.min(1.2 * rem, fila * .95)}px ${LETRA}`; g.fillText(1 << b, izq / 2 - .05 * rem, y + h / 2 + .04 * rem);
+  }
+  // el brazo pasa leyendo
+  const brazo = g.createLinearGradient(x - .55 * rem, 0, x + .55 * rem, 0);
+  brazo.addColorStop(0, '#7d848b'); brazo.addColorStop(.4, '#c3c8cd'); brazo.addColorStop(1, '#7d848b');
+  g.fillStyle = brazo; g.fillRect(x - .55 * rem, cab, 1.1 * rem, alto);
+  for (let b = 7; b >= 0; b--) { const si = act.raw >> b & 1; g.fillStyle = si ? (act.falsa ? '#e3202b' : '#ffb347') : '#26282b'; g.beginPath(); g.arc(x, cab + .25 * rem + (7.5 - b) * fila, Math.min(.38 * rem, fila * .36), 0, 7); g.fill(); }
+  g.restore();
+
+  // la explicación, a la izquierda
+  const n = cuantosBits(cambiaron), m = cuantosBits(cambiaron | faltan), sig = (p.idx + 1) & 255;
+  poner($('lTitulo'), `De ${p.desde} a ${p.fin ? p.fin.pos : (p.desde + p.dir) & 255}`);
+  poner($('lSub'), p.disco === cuadro.disco || !cuadro.disco ? '' : `en el disco ${NOMBRE[p.disco]}`);
+  poner($('lNum'), String(act.pos)); clase($('lNum'), 'falso', act.falsa);
+  poner($('lTexto'), act === segs[0] ? `Todavía no cambió ninguno de los ${m} bits.` : !act.falsa ? `Ya ${m === 1 ? 'cambió el bit' : 'cambiaron los ' + m + ' bits'}.`
+    : `Ya ${n === 1 ? 'cambió' : 'cambiaron'} ${n} de ${m} bits.` + (act.us === null ? '' : ` Duró ${durar(act.us)}.`));
+  poner($('lGray'), p.disco === NATURAL ? `En Gray, solo el ${CODIGO[GRAY][p.idx] ^ CODIGO[GRAY][sig]}.` : '');
+  $('lSoltar').hidden = !lupa.fijo; $('lGray').hidden = !!lupa.fijo;
+}
+
+/* ---- tabla y comparación: se rehacen unas pocas veces por segundo ---- */
+let solapa = 1;
+function mostrarFundas() {
+  for (const [d, k] of [[NATURAL, 'Nat'], [GRAY, 'Gra']]) {
+    const v = cuadro.medidas[d].porVuelta, el = $('c' + k);
+    poner(el, v !== null ? num(v) : cuadro.disco === d || puesto.tipo === d ? 'midiendo…' : app.fuente === 'sim' ? 'poner este disco' : 'sin medir'); clase(el, 'vacio', v === null); $('s' + k).hidden = v === null;
+  }
+}
+function mostrarTabla() {
+  const c = cuadro, d = c.disco || c.discoAnterior || NATURAL, m = c.medidas[d];
+  const cambia = i => cuantosBits(CODIGO[d][i] ^ CODIGO[d][(i + 1) & 255]);
+  const cada = i => m.saltosPaso[i] / Math.max(1, m.pasadas[i]);         // promedio por pasada, para no favorecer a los que pasaron más veces
+  const peores = [...m.saltosPaso.keys()].filter(i => m.saltosPaso[i]).sort((a, b) => cada(b) - cada(a) || cambia(b) - cambia(a) || m.peorPaso[b] - m.peorPaso[a] || a - b).slice(0, 5);
+  $('tabla').hidden = !peores.length; $('tVacio').hidden = !!peores.length;
+  poner($('tVacio'), d === GRAY ? `Gray: ${num(m.pasos)} pasos y ninguno falló. En cada paso cambia un solo bit.` : `Natural: ${num(m.pasos)} pasos y ninguno falló todavía.`);
+  const cuerpo = $('filas'), tope = peores.length ? cada(peores[0]) : 1;
+  while (cuerpo.rows.length < 5) {
+    const f = cuerpo.insertRow();
+    f.innerHTML = '<td><button></button></td><td><b></b><span class="bolitas">' + '<i></i>'.repeat(8) + '</span></td><td><div class="barra"><i></i><span></span></div></td><td></td>';
+    f.querySelector('button').title = 'Ver este paso en cámara lenta';
+    f.querySelector('button').onclick = () => { lupa.fijo = { disco: f._d, idx: f._i }; lupa.p = null; abrir(1); };
+  }
+  [...cuerpo.rows].forEach((f, k) => {
+    const i = peores[k]; f.style.visibility = i === undefined ? 'hidden' : ''; if (i === undefined) return;
+    f._i = i; f._d = d; const n = cambia(i);
+    poner(f.cells[0].firstChild, `${i} → ${(i + 1) & 255}`); poner(f.cells[1].firstChild, String(n));
+    [...f.cells[1].lastChild.children].forEach((b, j) => clase(b, 'no', j >= n));
+    const barra = f.cells[2].firstChild; barra.firstChild.style.width = `${62 * cada(i) / tope}%`; poner(barra.lastChild, num(cada(i), Number.isInteger(cada(i)) ? 0 : 1));
+    poner(f.cells[3], m.peorLectura[i] < 0 ? '–' : String(m.peorLectura[i]));
+  });
+}
+function armarComparacion() {
+  $('dos').innerHTML = [NATURAL, GRAY].map(d => `<div class="uno" id="u${d}"><div class="cabeza2"><h2 style="background:${COLOR[d]}">${NOMBRE[d]}</h2><strong></strong><span>saltos<br>por vuelta</span></div><canvas id="v${d}" role="img" aria-label="Una vuelta completa con el disco ${NOMBRE[d]}"></canvas><p class="datos"><span></span><br><span></span></p><div class="falta" hidden><p></p><button class="boton"></button></div></div>`).join('');
+  for (const d of [NATURAL, GRAY]) { preparar('v' + d); const b = $('u' + d).querySelector('.falta button'); b.textContent = `Poner el disco ${NOMBRE[d]}`; b.onclick = () => ponerDisco(d); }
+}
+function mostrarComparacion() {
+  for (const d of [NATURAL, GRAY]) {
+    const m = cuadro.medidas[d], u = $('u' + d), v = m.porVuelta, [cab, cv, datos, falta] = u.children, vacio = v === null;
+    cab.hidden = cv.hidden = datos.hidden = !vacio === false; falta.hidden = !vacio;
+    if (vacio) { poner(falta.firstChild, cuadro.disco === d ? `Midiendo el ${NOMBRE[d]}…` : `Todavía no se midió el ${NOMBRE[d]}.`); falta.lastChild.hidden = app.fuente !== 'sim' || cuadro.disco === d; continue; }
+    poner(cab.children[1], num(v)); clase(cab.children[1], 'hay', v > 0);
+    poner(datos.firstChild, `Peor error: ${m.peor === 1 ? '1 posición' : num(m.peor) + ' posiciones'}`);
+    poner(datos.lastChild, `Lee mal el ${num(m.malo, m.malo ? 1 : 0)} % de la vuelta`);
+    const { g, W, H } = lienzos['v' + d]; if (!W) continue;
+    const X = p => (p + .5) / 256 * W, Y = p => H - 3 - p / 255 * (H - 6);
+    g.clearRect(0, 0, W, H); g.strokeStyle = '#e4d9c3'; g.lineWidth = 1; g.beginPath(); for (const p of [0, 64, 128, 192, 255]) { g.moveTo(0, Y(p)); g.lineTo(W, Y(p)); } g.stroke();
+    g.beginPath(); for (let p = 0; p < 256; p++) if (m.tmin[p] !== -1) { g.moveTo(X(p - .5), Y(p - .5)); g.lineTo(X(p + .5), Y(p + .5)); } g.strokeStyle = '#1f1f22'; g.lineWidth = .24 * rem; g.lineCap = 'round'; g.stroke();
+    g.fillStyle = '#cf0f1b';
+    for (let p = 0; p < 256; p++) for (const y of [m.tmin[p], m.tmax[p]]) if (y !== -1 && Math.abs(y - p) > 1) g.fillRect(X(p) - .08 * rem, Math.min(Y(p), Y(y)), .16 * rem, Math.abs(Y(p) - Y(y)));
+    // de dónde sale: en la esquina de abajo a la derecha nunca hay trazo
+    g.fillStyle = '#5b5144'; g.font = `400 ${1.02 * rem}px ${LETRA}`; g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+    const giros = m.recorrido / 256, renglones = [`en ${num(giros, giros < 10 ? 1 : 0)} vueltas`, ...(m.nota ? [m.nota] : [])];
+    renglones.forEach((t, i) => g.fillText(t, W - .6 * rem, H - .55 * rem - (renglones.length - 1 - i) * 1.2 * rem));
+  }
+}
+function mostrarMensajes() {
+  const c = cuadro, filas = [['Líneas recibidas', num(lector.bien)], ['No entendidas', num(lector.mal + c.raras)], ['Cambios perdidos', num(c.perdidos)], ['Saltos según el cuadro', c.est ? num(c.est.saltos) : '–'],
+    ['Vueltas según el cuadro', c.est ? num(c.est.vueltas) : '–'],  ['Medios pasos por vuelta', num(c.mpv, 1)], ['Programa del cuadro', c.version ? 'versión ' + c.version : '–']];
+  const dl = $('cuentas'); if (!dl.children.length) dl.innerHTML = filas.map(() => '<dt></dt><dd></dd>').join('');
+  filas.forEach(([a, b], i) => { poner(dl.children[i * 2], a); poner(dl.children[i * 2 + 1], b); });
+  poner($('renglones'), app.renglones.slice(-14).join('\n'));
+}
+function abrir(n) {
+  solapa = n;
+  for (let i = 1; i < 5; i++) { $('s' + i).setAttribute('aria-selected', i === n); $('s' + i).tabIndex = i === n ? 0 : -1; $('p' + i).hidden = i !== n; }
+  lento = 0;
+}
+
+/* ======================================================================
+   10. Los controles
+   ====================================================================== */
+const usado = {};                                           // cuándo se tocó cada control, para que S no lo pise
+function sincronizar(s) {
+  for (const b of $('modos').children) { const v = String(+b.dataset.m === s.modo); if (b.getAttribute('aria-pressed') !== v && reloj() - (usado.modo || -1e9) > 500) b.setAttribute('aria-pressed', v); }
+  if (s.modo && reloj() - (usado.vel || -1e9) > 900) { $('rVel').value = s.rpm10; mostrarVelocidad(); }
+}
+const mostrarVelocidad = () => poner($('tVel'), num($('rVel').value / 10, 1) + ' rpm');
+function cambiarModo(m) { usado.modo = reloj(); app.modoPedido = m; if (m) app.modoAntes = m; for (const b of $('modos').children) b.setAttribute('aria-pressed', +b.dataset.m === m); mandar('M' + m); }
+
+// Mientras se arrastra un control se manda como mucho una orden cada 120 ms, y siempre la última.
+function suave(id, orden, alMover) {
+  let pendiente = null, ultimo = 0, valor;
+  const mandarYa = () => { pendiente = null; ultimo = reloj(); mandar(orden + valor); };
+  $(id).addEventListener('input', e => { valor = +e.target.value; alMover(valor); if (pendiente === null) pendiente = setTimeout(mandarYa, Math.max(0, 120 - (reloj() - ultimo))); });
+}
+suave('rVel', 'R', () => { usado.vel = reloj(); mostrarVelocidad(); });
+suave('rBri', 'B', v => document.documentElement.style.setProperty('--brillo', (v / 255).toFixed(2)));
+
+$('modos').onclick = e => { if (e.target.dataset.m) cambiarModo(+e.target.dataset.m); };
+$('tipos').onclick = e => { const d = e.target.dataset.d; if (d === undefined) return; for (const b of $('tipos').children) b.setAttribute('aria-pressed', b === e.target); mandar('D' + d); };
+$('avance').onclick = e => { if (e.target.dataset.n) avanzar(+e.target.dataset.n); };
+$('bCero').onclick = () => mandar('C');
+function verEn(d) { const disco = cuadro.disco || cuadro.discoAnterior; if (disco) mandar('V' + (d ? +(d !== disco) : +!cuadro.traducido)); }
+$('codigo').onclick = e => { if (e.target.dataset.d) verEn(+e.target.dataset.d); };
+
+// El avance fino funciona en pausa y en cámara lenta. En los otros modos, primero pone pausa.
+// Espera a que el disco frene: con un programa anterior, si la orden llega antes queda en un borde, donde la lectura titila.
+async function avanzar(n) {
+  const c = cuadro;
+  if (buscaElCero(c)) return;                               // que termine la vuelta
+  if (titular.guia) titular.guia = 1;
+  titular.deAUno = true; app.avance += n;
+  if (app.frenando) return;                                 // se suma al que está esperando
+  app.frenando = true;
+  const yaFrena = reloj() - usado.modo < 600 && (app.modoPedido === 0 || app.modoPedido === 3);      // recién se lo pidieron y todavía no contestó
+  if (c.est && !c.quieto && !yaFrena) cambiarModo(0);
+  for (let i = 0; i < 40 && (!c.quieto || reloj() < frenada.hasta); i++) await espera(50);
+  app.frenando = false;
+  const pasos = app.avance; app.avance = 0;
+  if (pasos && c === cuadro && c.quieto && !buscaElCero(c)) mandar('N' + pasos);
+}
+
+$('zoom').onclick = e => { if (!e.target.dataset.v) return; vueltasVistas = +e.target.dataset.v; for (const b of $('zoom').children) b.setAttribute('aria-pressed', b === e.target); };
+$('solapas').onclick = e => { if (e.target.id) abrir(+e.target.id[1]); };
+$('solapas').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.stopPropagation(); abrir((solapa + d + 3) % 4 + 1); $('s' + solapa).focus(); } };
+$('lSoltar').onclick = () => { lupa.fijo = null; lupa.p = null; };
+for (const tipo of ['pointerdown', 'pointermove']) $('lupa').addEventListener(tipo, e => { if (lupa.segs) lupa.mano = Math.max(lupa.izq + 1, Math.min(lupa.W - 1, e.offsetX)); });
+$('lupa').addEventListener('pointerleave', () => { lupa.mano = null; lupa.inicio = reloj(); lupa.fin = lupa.inicio + (lupa.total || 0); });
+
+$('bConectar').onclick = () => app.fuente === 'sim' ? conectar(false) : desconectar();
+const completa = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+$('bCompleta').onclick = completa;
+document.addEventListener('fullscreenchange', () => poner($('bCompleta'), document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'));
+$('bDescargar').onclick = () => {
+  if (!cuadro.reg.n) return avisar('Todavía no hay lecturas para guardar.');
+  const d = new Date(), dos = x => String(x).padStart(2, '0'), a = document.createElement('a');
+  a.download = `cuadro-gray${app.fuente === 'sim' ? '-simulador' : ''}_${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}_${dos(d.getHours())}-${dos(d.getMinutes())}.csv`;
+  a.href = URL.createObjectURL(armarCSV(cuadro)); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  avisar(`Se guardaron ${num(cuadro.reg.n - cuadro.reg.desde)} lecturas en Descargas.`);
+};
+$('fOrden').onsubmit = e => { e.preventDefault(); const o = $('iOrden').value.trim().toUpperCase(); if (/^[\x21-\x7e]{1,12}$/.test(o)) mandar(o); $('iOrden').value = ''; };
+$('bLed').onclick = e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Apagar los LED del brazo' : 'Encender los LED del brazo'; mandar('L' + (on ? 1 : 0)); };
+
+/* ---- simulador ---- */
+let cambiando = false;
+function moverBrazo(arriba) { simulador.moverBrazo(arriba); poner($('bBrazo'), arriba ? 'Bajar el brazo' : 'Levantar el brazo'); }
+$('bBrazo').onclick = $('brazo').onclick = () => { if (app.fuente === 'sim' && !cambiando) moverBrazo(!simulador.arriba); };
+async function ponerDisco(d) {
+  if (app.fuente !== 'sim' || cambiando || simulador.puesto === d) return;
+  cambiando = true;
+  const arriba = simulador.arriba;
+  if (!arriba) { moverBrazo(true); await espera(900); }
+  $('disco').classList.add('afuera'); await espera(330);
+  simulador.puesto = d; $('disco').classList.remove('afuera'); await espera(450);
+  if (!arriba) moverBrazo(false);
+  cambiando = false;
+}
+$('fNat').onclick = () => ponerDisco(NATURAL); $('fGra').onclick = () => ponerDisco(GRAY);
+function correr() {
+  const mm = $('rCor').value / 100; simulador.corrido = mm; poner($('tCor'), num(mm, 2).replace(/0$/, '') + ' mm');
+  return 'desalineación ' + (mm ? num(mm, 2).replace(/0$/, '') + ' mm' : 'cero');
+}
+$('rCor').oninput = () => { const nota = correr(); cuadro.ponerEnCero(nota); for (const x of [1, 2]) if (!cuadro.medidas[x].recorrido) cuadro.medidas[x].nota = nota; };
+$('rCor').onchange = () => mandar('C');                       // el contador del cuadro también empieza de nuevo
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); cambiarModo(cuadro.est && cuadro.est.modo ? 0 : app.modoAntes || 1); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); avanzar((e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 16 : 1)); }
+  else if (e.key === 'f' || e.key === 'F') completa();
+  else if (e.key === 'c' || e.key === 'C') verEn(0);
+  else if (e.key === '0') mandar('C');
+});
+
+/* ======================================================================
+   11. Marcha
+   ====================================================================== */
+let antes = reloj(), lento = 0;
+function tic(ahora, dibujar) {
+  const dt = Math.min(1500, Math.max(0, ahora - antes));
+  if (app.fuente === 'sim' && ahora - antes > 1500) cuadro.desfase = null;             // la ventana estuvo tapada: el simulador se saltea ese rato
+  antes = ahora;
+  if (app.fuente === 'sim') simulador.avanzar(simulador.us + dt * 1000);
+  giro.seguir(cuadro, ahora, dt);
+  if (!dibujar) return;
+  mostrarNumeros(ahora); dibujarDisco(); dibujarPapel(ahora);
+  if (solapa === 1) dibujarLupa(ahora);
+  if (ahora - lento > 250) { lento = ahora; mostrarFundas(); if (solapa === 2) mostrarTabla(); if (solapa === 3) mostrarComparacion(); if (solapa === 4) mostrarMensajes(); }
+}
+function cuadroPorCuadro(ahora) { requestAnimationFrame(cuadroPorCuadro); try { tic(reloj(), true); } catch (e) { console.error(e); } }
+setInterval(() => { if (reloj() - antes > 400) tic(reloj(), false); }, 250);       // con la ventana tapada, el simulador sigue
+
+function medirRem() { rem = parseFloat(getComputedStyle(document.documentElement).fontSize); }
+addEventListener('resize', medirRem); medirRem();
+armarComparacion();
+usarFuente('sim');
+cuadro.medidas[1].nota = cuadro.medidas[2].nota = correr();
+document.documentElement.style.setProperty('--brillo', (120 / 255).toFixed(2));
+
+// Arranca con una vuelta ya hecha, así se ve algo desde el primer momento.
+const ADELANTO = 70e6, ahora0 = reloj();
+for (let us = 0; us < ADELANTO; us += 50000) { llegadaSim = ahora0 - (ADELANTO - us) / 1000; simulador.avanzar(us + 50000); }
+llegadaSim = null; antes = reloj();
+vista.hasta = 0;
+mostrarConexion(); abrir(1);
+requestAnimationFrame(cuadroPorCuadro);
+
+window.cuadroGray = { app, simulador, lector, cable, vista, lupa, titular, entrada, mandar, tic, abrir, ponerDisco, moverBrazo, armarCSV, interpretar, posicion, corto, Cuadro, Simulador, Lector, Registro, CODIGO, get cuadro() { return cuadro; }, get giro() { return giro; } };
+})();
+</script>
+</body>
+</html>

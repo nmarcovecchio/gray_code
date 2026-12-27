@@ -1,0 +1,15 @@
+M48
+; Mecha de 3.2 mm, 4 agujeros. Vista desde el cobre
+; FORMAT={-:-/ absolute / metric / decimal}
+FMAT,2
+METRIC
+T1C3.200
+%
+G90
+G05
+T1
+X4.500Y44.500
+X44.500Y92.500
+X85.500Y94.500
+X86.000Y12.500
+M30

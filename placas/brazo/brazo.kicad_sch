@@ -1,0 +1,666 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "e0522ae9-1198-56c8-9184-37ca3cf40889") (paper "A4")
+(title_block (title "Cuadro Código Gray: placa del brazo") (date "2026-12-25") (rev "2") (comment 1 "Una sola cara de cobre. Rehacer con placas/generar.py") (comment 2 "Va dentro del brazo, con los LED hacia el disco"))
+(lib_symbols
+(symbol "cuadro:+5V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:Cables_2" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 6.35 0) (effects (font (size 1.27 1.27)))) (property "Value" "Cables_2" (at 0 -6.35 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Dos cables soldados" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Cables_2_0_1" (rectangle (start -7.62 -3.81) (end 7.62 3.81) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "Cables_2_1_1" (pin passive line (at -12.7 1.27 0) (length 5.08) (name "+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 -1.27 0) (length 5.08) (name "-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+(symbol "cuadro:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(rectangle (start 12.7 12.7) (end 284.48 127) (stroke (width 0.2) (type default) (color 150 150 150 1)) (fill (type none)) (uuid "bae8e065-b723-5550-82f0-08e43b26386c"))
+(text "LED infrarrojos del brazo" (exclude_from_sim no) (at 15.7 16.9 0) (effects (font (size 2.4 2.4) (thickness 0.432) (bold yes) (color 40 40 40 1)) (justify left)) (uuid "be71392e-fff3-539d-8284-6b78ef5f7beb"))
+(text "Cuatro ramas iguales. Las prende la salida 5 del ULN2003A (pin D13 del Nano), que cierra a GND" (exclude_from_sim no) (at 15.7 21.3 0) (effects (font (size 1.5 1.5) (color 90 90 90 1)) (justify left)) (uuid "c2d76e8f-12b0-52a0-b42e-e04348ea26f2"))
+(symbol (lib_id "cuadro:R") (at 45.72 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e0fb33db-6988-51b9-981d-f38eb160750b") (property "Reference" "R11" (at 48.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100" (at 48.26 45.72 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Resistencia_brazo" (at 45.72 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 45.72 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 45.72 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "464206bd-73d3-5817-b2df-5d2ae7fb8a01")) (pin "2" (uuid "f1f133eb-56a4-54bf-9907-d5a6c629abda")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "R11") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 45.72 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f438d59e-fa2c-5640-a5bc-6f0d8ee2c896") (property "Reference" "#PWR04" (at 45.72 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 45.72 36.04 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 45.72 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 45.72 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 45.72 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d6423094-48dd-5b8d-af0d-380b11c99809")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#PWR04") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 45.72 60.96 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c65c3fc5-6d4f-5f81-9633-4f4b108f9c2a") (property "Reference" "LED7" (at 50.8 59.69 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 50.8 62.23 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 45.72 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 45.72 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 45.72 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "804326eb-06e7-54e0-94ee-9a1978fe96ae")) (pin "2" (uuid "8002c3d0-56e1-5ccf-80f6-f1fb5efd78fd")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED7") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 45.72 78.74 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ca97c088-6465-58e6-981c-3e99c95bd239") (property "Reference" "LED6" (at 50.8 77.47 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 50.8 80.01 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 45.72 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 45.72 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 45.72 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "caee4a26-d367-5eba-ba26-555d84237f09")) (pin "2" (uuid "c21012b0-2d01-50c6-b77b-e0765cd0a733")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED6") (unit 1)))))
+(wire (pts (xy 45.72 48.26) (xy 45.72 57.15)) (stroke (width 0) (type default)) (uuid "85fcddac-3671-5a4f-b350-870a028c1b63"))
+(label "R76" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ad8fbd85-094a-59b4-8429-999bbd1e4b4e"))
+(wire (pts (xy 45.72 64.77) (xy 45.72 74.93)) (stroke (width 0) (type default)) (uuid "b9a745b0-af8a-5b0b-a935-9c7fbace43fc"))
+(label "M76" (at 45.72 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a22261ec-e238-59d5-a870-488eddf853b1"))
+(wire (pts (xy 45.72 82.55) (xy 45.72 96.52)) (stroke (width 0) (type default)) (uuid "cec56fd5-c8cf-533e-8db3-9758e52b2771"))
+(text "bit 7" (exclude_from_sim no) (at 27.94 60.96 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "d83f46fb-35d7-5b5f-aa19-29cf87c99720"))
+(text "bit 6" (exclude_from_sim no) (at 27.94 78.74 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "3195b97c-69b3-5dd9-aa85-b4f06d7a8021"))
+(symbol (lib_id "cuadro:R") (at 91.44 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bb19c940-3112-5739-bf58-3f61837e8319") (property "Reference" "R12" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100" (at 93.98 45.72 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Resistencia_brazo" (at 91.44 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 91.44 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "11e6e5ce-3d4d-576e-a81b-0448ed371669")) (pin "2" (uuid "35d23865-0d73-519c-b49c-d31a1fd4443a")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "R12") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 91.44 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "66860259-9b5e-50dc-9c87-3d57842880e6") (property "Reference" "#PWR12" (at 91.44 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 91.44 36.04 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 91.44 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 91.44 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7e040384-509c-51b4-ac65-b04b736e1235")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#PWR12") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 91.44 60.96 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c3146759-8e5c-565b-9814-afd86eeadc02") (property "Reference" "LED5" (at 96.52 59.69 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 96.52 62.23 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 91.44 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 91.44 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "390ed5f9-1455-5258-8609-3b0ee4fea5ad")) (pin "2" (uuid "e7a2b6ef-2889-5aa8-aff4-9c36bab3e384")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED5") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 91.44 78.74 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c1487d68-abd6-5877-860c-723331874fe9") (property "Reference" "LED4" (at 96.52 77.47 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 96.52 80.01 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 91.44 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 91.44 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ef3173ea-7e7a-556e-97a6-55481ec2087e")) (pin "2" (uuid "4450bf68-9932-5c54-9cc9-201440325b88")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED4") (unit 1)))))
+(wire (pts (xy 91.44 48.26) (xy 91.44 57.15)) (stroke (width 0) (type default)) (uuid "e9e3fac8-84ef-5cb2-b1ad-c583e7471e20"))
+(label "R54" (at 91.44 53.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6f880b32-ad36-51b1-8a3b-0fc19eec811c"))
+(wire (pts (xy 91.44 64.77) (xy 91.44 74.93)) (stroke (width 0) (type default)) (uuid "eeb69f2e-f42f-5270-b7ce-32790a31a15d"))
+(label "M54" (at 91.44 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b554cc16-7aa1-51e8-9d8d-c4ef91afb3bc"))
+(wire (pts (xy 91.44 82.55) (xy 91.44 96.52)) (stroke (width 0) (type default)) (uuid "9727681c-8cc5-528e-b189-14833d3a2c2b"))
+(text "bit 5" (exclude_from_sim no) (at 73.66 60.96 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "d002c9d5-f501-5ce8-823a-05313b1997a7"))
+(text "bit 4" (exclude_from_sim no) (at 73.66 78.74 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "61743ecd-35f9-5e59-bdad-3ec20f7101b1"))
+(symbol (lib_id "cuadro:R") (at 137.16 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1bcc800-9760-5b72-ae6c-f4a64bc9440d") (property "Reference" "R13" (at 139.7 43.18 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100" (at 139.7 45.72 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Resistencia_brazo" (at 137.16 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 137.16 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 137.16 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7dd000ee-8217-50cd-96a2-b3772a23061f")) (pin "2" (uuid "bfa4b525-ba9d-5d3c-8214-36c442bf0480")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "R13") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 137.16 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2064eeaf-1058-58e3-9db4-3755af8e8a9d") (property "Reference" "#PWR20" (at 137.16 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 137.16 36.04 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 137.16 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 137.16 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 137.16 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f2738996-a884-5e96-ab29-557f6ecbb4ce")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#PWR20") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 137.16 60.96 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cc69ab28-8ad3-5c07-8841-1e82bad8f9a8") (property "Reference" "LED3" (at 142.24 59.69 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 142.24 62.23 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 137.16 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 137.16 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 137.16 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "879d405e-a7f6-523d-a4b7-d9ae922a2945")) (pin "2" (uuid "38829bb4-44cf-526a-9895-669aad16fbd2")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED3") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 137.16 78.74 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5cc28c5c-5e30-569e-b7c2-80340cd45e9b") (property "Reference" "LED2" (at 142.24 77.47 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 142.24 80.01 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 137.16 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 137.16 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 137.16 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8282f57f-2773-563e-987f-0fbec7eb58c3")) (pin "2" (uuid "44e29a5c-25e2-5019-8f42-d0c33ddbe3b0")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED2") (unit 1)))))
+(wire (pts (xy 137.16 48.26) (xy 137.16 57.15)) (stroke (width 0) (type default)) (uuid "c70c4b82-aa9d-545b-903c-9f0f44cb240f"))
+(label "R32" (at 137.16 53.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "02e7955e-1d0a-5412-8ce0-24ba388f01b8"))
+(wire (pts (xy 137.16 64.77) (xy 137.16 74.93)) (stroke (width 0) (type default)) (uuid "9ce44e0d-63b8-5117-9fbb-072b029bfb91"))
+(label "M32" (at 137.16 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f572f402-d566-557c-b4d5-802460a046c8"))
+(wire (pts (xy 137.16 82.55) (xy 137.16 96.52)) (stroke (width 0) (type default)) (uuid "9590e3c2-b984-5f40-9473-c44dac0a0f76"))
+(text "bit 3" (exclude_from_sim no) (at 119.38 60.96 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "28581a4a-5764-5ba5-9a72-d6fe1ec2f191"))
+(text "bit 2" (exclude_from_sim no) (at 119.38 78.74 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "9d17287b-3d27-5c32-b500-1f6cb881b8a5"))
+(symbol (lib_id "cuadro:R") (at 182.88 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e62060c5-4ad1-516b-aa34-b98c9684626b") (property "Reference" "R14" (at 185.42 43.18 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100" (at 185.42 45.72 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Resistencia_brazo" (at 182.88 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 182.88 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 182.88 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c5d6a2ef-aaff-5646-a683-393875f4e878")) (pin "2" (uuid "240a06bf-7dfb-5abe-bcc5-abae85b9434f")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "R14") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 182.88 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e5500c17-7474-587e-898c-af5d202cd5a8") (property "Reference" "#PWR28" (at 182.88 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 182.88 36.04 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 182.88 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 182.88 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 182.88 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9c4fcc41-dc89-5751-8490-ee22d3dbf72e")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#PWR28") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 182.88 60.96 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "36072b28-6348-5112-b6e3-d2abf29ce116") (property "Reference" "LED1" (at 187.96 59.69 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 187.96 62.23 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 182.88 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 182.88 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 182.88 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d96fcf67-6715-58e4-b329-0a3c491b01ed")) (pin "2" (uuid "61933fb3-faa3-58d1-9a16-c7225ea3af30")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED1") (unit 1)))))
+(symbol (lib_id "cuadro:LED") (at 182.88 78.74 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce6cd0a0-3f2c-5ddd-92cd-78372375d503") (property "Reference" "LED0" (at 187.96 77.47 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "IR 3mm" (at 187.96 80.01 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm" (at 182.88 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 182.88 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 182.88 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6f56c0ed-f7c6-5872-9f23-d3fd1ed566a1")) (pin "2" (uuid "22886381-894a-5f7c-bd8d-a7e014f9434e")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "LED0") (unit 1)))))
+(wire (pts (xy 182.88 48.26) (xy 182.88 57.15)) (stroke (width 0) (type default)) (uuid "c45c422a-246d-5d57-9776-aab3b8b28c71"))
+(label "R10" (at 182.88 53.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b504db67-b015-57a6-9e32-3f039cfc2415"))
+(wire (pts (xy 182.88 64.77) (xy 182.88 74.93)) (stroke (width 0) (type default)) (uuid "caedd0f2-8b8c-5101-9563-f7b91ed472ad"))
+(label "M10" (at 182.88 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f5dbffc7-86d6-5cb5-baa7-78bd052fd8e8"))
+(wire (pts (xy 182.88 82.55) (xy 182.88 96.52)) (stroke (width 0) (type default)) (uuid "6a36ea31-6022-58a1-ab8c-7d50fffe0656"))
+(text "bit 1" (exclude_from_sim no) (at 165.1 60.96 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "63fe0ffe-d089-5255-bf0f-746ed93c61d2"))
+(text "bit 0" (exclude_from_sim no) (at 165.1 78.74 0) (effects (font (size 1.8 1.8) (thickness 0.324) (bold yes)) (justify left)) (uuid "4f56d379-a4bd-594a-98b2-154c1a48ff63"))
+(symbol (lib_id "cuadro:Cables_2") (at 248.92 95.25 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f7add121-bace-5abb-83e3-143c06fffe6e") (property "Reference" "J11" (at 241.3 88.9 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "A LA PLACA" (at 248.92 88.9 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Cables_placa" (at 248.92 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 248.92 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 248.92 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "61e2c2a7-40a1-580d-9a8a-8850d5c57a7a")) (pin "2" (uuid "ce70b054-b096-5159-9f74-8284967b2ce0")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "J11") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 236.22 93.98 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1398995d-a03f-5fe9-80f9-ced7ec1c8382") (property "Reference" "#PWR36" (at 236.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 232.62 93.98 90) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 236.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 236.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 236.22 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "07698722-ed79-51e4-abf4-6de7b298eb34")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#PWR36") (unit 1)))))
+(symbol (lib_id "cuadro:PWR_FLAG") (at 248.92 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c3da97aa-a59d-5987-98b6-3288829b489b") (property "Reference" "#FLG37" (at 248.92 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 248.92 36.04 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 248.92 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 248.92 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 248.92 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dedc38b5-eed4-5080-925f-dfd59e4c319c")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#FLG37") (unit 1)))))
+(wire (pts (xy 248.92 40.64) (xy 248.92 43.18)) (stroke (width 0) (type default)) (uuid "2dd19978-3b33-5f4d-82fa-87563ebcb35d"))
+(symbol (lib_id "cuadro:+5V") (at 248.92 43.18 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "56686fa9-ba36-54d9-8c2b-19163a2ba86a") (property "Reference" "#PWR39" (at 248.92 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 248.92 47.78 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 248.92 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 248.92 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 248.92 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "13297906-beb5-58d9-93ac-2ef71d5e178f")) (instances (project "brazo" (path "/e0522ae9-1198-56c8-9184-37ca3cf40889" (reference "#PWR39") (unit 1)))))
+(text "(marca para el control de KiCad)" (exclude_from_sim no) (at 236.22 34.29 0) (effects (font (size 1.2 1.2) (color 120 120 120 1)) (justify left)) (uuid "50a34074-63ad-5325-9e01-a9956bc57eec"))
+(wire (pts (xy 45.72 96.52) (xy 91.44 96.52)) (stroke (width 0) (type default)) (uuid "2daefca9-9fa9-5a08-969f-1f3c58fc807e"))
+(wire (pts (xy 91.44 96.52) (xy 137.16 96.52)) (stroke (width 0) (type default)) (uuid "cd0398c3-75da-5158-9fe2-adc742466bd3"))
+(wire (pts (xy 137.16 96.52) (xy 182.88 96.52)) (stroke (width 0) (type default)) (uuid "884c71c1-85d8-535e-93aa-cd76680ec694"))
+(wire (pts (xy 182.88 96.52) (xy 236.22 96.52)) (stroke (width 0) (type default)) (uuid "b3e4ac74-2fe6-5a63-8b31-c05442e15ce0"))
+(junction (at 91.44 96.52) (diameter 0) (color 0 0 0 0) (uuid "99b4e3b9-00a1-52cd-a880-38f80ef74a38"))
+(junction (at 137.16 96.52) (diameter 0) (color 0 0 0 0) (uuid "b51d6f81-15bd-50f0-9fe7-8e579b1851a1"))
+(junction (at 182.88 96.52) (diameter 0) (color 0 0 0 0) (uuid "e10cf87a-d89e-5771-a39b-3b2c3f300023"))
+(label "OUT5" (at 205.74 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a1e2094b-9a94-57db-87e1-bff169f6d123"))
+(text "Ánodo (pata larga, pad cuadrado) hacia los 5 V. Corriente de cada rama: (5 V - 2 x 1,25 V - 0,85 V) / 100 ohm = 16 mA; las cuatro, 66 mA." (exclude_from_sim no) (at 15.7 114.3 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "e58b4d25-b24b-5a09-ad6e-d95666022ae1"))
+(text "Los dos cables van a los puntos BRAZO + y - de la placa principal." (exclude_from_sim no) (at 15.7 118.5 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "a0495ea2-1971-5c3f-b68a-e65bab6b8f99"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)

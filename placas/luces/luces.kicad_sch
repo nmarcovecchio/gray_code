@@ -1,0 +1,1707 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "d2235665-809a-50fb-ae12-54f3a4cf1c82") (paper "A4")
+(title_block (title "Cuadro Código Gray: placa de las luces") (date "2026-12-25") (rev "1") (comment 1 "Una sola cara de cobre. Rehacer con placas/generar.py") (comment 2 "Va adelante de la placa principal, con los LED hacia el frente"))
+(lib_symbols
+(symbol "cuadro:+5V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:MAX7219"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -6.35 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "MAX7219"
+			(at 1.27 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.27 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX7219-MAX7221.pdf"
+			(at 1.27 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "8-Digit LED Display Driver"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED 8-Digit Display Driver"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOIC*7.5x15.4mm*P1.27mm* DIP*7.62mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MAX7219_0_1"
+			(rectangle
+				(start -7.62 22.86)
+				(end 7.62 -22.86)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "MAX7219_1_1"
+			(pin input line
+				(at -10.16 -20.32 0)
+				(length 2.54)
+				(name "DIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "DIG_0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -10.16 180)
+				(length 2.54)
+				(name "DIG_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -25.4 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -15.24 180)
+				(length 2.54)
+				(name "DIG_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -5.08 180)
+				(length 2.54)
+				(name "DIG_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -7.62 180)
+				(length 2.54)
+				(name "DIG_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -17.78 180)
+				(length 2.54)
+				(name "DIG_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -25.4 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -12.7 180)
+				(length 2.54)
+				(name "DIG_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "DIG_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -15.24 0)
+				(length 2.54)
+				(name "LOAD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -17.78 0)
+				(length 2.54)
+				(name "CLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 20.32 180)
+				(length 2.54)
+				(name "SEG_A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 7.62 180)
+				(length 2.54)
+				(name "SEG_F"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 17.78 180)
+				(length 2.54)
+				(name "SEG_B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "SEG_G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 20.32 0)
+				(length 2.54)
+				(name "ISET"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 25.4 270)
+				(length 2.54)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 15.24 180)
+				(length 2.54)
+				(name "SEG_C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 10.16 180)
+				(length 2.54)
+				(name "SEG_E"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "SEG_DP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "22"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 12.7 180)
+				(length 2.54)
+				(name "SEG_D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "23"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -20.32 180)
+				(length 2.54)
+				(name "DOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "24"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "cuadro:Patitas_5" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 10.16 0) (effects (font (size 1.27 1.27)))) (property "Value" "Patitas_5" (at 0 -10.16 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Cinco patitas soldadas entre la placa principal y la de luces" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Patitas_5_0_1" (rectangle (start -7.62 -7.62) (end 7.62 7.62) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "Patitas_5_1_1" (pin passive line (at -12.7 5.08 0) (length 5.08) (name "5V" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 2.54 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 0 0) (length 5.08) (name "DIN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 -2.54 0) (length 5.08) (name "CLK" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 -5.08 0) (length 5.08) (name "LOAD" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+(symbol "cuadro:Puente_alambre" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "P" (at 0 3.175 0) (effects (font (size 1.27 1.27)))) (property "Value" "Puente_alambre" (at 0 -3.175 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Alambre pelado del lado de las piezas" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Puente_alambre_0_1" (rectangle (start -1.905 -0.635) (end 1.905 0.635) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "Puente_alambre_1_1" (pin passive line (at -5.08 0 0) (length 3.175) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 0 180) (length 3.175) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+(symbol "cuadro:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(rectangle (start 12.7 12.7) (end 284.48 81.28) (stroke (width 0.2) (type default) (color 150 150 150 1)) (fill (type none)) (uuid "ae2072fc-ec1c-58f2-bfb4-0928aeca4f48"))
+(text "1. Las ocho luces" (exclude_from_sim no) (at 15.7 16.9 0) (effects (font (size 2.4 2.4) (thickness 0.432) (bold yes) (color 40 40 40 1)) (justify left)) (uuid "adad5af1-61b6-5f65-8206-008d268736a2"))
+(text "Cada una tiene un LED blanco cálido y uno rojo. El peso 128 a la izquierda, como en el cuadro" (exclude_from_sim no) (at 15.7 21.3 0) (effects (font (size 1.5 1.5) (color 90 90 90 1)) (justify left)) (uuid "346ad990-a9ac-5cc4-a4bd-70e92bca2043"))
+(global_label "LUZ7" (shape bidirectional) (at 30.48 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3e33d396-63c5-5ab4-bf3a-f954d862ea58") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 30.48 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 30.48 31.75) (xy 30.48 38.1)) (stroke (width 0) (type default)) (uuid "1ff5c4f1-f235-597b-b9d0-1af9dfc5ec03"))
+(junction (at 30.48 38.1) (diameter 0) (color 0 0 0 0) (uuid "37a431a0-d37d-5118-a6e0-a2f7af3b1e4d"))
+(symbol (lib_id "cuadro:LED") (at 24.13 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a990dc41-bf4b-53c7-8d24-7ed7c0ddd1d3") (property "Reference" "LB7" (at 27.305 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 27.305 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 24.13 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 24.13 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 24.13 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6cb5cd1e-1300-5754-b03d-3efa727b858c")) (pin "2" (uuid "85788fb9-24dc-59d5-a6c7-3da3079bfa01")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB7") (unit 1)))))
+(wire (pts (xy 30.48 38.1) (xy 24.13 38.1)) (stroke (width 0) (type default)) (uuid "f1de9e76-3b3e-5879-94ba-10d5ade6613d"))
+(wire (pts (xy 24.13 38.1) (xy 24.13 43.18)) (stroke (width 0) (type default)) (uuid "f92d9442-0d2a-55fc-a2ec-b501ae8420af"))
+(wire (pts (xy 24.13 50.8) (xy 24.13 62.23)) (stroke (width 0) (type default)) (uuid "b0fd3123-cdb6-51d1-a158-2ace67b6c98b"))
+(symbol (lib_id "cuadro:LED") (at 36.83 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5ec98614-d8b1-5842-96ef-eac5b01ef2ab") (property "Reference" "LR7" (at 40.005 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 40.005 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 36.83 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 36.83 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 36.83 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "956b3f91-792f-5bb5-82b6-cf826e44bd33")) (pin "2" (uuid "6eee3253-9b51-5f35-9cce-da1b3e7d325e")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR7") (unit 1)))))
+(wire (pts (xy 30.48 38.1) (xy 36.83 38.1)) (stroke (width 0) (type default)) (uuid "c8c87edc-aa7a-52eb-8a1b-190e73b1aa1b"))
+(wire (pts (xy 36.83 38.1) (xy 36.83 43.18)) (stroke (width 0) (type default)) (uuid "289dc246-8c40-56be-af94-a37e0409a8c7"))
+(wire (pts (xy 36.83 50.8) (xy 36.83 68.58)) (stroke (width 0) (type default)) (uuid "8510cc0a-9c73-5cbf-aaff-f440e08a9123"))
+(global_label "LUZ6" (shape bidirectional) (at 60.96 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "afd4b6c5-089e-50ed-abe2-38ae59022096") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 60.96 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 60.96 31.75) (xy 60.96 38.1)) (stroke (width 0) (type default)) (uuid "475c4862-9877-56ed-ad31-ec78bbc3ee89"))
+(junction (at 60.96 38.1) (diameter 0) (color 0 0 0 0) (uuid "21765e3a-3d0e-5405-9a03-aa922f2f47d3"))
+(symbol (lib_id "cuadro:LED") (at 54.61 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3c5fed18-ab0a-5b25-8be5-79f4f770b287") (property "Reference" "LB6" (at 57.785 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 57.785 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 54.61 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 54.61 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 54.61 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3ee2508e-6487-5f90-9885-71e8cd87e65a")) (pin "2" (uuid "85ae52f5-16a4-5799-b76d-faedc97960d2")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB6") (unit 1)))))
+(wire (pts (xy 60.96 38.1) (xy 54.61 38.1)) (stroke (width 0) (type default)) (uuid "277e1469-cae5-5042-9541-1fbec6c75ba8"))
+(wire (pts (xy 54.61 38.1) (xy 54.61 43.18)) (stroke (width 0) (type default)) (uuid "dde4ebf2-7252-572a-8edc-7520a457128f"))
+(wire (pts (xy 54.61 50.8) (xy 54.61 62.23)) (stroke (width 0) (type default)) (uuid "5e6a5a16-14ab-5c2b-a270-b1ef7a043435"))
+(symbol (lib_id "cuadro:LED") (at 67.31 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8ef4b12c-4f79-59a3-a55d-58add9a14679") (property "Reference" "LR6" (at 70.485 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 70.485 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 67.31 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 67.31 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 67.31 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fd7ca550-1927-561c-a883-b67b09c265cf")) (pin "2" (uuid "3fe61721-fad7-51d0-b1fd-dc6cd91a910a")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR6") (unit 1)))))
+(wire (pts (xy 60.96 38.1) (xy 67.31 38.1)) (stroke (width 0) (type default)) (uuid "2770c45d-bd9e-5e01-b593-b79a81740ac9"))
+(wire (pts (xy 67.31 38.1) (xy 67.31 43.18)) (stroke (width 0) (type default)) (uuid "3cac7367-e679-51c5-8596-d674db594e87"))
+(wire (pts (xy 67.31 50.8) (xy 67.31 68.58)) (stroke (width 0) (type default)) (uuid "ce81048c-24b9-58d6-b5f0-0d5962464e4a"))
+(global_label "LUZ5" (shape bidirectional) (at 91.44 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "47cd0b80-9dd0-5807-a12b-4e65290e7cff") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 91.44 31.75) (xy 91.44 38.1)) (stroke (width 0) (type default)) (uuid "445942b9-833d-5359-84d7-e9fd8678cd09"))
+(junction (at 91.44 38.1) (diameter 0) (color 0 0 0 0) (uuid "1b59bd28-82a1-5583-9d89-885912b6cf1d"))
+(symbol (lib_id "cuadro:LED") (at 85.09 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9cf1ceec-7750-5135-9746-e576a9a93f50") (property "Reference" "LB5" (at 88.265 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 88.265 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 85.09 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 85.09 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 85.09 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7a6d7431-9de7-536f-bde1-fa5f151b7d5e")) (pin "2" (uuid "ed6a3cc8-6e46-50e3-bad3-51372904fc7a")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB5") (unit 1)))))
+(wire (pts (xy 91.44 38.1) (xy 85.09 38.1)) (stroke (width 0) (type default)) (uuid "03c7eb83-0b1a-5109-b8cb-4b4c1d38d49b"))
+(wire (pts (xy 85.09 38.1) (xy 85.09 43.18)) (stroke (width 0) (type default)) (uuid "5095de85-e0a9-52d5-8691-1ddf431536c7"))
+(wire (pts (xy 85.09 50.8) (xy 85.09 62.23)) (stroke (width 0) (type default)) (uuid "91279859-eb86-5c95-8e6e-4d3ee8fe4421"))
+(symbol (lib_id "cuadro:LED") (at 97.79 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3d53115c-f3a6-58b6-b2b3-add3a3dd182e") (property "Reference" "LR5" (at 100.965 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 100.965 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 97.79 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 97.79 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 97.79 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "66ee8c0d-8c8a-54a2-aeac-d2ceabbd66ff")) (pin "2" (uuid "0f77a26d-45e7-5c8d-83f0-5932d19bdba6")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR5") (unit 1)))))
+(wire (pts (xy 91.44 38.1) (xy 97.79 38.1)) (stroke (width 0) (type default)) (uuid "d2b677c2-6b77-5ef9-82af-518ae6fbb3d0"))
+(wire (pts (xy 97.79 38.1) (xy 97.79 43.18)) (stroke (width 0) (type default)) (uuid "3ad93449-3702-5eac-87fe-c55a14ff586a"))
+(wire (pts (xy 97.79 50.8) (xy 97.79 68.58)) (stroke (width 0) (type default)) (uuid "dee6fdaa-239e-5e4e-a5e6-b17a7aad04af"))
+(global_label "LUZ4" (shape bidirectional) (at 121.92 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4d762741-5602-5117-98fe-5a01cd8b90e0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 121.92 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 121.92 31.75) (xy 121.92 38.1)) (stroke (width 0) (type default)) (uuid "f7b2c2cf-08a7-5fad-aa96-fd9484c66377"))
+(junction (at 121.92 38.1) (diameter 0) (color 0 0 0 0) (uuid "61fec0f3-b573-54d1-8a6a-bc2b7d7f25e9"))
+(symbol (lib_id "cuadro:LED") (at 115.57 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b714ab51-2883-5774-be58-37dbb15628ad") (property "Reference" "LB4" (at 118.745 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 118.745 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 115.57 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 115.57 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 115.57 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "70404134-a76b-59bd-af00-8be953439634")) (pin "2" (uuid "c3df5a00-d6c6-5448-bffe-867a49c546df")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB4") (unit 1)))))
+(wire (pts (xy 121.92 38.1) (xy 115.57 38.1)) (stroke (width 0) (type default)) (uuid "c46fd376-e14b-50f6-90c5-7ca7a33a348f"))
+(wire (pts (xy 115.57 38.1) (xy 115.57 43.18)) (stroke (width 0) (type default)) (uuid "b328c2eb-fc67-5943-9907-cca161ab0c58"))
+(wire (pts (xy 115.57 50.8) (xy 115.57 62.23)) (stroke (width 0) (type default)) (uuid "0cf743ee-4942-538e-9b2e-1e1532f1a92c"))
+(symbol (lib_id "cuadro:LED") (at 128.27 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "65c2dfd2-9cea-5c5c-8569-bde9daec0f21") (property "Reference" "LR4" (at 131.445 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 131.445 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 128.27 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 128.27 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 128.27 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0b76addd-5372-5d2b-b0dd-060f34404f13")) (pin "2" (uuid "141c360c-48b9-57e3-8cde-fd2a1fe74f02")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR4") (unit 1)))))
+(wire (pts (xy 121.92 38.1) (xy 128.27 38.1)) (stroke (width 0) (type default)) (uuid "f6cc440c-0677-5d14-8623-7593ba5cc941"))
+(wire (pts (xy 128.27 38.1) (xy 128.27 43.18)) (stroke (width 0) (type default)) (uuid "e764d12c-3cf1-5a2d-9cdd-80c831880ccf"))
+(wire (pts (xy 128.27 50.8) (xy 128.27 68.58)) (stroke (width 0) (type default)) (uuid "b00594da-d9ed-57a9-b69c-3e27b03185b6"))
+(global_label "LUZ3" (shape bidirectional) (at 152.4 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "951da593-9c59-54bc-be31-37ca0886e9fd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 152.4 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 152.4 31.75) (xy 152.4 38.1)) (stroke (width 0) (type default)) (uuid "846236eb-d08b-5153-b19c-9cf36ba15234"))
+(junction (at 152.4 38.1) (diameter 0) (color 0 0 0 0) (uuid "71f8efa7-76e3-55ce-a79e-e2c6f33f0cd0"))
+(symbol (lib_id "cuadro:LED") (at 146.05 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fa7d0342-c818-5a1a-8d3f-66eeae109749") (property "Reference" "LB3" (at 149.225 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 149.225 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 146.05 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 146.05 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 146.05 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a8395113-14b5-5edf-8845-770dcdb8a4e5")) (pin "2" (uuid "cc9ac493-595e-5b48-898b-b6f8faf998d9")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB3") (unit 1)))))
+(wire (pts (xy 152.4 38.1) (xy 146.05 38.1)) (stroke (width 0) (type default)) (uuid "c63d0fb5-9ef7-5ba6-91c3-87fab8c2601f"))
+(wire (pts (xy 146.05 38.1) (xy 146.05 43.18)) (stroke (width 0) (type default)) (uuid "4d28be10-4f26-5d93-a68e-4e04b520d0b4"))
+(wire (pts (xy 146.05 50.8) (xy 146.05 62.23)) (stroke (width 0) (type default)) (uuid "4d3458c1-602e-5703-bdc1-16d124457c15"))
+(symbol (lib_id "cuadro:LED") (at 158.75 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3c18a63e-cd2b-5124-b521-95063cd5d1c6") (property "Reference" "LR3" (at 161.925 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 161.925 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 158.75 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 158.75 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 158.75 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0b296a78-2b2d-536e-82d5-f78d00729fce")) (pin "2" (uuid "5c5cf799-158b-5ff8-bd9f-2b88af440073")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR3") (unit 1)))))
+(wire (pts (xy 152.4 38.1) (xy 158.75 38.1)) (stroke (width 0) (type default)) (uuid "3c9bd0dd-bf40-577b-a49e-e0382aa3bbc7"))
+(wire (pts (xy 158.75 38.1) (xy 158.75 43.18)) (stroke (width 0) (type default)) (uuid "8f190fe9-5b34-518a-aba8-0e5e99a28ba7"))
+(wire (pts (xy 158.75 50.8) (xy 158.75 68.58)) (stroke (width 0) (type default)) (uuid "8ec1adfe-d1a1-5d94-9e80-724280e3849e"))
+(global_label "LUZ2" (shape bidirectional) (at 182.88 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1af7cfc2-fc96-5f89-aa7f-7e4645263e46") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 182.88 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 182.88 31.75) (xy 182.88 38.1)) (stroke (width 0) (type default)) (uuid "b994b7cc-5b30-5d10-bdbc-b69655a79213"))
+(junction (at 182.88 38.1) (diameter 0) (color 0 0 0 0) (uuid "2b25dce6-c012-54e3-a27c-75f6db1e6008"))
+(symbol (lib_id "cuadro:LED") (at 176.53 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d1223227-dbd4-539f-93f3-ecb4c4e358e7") (property "Reference" "LB2" (at 179.705 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 179.705 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 176.53 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 176.53 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 176.53 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "414198da-33c6-5c98-90d0-1b5fb0785717")) (pin "2" (uuid "14e7a8cd-1946-5375-acaa-3eaafd1b957c")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB2") (unit 1)))))
+(wire (pts (xy 182.88 38.1) (xy 176.53 38.1)) (stroke (width 0) (type default)) (uuid "51c72fe4-32a2-5471-94c1-052d4c140010"))
+(wire (pts (xy 176.53 38.1) (xy 176.53 43.18)) (stroke (width 0) (type default)) (uuid "91a3a82b-5b5c-5d3d-a7da-2374cef7837c"))
+(wire (pts (xy 176.53 50.8) (xy 176.53 62.23)) (stroke (width 0) (type default)) (uuid "cfb95643-1a19-5cf6-bff8-4bd29a50a5a1"))
+(symbol (lib_id "cuadro:LED") (at 189.23 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9e6e954d-63b7-5c4f-8ba2-3c6a35b3ee25") (property "Reference" "LR2" (at 192.405 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 192.405 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 189.23 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 189.23 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 189.23 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "944b83ad-afa3-5080-8ecf-7434afdad3f2")) (pin "2" (uuid "763159ae-fb74-5b82-aac7-30318117ae3b")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR2") (unit 1)))))
+(wire (pts (xy 182.88 38.1) (xy 189.23 38.1)) (stroke (width 0) (type default)) (uuid "ec3216d2-47f6-5be3-bb24-00f9f8185e64"))
+(wire (pts (xy 189.23 38.1) (xy 189.23 43.18)) (stroke (width 0) (type default)) (uuid "730a3ebf-ca6b-51d3-82ce-1ae7b7d4d04b"))
+(wire (pts (xy 189.23 50.8) (xy 189.23 68.58)) (stroke (width 0) (type default)) (uuid "95de0c9c-c5b7-5e6b-b4a3-eb06956fde95"))
+(global_label "LUZ1" (shape bidirectional) (at 213.36 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "134fc117-3aea-502d-9095-d90dbdd907c2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 213.36 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 213.36 31.75) (xy 213.36 38.1)) (stroke (width 0) (type default)) (uuid "bd8685f6-cfe4-54a1-9e1b-f6953eb9b202"))
+(junction (at 213.36 38.1) (diameter 0) (color 0 0 0 0) (uuid "1e253f7f-0113-5a26-8f0d-5686fb0d87f4"))
+(symbol (lib_id "cuadro:LED") (at 207.01 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7ee1ddac-3c18-58bb-8665-f5f69102964d") (property "Reference" "LB1" (at 210.185 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 210.185 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 207.01 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 207.01 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 207.01 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "65aab785-bbd9-52b6-8d80-ed405dcd4b2b")) (pin "2" (uuid "d449a168-4a00-5421-a0fa-f862111a650e")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB1") (unit 1)))))
+(wire (pts (xy 213.36 38.1) (xy 207.01 38.1)) (stroke (width 0) (type default)) (uuid "04dca513-f2c1-5ec8-9250-cc74312796f0"))
+(wire (pts (xy 207.01 38.1) (xy 207.01 43.18)) (stroke (width 0) (type default)) (uuid "8fb456ad-93e7-5efc-a2ad-2f6b04a9030f"))
+(wire (pts (xy 207.01 50.8) (xy 207.01 62.23)) (stroke (width 0) (type default)) (uuid "c760a0af-ba87-5f81-8940-247203ec68b1"))
+(symbol (lib_id "cuadro:LED") (at 219.71 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1218c4b1-9a96-5ff5-a95d-9947e364f3e3") (property "Reference" "LR1" (at 222.885 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 222.885 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 219.71 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 219.71 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 219.71 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "da075145-8730-5d42-9da5-3e3c394e7570")) (pin "2" (uuid "7fd3b022-a514-50d4-b717-3a6bcc026e57")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR1") (unit 1)))))
+(wire (pts (xy 213.36 38.1) (xy 219.71 38.1)) (stroke (width 0) (type default)) (uuid "cc7ee9a7-f44a-5d73-b195-d574266633f5"))
+(wire (pts (xy 219.71 38.1) (xy 219.71 43.18)) (stroke (width 0) (type default)) (uuid "ec1dbccb-36fc-5498-a3e2-9feffabb3182"))
+(wire (pts (xy 219.71 50.8) (xy 219.71 68.58)) (stroke (width 0) (type default)) (uuid "5099a4a4-6497-50b6-92c0-1048221410e8"))
+(global_label "LUZ0" (shape bidirectional) (at 243.84 31.75 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "622b70de-baf3-5a52-93f7-a66882307143") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 243.84 31.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 243.84 31.75) (xy 243.84 38.1)) (stroke (width 0) (type default)) (uuid "d470b4cc-ac3c-5abc-a26b-e5ce85e384b7"))
+(junction (at 243.84 38.1) (diameter 0) (color 0 0 0 0) (uuid "a449d844-7674-5df9-b133-548193f8e197"))
+(symbol (lib_id "cuadro:LED") (at 237.49 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "da5b513c-08ab-5593-87e5-38c5e0765fce") (property "Reference" "LB0" (at 240.665 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "blanco" (at 240.665 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 237.49 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 237.49 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 237.49 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "176074f0-be86-5713-9bc9-5583ba23d33d")) (pin "2" (uuid "d859aa20-11eb-58ff-821c-ec3b3d9f312f")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LB0") (unit 1)))))
+(wire (pts (xy 243.84 38.1) (xy 237.49 38.1)) (stroke (width 0) (type default)) (uuid "e4a5f646-4d9a-5328-9371-2cd0cd6978bb"))
+(wire (pts (xy 237.49 38.1) (xy 237.49 43.18)) (stroke (width 0) (type default)) (uuid "d983effe-b017-5c50-a565-7522c58b8706"))
+(wire (pts (xy 237.49 50.8) (xy 237.49 62.23)) (stroke (width 0) (type default)) (uuid "6fd4777b-966f-54ad-9657-1c73ea02c6d9"))
+(symbol (lib_id "cuadro:LED") (at 250.19 46.99 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7b7631ac-5c65-541b-b97e-c94b5d0ee251") (property "Reference" "LR0" (at 253.365 45.72 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "rojo" (at 253.365 48.26 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:LED_3mm_luz" (at 250.19 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 250.19 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 250.19 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0e9f5dac-fc54-525f-afc9-b2b04dbfb840")) (pin "2" (uuid "a4888028-846c-5ccd-a640-f8ba8a7dadce")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "LR0") (unit 1)))))
+(wire (pts (xy 243.84 38.1) (xy 250.19 38.1)) (stroke (width 0) (type default)) (uuid "229b4715-fef7-5150-97ea-22341d824ee1"))
+(wire (pts (xy 250.19 38.1) (xy 250.19 43.18)) (stroke (width 0) (type default)) (uuid "138805c0-9405-5168-81cd-3d73069ca3f8"))
+(wire (pts (xy 250.19 50.8) (xy 250.19 68.58)) (stroke (width 0) (type default)) (uuid "3a539f3c-f7b9-5617-bc87-c61b096bd9bc"))
+(wire (pts (xy 24.13 62.23) (xy 54.61 62.23)) (stroke (width 0) (type default)) (uuid "7d88dd16-b75a-50a2-a91c-b66b00a98738"))
+(wire (pts (xy 54.61 62.23) (xy 85.09 62.23)) (stroke (width 0) (type default)) (uuid "a48dbd6f-ffa1-5c02-8740-12bd5e53b0eb"))
+(wire (pts (xy 85.09 62.23) (xy 115.57 62.23)) (stroke (width 0) (type default)) (uuid "b58dcce2-7f67-5cd1-8d17-dfc4433a919e"))
+(wire (pts (xy 115.57 62.23) (xy 146.05 62.23)) (stroke (width 0) (type default)) (uuid "0e0a7d50-e809-59cd-afc6-1ba1267357e9"))
+(wire (pts (xy 146.05 62.23) (xy 176.53 62.23)) (stroke (width 0) (type default)) (uuid "915be187-1ac2-57a7-98a7-2ad4375aaa75"))
+(wire (pts (xy 176.53 62.23) (xy 207.01 62.23)) (stroke (width 0) (type default)) (uuid "f5ca1825-3853-595d-af02-7dcf15ebb125"))
+(wire (pts (xy 207.01 62.23) (xy 237.49 62.23)) (stroke (width 0) (type default)) (uuid "c613a22b-e7da-5995-8a57-beb9bf7d87cc"))
+(wire (pts (xy 237.49 62.23) (xy 262.89 62.23)) (stroke (width 0) (type default)) (uuid "10f37bdc-3abb-5f8d-ab87-144548f50c8e"))
+(junction (at 54.61 62.23) (diameter 0) (color 0 0 0 0) (uuid "d602a0f3-cf63-549f-9556-91b99aca5aa8"))
+(junction (at 85.09 62.23) (diameter 0) (color 0 0 0 0) (uuid "fb0cd01e-1aa6-56dd-83c5-342e06820788"))
+(junction (at 115.57 62.23) (diameter 0) (color 0 0 0 0) (uuid "69336778-324e-50d6-bba9-967131795a17"))
+(junction (at 146.05 62.23) (diameter 0) (color 0 0 0 0) (uuid "506546dc-c123-56f7-8092-e4da420b513e"))
+(junction (at 176.53 62.23) (diameter 0) (color 0 0 0 0) (uuid "4a974a01-6f0b-5e6a-a04b-1188e65891e7"))
+(junction (at 207.01 62.23) (diameter 0) (color 0 0 0 0) (uuid "5c7b5360-7a02-5ceb-96df-39576ec2d62f"))
+(junction (at 237.49 62.23) (diameter 0) (color 0 0 0 0) (uuid "a3abb6d5-99a0-5420-b144-b355af346633"))
+(global_label "BLANCOS" (shape bidirectional) (at 262.89 62.23 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9add2790-4994-5334-9d6b-0d5de9be0cbf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 262.89 62.23 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 36.83 68.58) (xy 67.31 68.58)) (stroke (width 0) (type default)) (uuid "cfe4a23f-a987-56ac-b27b-a5b5420aad37"))
+(wire (pts (xy 67.31 68.58) (xy 97.79 68.58)) (stroke (width 0) (type default)) (uuid "91c3518f-fa84-5089-bc0b-0610ddd6f16a"))
+(wire (pts (xy 97.79 68.58) (xy 128.27 68.58)) (stroke (width 0) (type default)) (uuid "0d8892d1-bcfb-5a1f-a76a-008894befa42"))
+(wire (pts (xy 128.27 68.58) (xy 158.75 68.58)) (stroke (width 0) (type default)) (uuid "cdf522dc-1cf9-59a3-b97a-7fed1cb8c048"))
+(wire (pts (xy 158.75 68.58) (xy 189.23 68.58)) (stroke (width 0) (type default)) (uuid "75907360-d7b7-5b03-a310-2a7a91593eea"))
+(wire (pts (xy 189.23 68.58) (xy 219.71 68.58)) (stroke (width 0) (type default)) (uuid "0789e7ab-2d5f-555b-88d9-60d97d659252"))
+(wire (pts (xy 219.71 68.58) (xy 250.19 68.58)) (stroke (width 0) (type default)) (uuid "ced3b2fe-b8bd-5d26-8ca7-8e23a94bc957"))
+(wire (pts (xy 250.19 68.58) (xy 262.89 68.58)) (stroke (width 0) (type default)) (uuid "1e067d71-021f-58bb-8548-8afdb3001bde"))
+(junction (at 67.31 68.58) (diameter 0) (color 0 0 0 0) (uuid "b3cdc22a-fb12-59db-b593-7ca53c08e04c"))
+(junction (at 97.79 68.58) (diameter 0) (color 0 0 0 0) (uuid "f9c65b9c-5360-5211-b1e9-fbc9286c1358"))
+(junction (at 128.27 68.58) (diameter 0) (color 0 0 0 0) (uuid "a224cc7c-0b32-51ac-9d2a-20453cdda3dd"))
+(junction (at 158.75 68.58) (diameter 0) (color 0 0 0 0) (uuid "02dee797-a7a7-5c03-9639-7a6abea3da39"))
+(junction (at 189.23 68.58) (diameter 0) (color 0 0 0 0) (uuid "77b47dc5-0b3e-57e6-b2a1-07082b360b3c"))
+(junction (at 219.71 68.58) (diameter 0) (color 0 0 0 0) (uuid "c63357a5-7335-59a4-b498-352400ebe8d3"))
+(junction (at 250.19 68.58) (diameter 0) (color 0 0 0 0) (uuid "7f9e74ba-f182-51f3-b58d-896205aa4721"))
+(global_label "ROJOS" (shape bidirectional) (at 262.89 68.58 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9fcd3056-4205-5b62-8ea6-aed2714daed9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 262.89 68.58 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(text "El chip prende los blancos y los rojos por turnos, unas 3000 veces por segundo: a la vista quedan prendidos a la vez. Pata larga = ánodo = pad cuadrado, hacia arriba." (exclude_from_sim no) (at 15.7 76.2 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "face0423-1c00-5778-bf17-622259ab9907"))
+(rectangle (start 12.7 83.82) (end 172.72 198.12) (stroke (width 0.2) (type default) (color 150 150 150 1)) (fill (type none)) (uuid "f650be73-fc00-56d3-8698-47fc1ff1f4a0"))
+(text "2. MAX7219" (exclude_from_sim no) (at 15.7 88.02 0) (effects (font (size 2.4 2.4) (thickness 0.432) (bold yes) (color 40 40 40 1)) (justify left)) (uuid "229b2c64-7222-5994-9501-0b191da640fc"))
+(text "Manda la misma corriente a cada LED, sea del color que sea: por eso no llevan resistencias" (exclude_from_sim no) (at 15.7 92.42 0) (effects (font (size 1.5 1.5) (color 90 90 90 1)) (justify left)) (uuid "37621520-615f-58bd-83a4-f20efb9ed11e"))
+(symbol (lib_id "cuadro:MAX7219") (at 110.49 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "208edf52-b9e8-5caf-a3b7-5cc38befe77e") (property "Reference" "U3" (at 102.87 110.49 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "MAX7219" (at 113.03 110.49 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:DIP24" (at 110.49 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 110.49 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 110.49 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6f43217b-8ca6-5718-a471-ef6bec654fd9")) (pin "2" (uuid "c9055fd1-b36e-5aa6-9e05-5f9388fadc5d")) (pin "3" (uuid "c6e9e351-8812-54c4-9765-33ec842ed117")) (pin "4" (uuid "69683659-bb31-5808-8c65-8683234d5afa")) (pin "5" (uuid "e6a968b8-83ed-5342-8086-a774dbae9f34")) (pin "6" (uuid "0e28ee89-33e5-5a88-a744-de757a3e7b79")) (pin "7" (uuid "474e6dbe-ee24-500b-98c7-f13779a29f18")) (pin "8" (uuid "1607401d-d6ae-562d-a2b6-9ee742cfce90")) (pin "9" (uuid "4a47e189-699d-561d-9a02-a91e01ab6d58")) (pin "10" (uuid "d694976d-5551-588b-929a-6a3e4d0898a8")) (pin "11" (uuid "e55b94a3-f767-56dd-a951-62b46f196c27")) (pin "12" (uuid "20e896a3-013d-5dde-9d1d-c4853ffe77f3")) (pin "13" (uuid "be250694-c3f3-5627-b296-b0422ce16bd1")) (pin "14" (uuid "b1de444f-8691-5202-9c35-09016164ab0d")) (pin "15" (uuid "174a7916-2c28-53c4-b939-f1c979d10abd")) (pin "16" (uuid "c2226b01-f281-5498-bc6f-b2a7c275fbe0")) (pin "17" (uuid "cb366c45-28cb-532d-882d-71021517c8ef")) (pin "18" (uuid "ef9fcd79-0ada-5496-a4bc-29cb164e45db")) (pin "19" (uuid "a3293f49-c357-5334-96ff-5991ba48526a")) (pin "20" (uuid "fa22599b-4967-5917-90c1-1a27e39871e3")) (pin "21" (uuid "e8d9dd60-619a-55d5-9df0-ea0fd5c312f8")) (pin "22" (uuid "9e4b843a-35c2-58f3-b1fa-e3a5070d1da0")) (pin "23" (uuid "bc83d4f1-59bc-5477-a29d-5cdefb46a244")) (pin "24" (uuid "34083220-b31a-5daf-a755-a3832a8dd1b2")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "U3") (unit 1)))))
+(global_label "DIN" (shape bidirectional) (at 100.33 154.94 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bfbd4fbd-56f5-5b62-9f92-47323ae86294") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 100.33 154.94 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "ROJOS" (shape bidirectional) (at 120.65 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e84f94aa-77a7-5dad-a820-032f2e08f4f5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(no_connect (at 120.65 144.78) (uuid "7e238c19-5a69-51b8-8289-608e9ac01050"))
+(symbol (lib_id "cuadro:GND") (at 110.49 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7b37a19a-5ebc-50a7-bf12-fae733e1d1f2") (property "Reference" "#PWR115" (at 110.49 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 110.49 164.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 110.49 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 110.49 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 110.49 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "667e0386-4f8d-51cb-9396-57905f324d9e")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR115") (unit 1)))))
+(no_connect (at 120.65 149.86) (uuid "ca6fd71a-d864-5f9f-893f-55185efbe8d9"))
+(no_connect (at 120.65 139.7) (uuid "023c6e83-fad1-5a4e-b2b5-3a5896b68c57"))
+(no_connect (at 120.65 142.24) (uuid "8766cbab-a2c4-5230-86bf-5f41a85df15b"))
+(no_connect (at 120.65 152.4) (uuid "6e5b2472-2d1f-5bb7-9a96-8b4527055a9c"))
+(no_connect (at 120.65 147.32) (uuid "8cbe08a7-e26a-514b-95ba-134c05c8ec10"))
+(global_label "BLANCOS" (shape bidirectional) (at 120.65 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "899d0bc9-1715-5c04-860a-227d9602501b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LOAD" (shape bidirectional) (at 100.33 149.86 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1e5c6c1e-29f4-5b40-a9d2-323052890b68") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 100.33 149.86 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CLK" (shape bidirectional) (at 100.33 152.4 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "50442d1c-be79-54fe-91a7-2e94de1ccace") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 100.33 152.4 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ7" (shape bidirectional) (at 120.65 114.3 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b28fc6f8-cb99-5712-9def-3bf72c7ac602") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ6" (shape bidirectional) (at 120.65 127 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6f71abea-c701-56c7-80aa-98055bdd7d68") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 127 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ5" (shape bidirectional) (at 120.65 116.84 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2a608c84-5155-50cc-b2a2-bcc851a7bd6e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ4" (shape bidirectional) (at 120.65 129.54 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ba3430f2-9b68-5c31-95b8-6341a85e2e23") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "cuadro:+5V") (at 110.49 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "280a05e3-02e4-5602-bd81-81df6b84eff5") (property "Reference" "#PWR128" (at 110.49 109.22 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 110.49 104.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 110.49 109.22 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 110.49 109.22 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 110.49 109.22 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d88af907-9b3f-555f-8b83-fb58a99b5738")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR128") (unit 1)))))
+(global_label "LUZ3" (shape bidirectional) (at 120.65 119.38 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "10d204b1-c097-52a3-8331-d5536f1f3979") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 119.38 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ2" (shape bidirectional) (at 120.65 124.46 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4dd6d7a1-83ce-5394-9a5b-e1c6c1a21a73") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 124.46 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ1" (shape bidirectional) (at 120.65 132.08 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d3c74267-2c76-5978-b0c0-f8802ca1c2d7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LUZ0" (shape bidirectional) (at 120.65 121.92 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e16f42e2-9358-52fa-b4d4-8a826c20a497") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 120.65 121.92 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(no_connect (at 120.65 154.94) (uuid "313ba4a8-a543-567f-9622-6cf5664ea86f"))
+(symbol (lib_id "cuadro:R") (at 77.47 114.3 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e343933e-ccba-5163-a22a-15e6ac79f0e4") (property "Reference" "R21" (at 73.66 111.76 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "33k" (at 78.74 111.76 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "cuadro:Resistencia_7mm" (at 77.47 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 77.47 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 77.47 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d69b1e86-35f6-587a-94e5-c31433c563ff")) (pin "2" (uuid "e05fb59d-c205-563d-88f9-da12732df3ab")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "R21") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 73.66 114.3 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "31dd7213-27f6-59c3-b78d-0e219c987485") (property "Reference" "#PWR134" (at 73.66 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 70.06 114.3 90) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 73.66 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 73.66 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 73.66 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "75f62648-d15f-5cb9-a405-c49b1acbf1ce")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR134") (unit 1)))))
+(wire (pts (xy 81.28 114.3) (xy 100.33 114.3)) (stroke (width 0) (type default)) (uuid "6804940a-5023-5d27-b558-96746a5dc935"))
+(label "ISET" (at 87.63 114.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3ab4ccdd-88c6-5247-bb12-e652f23b6301"))
+(symbol (lib_id "cuadro:C") (at 40.64 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b17e073f-e111-5fb4-9481-74d70253f57f") (property "Reference" "C21" (at 44.45 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100n" (at 44.45 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Ceramico_5mm" (at 40.64 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 40.64 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 40.64 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a7bc9b43-6659-5f22-a729-6ccb03f718de")) (pin "2" (uuid "523565c1-f7d7-5d04-8af8-18d2d71836aa")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "C21") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 40.64 130.81 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ed1fd3a1-f2de-5ecb-9b13-82fc69e8fadc") (property "Reference" "#PWR137" (at 40.64 130.81 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 40.64 126.21 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 40.64 130.81 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 40.64 130.81 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 40.64 130.81 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c36d154c-9a14-5f08-99cd-0da991b70ece")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR137") (unit 1)))))
+(symbol (lib_id "cuadro:GND") (at 40.64 138.43 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7fe40495-1163-5b1e-85f1-b4991947bfc9") (property "Reference" "#PWR138" (at 40.64 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 40.64 143.03 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 40.64 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 40.64 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 40.64 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f9e149c1-38a7-5573-9553-6bc0378fb731")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR138") (unit 1)))))
+(symbol (lib_id "cuadro:PWR_FLAG") (at 30.48 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "527d7a5f-2e64-5fff-87c7-a37ad933ba3c") (property "Reference" "#FLG139" (at 30.48 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 30.48 161.77 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 30.48 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 30.48 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 30.48 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "bb256ec0-df11-51dc-8e57-8de694a55a7b")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#FLG139") (unit 1)))))
+(wire (pts (xy 30.48 166.37) (xy 30.48 171.45)) (stroke (width 0) (type default)) (uuid "69c49ffc-e401-5968-8c77-2cbafd004d2b"))
+(symbol (lib_id "cuadro:+5V") (at 30.48 171.45 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "21ce746d-3a54-5281-9ab5-62042ae1269a") (property "Reference" "#PWR141" (at 30.48 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 30.48 176.05 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 30.48 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 30.48 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 30.48 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ac22ef00-f918-5917-923e-57f90fe827f2")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR141") (unit 1)))))
+(symbol (lib_id "cuadro:PWR_FLAG") (at 50.8 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1ecf8abf-13fd-5016-a930-b4b1fc03ff28") (property "Reference" "#FLG142" (at 50.8 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 50.8 161.77 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 50.8 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "596400c3-f492-51a6-9ddf-96ea819e96b9")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#FLG142") (unit 1)))))
+(wire (pts (xy 50.8 166.37) (xy 50.8 171.45)) (stroke (width 0) (type default)) (uuid "870d322b-71c2-55dd-8b8b-b1ccac0cc871"))
+(symbol (lib_id "cuadro:GND") (at 50.8 171.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "67ef74eb-37cf-5299-9451-d9bc9dfac6f6") (property "Reference" "#PWR144" (at 50.8 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 50.8 176.05 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 50.8 171.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e3f6e8be-80a6-5e87-9037-729fdd77bb6e")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR144") (unit 1)))))
+(text "(marcas para el control de KiCad)" (exclude_from_sim no) (at 25.4 160.02 0) (effects (font (size 1.2 1.2) (color 120 120 120 1)) (justify left)) (uuid "de7f5634-2886-55f5-88e6-10eaa82c498f"))
+(text "R21 fija la corriente: con 33k, unos 16 mA por LED. Va bien cualquiera entre 27k y 47k.\nCon menos de 27k se pasa del máximo del chip, 20 mA cuando maneja dos grupos." (exclude_from_sim no) (at 15.7 192.5 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "6bd30c08-d25b-566b-acb8-1f6cb9dfc978"))
+(rectangle (start 175.26 83.82) (end 284.48 121.92) (stroke (width 0.2) (type default) (color 150 150 150 1)) (fill (type none)) (uuid "6701404e-f6e3-5a92-a96f-359038eec934"))
+(text "3. A la placa principal" (exclude_from_sim no) (at 178.26 88.02 0) (effects (font (size 2.4 2.4) (thickness 0.432) (bold yes) (color 40 40 40 1)) (justify left)) (uuid "a27f6be0-340f-5d20-997c-6a34e6e04792"))
+(text "Cinco patitas soldadas. DIN y CLK también llevan los pulsadores" (exclude_from_sim no) (at 178.26 92.42 0) (effects (font (size 1.5 1.5) (color 90 90 90 1)) (justify left)) (uuid "5592b86c-be32-579d-a87c-422ad49e52ba"))
+(symbol (lib_id "cuadro:Patitas_5") (at 238.76 110.49 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ece96399-4907-5b7e-9259-c75414f1b159") (property "Reference" "J21" (at 231.14 100.33 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "A LA PLACA" (at 238.76 100.33 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Patitas_placa" (at 238.76 110.49 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 238.76 110.49 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 238.76 110.49 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "aca23adf-af64-585e-82a6-9138e07d9232")) (pin "2" (uuid "66cb8669-0bcb-5cfa-bef0-8cdad09d3b38")) (pin "3" (uuid "b2f47f6b-3bba-500b-9312-3dafc25017b6")) (pin "4" (uuid "853dbc1c-7cde-53d9-8a9f-88473fd1473a")) (pin "5" (uuid "95b2cd6e-7b8b-5176-9d01-916b84635909")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "J21") (unit 1)))))
+(symbol (lib_id "cuadro:+5V") (at 226.06 105.41 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "78efdf2c-d36f-5b22-8f6c-067da07dc334") (property "Reference" "#PWR150" (at 226.06 105.41 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 222.46 105.41 90) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 226.06 105.41 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 226.06 105.41 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 226.06 105.41 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "75aced6a-7e4c-5a19-ad34-f7416ece7886")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR150") (unit 1)))))
+(symbol (lib_id "cuadro:GND") (at 226.06 107.95 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27649a32-d179-50d2-97bf-e9be624867fa") (property "Reference" "#PWR151" (at 226.06 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 222.46 107.95 90) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "" (at 226.06 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 226.06 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 226.06 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4e35f96e-19d4-5447-b25e-2b2657762cba")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "#PWR151") (unit 1)))))
+(global_label "DIN" (shape bidirectional) (at 226.06 110.49 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "33ed5724-f892-5e55-98a2-cf85285684b1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 226.06 110.49 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CLK" (shape bidirectional) (at 226.06 113.03 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ccd248fc-a641-504b-8f30-ee8d4202569b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 226.06 113.03 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LOAD" (shape bidirectional) (at 226.06 115.57 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8004aa00-d0b6-5ccf-9ef0-e89dec2459f7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 226.06 115.57 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(rectangle (start 175.26 124.46) (end 254 163.83) (stroke (width 0.2) (type default) (color 150 150 150 1)) (fill (type none)) (uuid "ed9fa95f-19bf-533d-9e31-06094ae2a78e"))
+(text "4. Puentes de alambre" (exclude_from_sim no) (at 178.26 128.66 0) (effects (font (size 2.4 2.4) (thickness 0.432) (bold yes) (color 40 40 40 1)) (justify left)) (uuid "46e74eaf-e357-5371-9307-8248725f8442"))
+(text "Unen los rojos por arriba de las otras pistas" (exclude_from_sim no) (at 178.26 133.06 0) (effects (font (size 1.5 1.5) (color 90 90 90 1)) (justify left)) (uuid "8b74451a-d2e5-5d90-87f4-8106c62964b9"))
+(symbol (lib_id "cuadro:Puente_alambre") (at 214.63 139.7 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "c8cdf7b9-2363-57ec-9c07-c2d27d8ce179") (property "Reference" "P21" (at 212.725 137.922 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "PUENTE" (at 233.68 139.7 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Puente_14mm" (at 214.63 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 214.63 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 214.63 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b9812390-2a11-50cf-ae86-97e4c3d03d81")) (pin "2" (uuid "cd3a81b2-aac3-5572-9cc7-299af6d9d675")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "P21") (unit 1)))))
+(wire (pts (xy 209.55 139.7) (xy 207.01 139.7)) (stroke (width 0) (type default)) (uuid "a6fb0eba-b7ae-5d4e-b8fe-9b643abbd8b4"))
+(global_label "ROJOS" (shape bidirectional) (at 207.01 139.7 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "82c04a8b-fbcf-5e9b-9640-5f08e88307ff") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 207.01 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 219.71 139.7) (xy 222.25 139.7)) (stroke (width 0) (type default)) (uuid "2d37da8e-97f3-5dc2-ab30-84db06a9f623"))
+(global_label "ROJOS" (shape bidirectional) (at 222.25 139.7 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "15ba6148-6e22-5dcb-a5ee-c61184cfbfe6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 222.25 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "cuadro:Puente_alambre") (at 214.63 146.05 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3ec7d243-3bba-590c-8491-7e098e12935d") (property "Reference" "P22" (at 212.725 144.272 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "PUENTE" (at 233.68 146.05 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Puente_5mm" (at 214.63 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 214.63 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 214.63 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0c20be0b-8551-5abd-b543-8b7fb9354a8a")) (pin "2" (uuid "c296cf9c-eb69-5a1e-befb-5170ded89e77")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "P22") (unit 1)))))
+(wire (pts (xy 209.55 146.05) (xy 207.01 146.05)) (stroke (width 0) (type default)) (uuid "5a22b40e-4fb0-58b1-bf4a-e84094f99f19"))
+(global_label "ROJOS" (shape bidirectional) (at 207.01 146.05 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b3f39c6-8e82-5204-825e-6b0db2b25a22") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 207.01 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 219.71 146.05) (xy 222.25 146.05)) (stroke (width 0) (type default)) (uuid "7ff646ff-32fd-5d98-9c9b-ee79395b677e"))
+(global_label "ROJOS" (shape bidirectional) (at 222.25 146.05 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "97c229e3-9f4d-5187-ab48-d8b3dc26b547") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 222.25 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "cuadro:Puente_alambre") (at 214.63 152.4 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "dd43968a-8a42-5059-ab5e-bec843f9a626") (property "Reference" "P23" (at 212.725 150.622 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "PUENTE" (at 233.68 152.4 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Puente_5mm" (at 214.63 152.4 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 214.63 152.4 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 214.63 152.4 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "80fc51f3-2dfb-5d9a-808e-7a01519cacc3")) (pin "2" (uuid "27b5c55a-0c2a-5ddc-83c7-7732d87558cd")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "P23") (unit 1)))))
+(wire (pts (xy 209.55 152.4) (xy 207.01 152.4)) (stroke (width 0) (type default)) (uuid "68ce18a0-13bc-59b7-82ee-9d34eae14a30"))
+(global_label "ROJOS" (shape bidirectional) (at 207.01 152.4 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d0c39977-a76f-53bc-bdd2-612ce8221e78") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 207.01 152.4 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 219.71 152.4) (xy 222.25 152.4)) (stroke (width 0) (type default)) (uuid "d639b9ba-8132-5599-ba89-1efd15be9471"))
+(global_label "ROJOS" (shape bidirectional) (at 222.25 152.4 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "eb9d2118-5a1e-5155-b940-18b3d3361111") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 222.25 152.4 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "cuadro:Puente_alambre") (at 214.63 158.75 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "05258f28-0f40-5a8b-b877-e83f8b5b41b1") (property "Reference" "P24" (at 212.725 156.972 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "PUENTE" (at 233.68 158.75 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Puente_5mm" (at 214.63 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 214.63 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 214.63 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3540e475-bdd8-523d-aef5-efb680366ba8")) (pin "2" (uuid "4041afe3-89ac-502e-8694-3bd8d0840823")) (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "P24") (unit 1)))))
+(wire (pts (xy 209.55 158.75) (xy 207.01 158.75)) (stroke (width 0) (type default)) (uuid "b689d716-f276-5774-990a-2836e65c7bbd"))
+(global_label "ROJOS" (shape bidirectional) (at 207.01 158.75 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bb25993d-a3fb-59d3-92bc-f70c3a5d5f9d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 207.01 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(wire (pts (xy 219.71 158.75) (xy 222.25 158.75)) (stroke (width 0) (type default)) (uuid "63b1fb05-48ec-5d69-8518-b028ddfe6edd"))
+(global_label "ROJOS" (shape bidirectional) (at 222.25 158.75 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "af2bfe1b-9364-5a48-aba3-1a06ae1b383e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 222.25 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(rectangle (start 256.54 124.46) (end 284.48 163.83) (stroke (width 0.2) (type default) (color 150 150 150 1)) (fill (type none)) (uuid "8786b130-8ae8-597d-839c-3cbb93db99fb"))
+(text "M3" (exclude_from_sim no) (at 259.54 128.66 0) (effects (font (size 2.4 2.4) (thickness 0.432) (bold yes) (color 40 40 40 1)) (justify left)) (uuid "e7c9c40e-1f54-5fa5-b86f-e6cedfad28f3"))
+(symbol (lib_id "cuadro:MountingHole") (at 261.62 139.7 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "baf40893-77c9-5a43-a940-46a2fba3fc81") (property "Reference" "H21" (at 264.16 139.7 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "M3" (at 270.51 139.7 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Agujero_M3" (at 261.62 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 261.62 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 261.62 139.7 0) (hide yes) (effects (font (size 1.27 1.27))))  (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "H21") (unit 1)))))
+(symbol (lib_id "cuadro:MountingHole") (at 261.62 149.86 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "962f9e2e-13a2-538e-9372-7c52f1efa265") (property "Reference" "H22" (at 264.16 149.86 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "M3" (at 270.51 149.86 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "cuadro:Agujero_M3" (at 261.62 149.86 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 261.62 149.86 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 261.62 149.86 0) (hide yes) (effects (font (size 1.27 1.27))))  (instances (project "luces" (path "/d2235665-809a-50fb-ae12-54f3a4cf1c82" (reference "H22") (unit 1)))))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)

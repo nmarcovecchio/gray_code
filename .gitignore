@@ -1,0 +1,14 @@
+# De Python
+__pycache__/
+*.pyc
+
+# De KiCad: copias de seguridad y preferencias de cada compu
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*.lck
+*-bak
+
+# De Windows
+Thumbs.db
+desktop.ini

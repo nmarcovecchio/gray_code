@@ -1,0 +1,24 @@
+(version 1)
+# Reglas para la fresadora: comun/acuerdo-tecnico.md, seccion 4
+(rule "Pistas"
+   (constraint track_width (min 0.8mm)))
+(rule "Pistas de 5 V, GND y motor"
+   (condition "A.hasNetclass('Potencia')")
+   (constraint track_width (min 1.2mm)))
+(rule "Separacion"
+   (constraint clearance (min 0.5mm)))
+(rule "Borde de la placa"
+   (constraint edge_clearance (min 0.8mm)))
+(rule "Aro de cobre alrededor del agujero"
+   (constraint annular_width (min 0.45mm)))
+(rule "Agujeros"
+   (constraint hole_size (min 0.8mm) (max 3.2mm)))
+(rule "Ranuras de la ficha"
+   (condition "A.memberOfFootprint('J5')")
+   (constraint hole_size (min 1.2mm) (max 3.6mm)))
+(rule "Ranura suelta de la ficha"
+   (condition "A.memberOfFootprint('J5') || B.memberOfFootprint('J5')")
+   (constraint edge_clearance (min 0.5mm)))
+(rule "Cabeza de los tornillos"
+   (condition "A.memberOfFootprint('H*')")
+   (constraint hole_clearance (min 1.9mm)))

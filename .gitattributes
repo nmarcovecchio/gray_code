@@ -1,0 +1,17 @@
+# Los archivos quedan tal cual, sin cambiarles los finales de renglon
+* -text
+
+*.stl  binary
+*.3mf  binary
+*.step -diff
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.webp binary
+
+# Los .nc son para la CNC: que no cuenten como codigo
+*.nc   linguist-language=G-code -linguist-detectable
+*.kicad_sch linguist-generated
+*.kicad_pcb linguist-generated
+*.gbr  linguist-generated
+*.drl  linguist-generated

@@ -1,0 +1,208 @@
+{
+ "que_es": "Cómo llevar cada STL de la posición de impresión a su lugar en el cuadro armado.",
+ "ejes": "Los de comun/medidas.json, en mm: x a la derecha, y hacia arriba, z hacia quien mira. El origen es el centro del panel y z = 0 es el frente del marco.",
+ "cuenta": "punto armado = giro × punto del STL + traslado. \"giro\" es una matriz de 3 × 3 escrita por filas.",
+ "lugares": "Los discos y sus centros pueden ir puestos o guardados atrás: usá un disco en cada lugar. Puesto, el disco tiene la posición 0 hacia la derecha. El brazo está leyendo.",
+ "piezas": [
+  {
+   "pieza": "Marco",
+   "stl": "piezas/marco.stl",
+   "lugar": "fijo",
+   "giro": [[-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [0.0, 0.0, 0.0]
+  },
+  {
+   "pieza": "Bloque de sensores",
+   "stl": "piezas/bloque_sensores.stl",
+   "lugar": "fijo",
+   "giro": [[-0.866025, 0.5, 0.0], [0.5, 0.866025, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [33.4663, -14.25, 0.0]
+  },
+  {
+   "pieza": "Plato",
+   "stl": "piezas/plato.stl",
+   "lugar": "fijo",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [-11.9646, 12.0, 0.8]
+  },
+  {
+   "pieza": "Marquito de la pantalla",
+   "stl": "piezas/marquito_pantalla.stl",
+   "lugar": "fijo",
+   "giro": [[1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [74.7, -77.35, 0.0]
+  },
+  {
+   "pieza": "Difusor de las luces",
+   "stl": "piezas/difusor_luces.stl",
+   "lugar": "fijo",
+   "giro": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [-28.9445, -74.0, -10.8]
+  },
+  {
+   "pieza": "Botón A, código",
+   "stl": "piezas/boton_a.stl",
+   "lugar": "suelto",
+   "giro": [[-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [16.9533, -90.0, 2.0]
+  },
+  {
+   "pieza": "Botón B, velocidad",
+   "stl": "piezas/boton_b.stl",
+   "lugar": "suelto",
+   "giro": [[-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [28.8, -90.0, 2.0]
+  },
+  {
+   "pieza": "Disco Gray",
+   "stl": "piezas/disco_gray.stl",
+   "lugar": "puesto",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [-11.9653, 12.0, 5.4]
+  },
+  {
+   "pieza": "Centro Gray",
+   "stl": "piezas/centro_gray.stl",
+   "lugar": "puesto",
+   "giro": [[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [-11.9859, 12.0, 5.4]
+  },
+  {
+   "pieza": "Disco Gray",
+   "stl": "piezas/disco_gray.stl",
+   "lugar": "guardado atrás",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [0.0347, -0.5, -27.0]
+  },
+  {
+   "pieza": "Centro Gray",
+   "stl": "piezas/centro_gray.stl",
+   "lugar": "guardado atrás",
+   "giro": [[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [0.0141, -0.5, -27.0]
+  },
+  {
+   "pieza": "Disco natural",
+   "stl": "piezas/disco_natural.stl",
+   "lugar": "puesto",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [-11.9653, 12.0, 5.4]
+  },
+  {
+   "pieza": "Centro natural",
+   "stl": "piezas/centro_natural.stl",
+   "lugar": "puesto",
+   "giro": [[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [-11.9859, 12.0, 5.4]
+  },
+  {
+   "pieza": "Disco natural",
+   "stl": "piezas/disco_natural.stl",
+   "lugar": "guardado atrás",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [0.0347, -0.5, -27.0]
+  },
+  {
+   "pieza": "Centro natural",
+   "stl": "piezas/centro_natural.stl",
+   "lugar": "guardado atrás",
+   "giro": [[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [0.0141, -0.5, -27.0]
+  },
+  {
+   "pieza": "Base del brazo",
+   "stl": "piezas/brazo_base.stl",
+   "lugar": "fijo",
+   "giro": [[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [65.95, -33.0, 0.0]
+  },
+  {
+   "pieza": "Brazo",
+   "stl": "piezas/brazo.stl",
+   "lugar": "leyendo",
+   "giro": [[0.866025, -0.5, 0.0], [-0.5, -0.866025, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [47.0973, -24.1405, 18.2]
+  },
+  {
+   "pieza": "Tapa del brazo",
+   "stl": "piezas/brazo_tapa.stl",
+   "lugar": "leyendo",
+   "giro": [[-0.866025, -0.5, 0.0], [0.5, -0.866025, 0.0], [0.0, 0.0, 1.0]],
+   "traslado": [32.9467, -13.95, 7.7]
+  },
+  {
+   "pieza": "Abrazadera del motor",
+   "stl": "piezas/abrazadera_motor.stl",
+   "lugar": "fijo",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [-14.0, 12.0, -4.0]
+  },
+  {
+   "pieza": "Tapa trasera",
+   "stl": "piezas/tapa_trasera.stl",
+   "lugar": "fijo",
+   "giro": [[0.0, -1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, -1.0]],
+   "traslado": [0.0, -1.55, -24.0]
+  },
+  {
+   "pieza": "Pie de mesa",
+   "stl": "piezas/pie.stl",
+   "lugar": "izquierdo",
+   "giro": [[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]],
+   "traslado": [-86.0, -98.063, -45.5]
+  },
+  {
+   "pieza": "Pie de mesa",
+   "stl": "piezas/pie.stl",
+   "lugar": "derecho",
+   "giro": [[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]],
+   "traslado": [74.0, -98.063, -45.5]
+  },
+  {
+   "pieza": "Puente para las pilas",
+   "stl": "piezas/puente_pilas.stl",
+   "lugar": "en la mesa",
+   "giro": [[1.0, 0.0, 0.0], [0.0, 0.173648, 0.984808], [0.0, -0.984808, 0.173648]],
+   "traslado": [0.0, -134.4562, -60.4205],
+   "nota": "Optativo. Une los dos pies y lleva el portapilas de 4 AA."
+  }
+ ],
+ "movimientos": [
+  {
+   "que": "Abrir el brazo",
+   "piezas": [
+    "Brazo",
+    "Tapa del brazo"
+   ],
+   "eje": {
+    "x": 65.9423,
+    "y": -33.0,
+    "direccion": [0, 0, 1]
+   },
+   "grados": [0, -80],
+   "nota": "En sentido horario, visto de frente. 0 = leyendo, -80 = guardado."
+  },
+  {
+   "que": "Girar el disco puesto",
+   "piezas": [
+    "Disco",
+    "Centro"
+   ],
+   "eje": {
+    "x": -12.0,
+    "y": 12.0,
+    "direccion": [0, 0, 1]
+   },
+   "nota": "La posición n queda en el centro de la línea de lectura con un giro de -30 - (n + 0,5) × 360 / 256 grados."
+  },
+  {
+   "que": "Sacar el disco",
+   "piezas": [
+    "Disco",
+    "Centro"
+   ],
+   "direccion": [0, 0, 1],
+   "nota": "Hacia adelante, con el brazo guardado."
+  }
+ ]
+}

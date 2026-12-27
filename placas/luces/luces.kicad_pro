@@ -1,0 +1,146 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "copper_line_width": 0.8,
+        "copper_text_size_h": 2.0,
+        "copper_text_size_v": 2.0,
+        "copper_text_thickness": 0.5
+      },
+      "meta": {
+        "version": 2
+      },
+      "rule_severities": {
+        "extra_footprint": "error",
+        "footprint_symbol_mismatch": "error",
+        "isolated_copper": "error",
+        "lib_footprint_issues": "error",
+        "lib_footprint_mismatch": "error",
+        "missing_courtyard": "error",
+        "missing_footprint": "error",
+        "net_conflict": "error",
+        "track_dangling": "error"
+      },
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.5,
+        "min_copper_edge_clearance": 0.8,
+        "min_hole_clearance": 0.5,
+        "min_hole_to_hole": 0.5,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.08,
+        "min_through_hole_diameter": 0.8,
+        "min_track_width": 0.8,
+        "min_via_annular_width": 0.45,
+        "min_via_diameter": 1.9
+      },
+      "track_widths": [
+        0.0,
+        0.8,
+        1.0,
+        1.2,
+        1.6,
+        2.0
+      ]
+    }
+  },
+  "meta": {
+    "filename": "luces.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.5,
+        "diff_pair_via_gap": 0.5,
+        "diff_pair_width": 0.8,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "via_diameter": 1.9,
+        "via_drill": 0.8,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.5,
+        "diff_pair_via_gap": 0.5,
+        "diff_pair_width": 0.8,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Potencia",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.6,
+        "via_diameter": 1.9,
+        "via_drill": 0.8,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "Potencia",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "/+5V"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "/GND"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "OUT1"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "/OUT1"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "OUT2"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "/OUT2"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "OUT3"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "/OUT3"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "OUT4"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "/OUT4"
+      }
+    ]
+  },
+  "sheets": [],
+  "text_variables": {}
+}

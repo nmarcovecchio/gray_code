@@ -1,0 +1,14 @@
+M48
+; Ranuras de 1.2 mm de ancho, 3 en total. Vista desde el cobre
+; FORMAT={-:-/ absolute / metric / decimal}
+FMAT,2
+METRIC
+T1C1.200
+%
+G90
+G05
+T1
+X50.500Y8.700G85X50.500Y6.700
+X56.400Y4.700G85X54.000Y4.700
+X56.400Y10.700G85X54.000Y10.700
+M30
