@@ -222,3 +222,7 @@ En 2025, con un Arduino Uno, una placa perforada, un disco impreso y muchos cabl
 
 La idea y los discos de aquel prototipo salen de [Parametric Rotary Encoder - Gray and Natural Code](https://www.thingiverse.com/thing:1957311), de **fpetrac**, con licencia Creative Commons BY-NC: se puede usar y modificar nombrando al autor, pero no vender. Sus archivos están en [`3d/gray_code`](3d/gray_code/README.md).
 <br clear="right">
+
+## Licencia
+
+[**CC BY-NC 4.0**](LICENSE.md). Se puede fabricar, usar en clase, modificar y compartir, nombrando al autor y con el link a la licencia. No se puede vender ni usar para ganar plata. [Cómo nombrarlo y qué partes son de otros](LICENSE.md#cómo-nombrarlo).
